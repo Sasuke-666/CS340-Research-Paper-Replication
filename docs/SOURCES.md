@@ -24,6 +24,25 @@
    follow-up. Other dependencies retain their own licenses; no blanket license
    is assigned to them or to the group's future work.
 
+## Complete upstream change inventory
+
+The reference checkout is `wcventure/PERIOD` at
+`cb8deb9a176e5bb292d70d46557dd61dc0e98069`. Its complete
+[MIT copyright and permission notice](../results/2026-11-07/pilot/upstream_LICENSE.txt)
+is included in this repository. The scripts obtain the workloads from that
+exact checkout; no separately downloaded, unversioned benchmark is required.
+
+| Original upstream path | Generated or modified path | Exact modification and evidence |
+| --- | --- | --- |
+| `tool/DBDS/run_OldPDS.py` | `tool/DBDS/run_OldPDS_abi16.py` (new adapted copy) | The three IPC functions between `setup_share_memroy` and `create_DBDS_subprocess`, plus four arrays changed from `c_uint` to `c_uint16`. `scripts/run_period_compatible.py` checks the enumeration suffix remains byte-identical; each case retains `serial_abi16.diff`, both source copies and hashes. |
+| `tool/DBDS/run_PDS.py` | `tool/DBDS/run_PDS_layout3964.py` (new diagnostic copy) | One constant, `SHARE_ARRAY_SIZE`, changes from 1990 to 3964. `scripts/run_period_layout.py` verifies that reversing this one substitution restores the original bytes; each case retains `capacity.diff` and source hashes. |
+| Benchmark programs, native runtime and instrumentation sources | No source edits | The pinned sources are rebuilt. Build products remain in the disposable container. The overlay restores the pinned checkout over the dependency image; it is not another source patch. |
+
+These are the complete upstream source modifications used by the registered
+studies. The original files remain available alongside the adapted copies.
+The wrapper, audit and test files described below are group additions, with
+their authorship and assistance recorded separately.
+
 ## Project additions
 
 Project-owned additions are the scripts under `scripts/`, workflow files,

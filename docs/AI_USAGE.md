@@ -47,3 +47,16 @@ historical assistance details and logs remain available in Git history. Any
 additional disclosure requested by the instructor takes precedence over this
 summary. The final documents record their revision and verification separately;
 actual human rehearsal and course-platform submission are not certified by this record.
+
+## 30 November Git History maintenance
+
+At the group leader's request, an AI assistant checked the official rubric,
+complete reachable Git history, GitHub account associations, weekly push
+evidence, historical blobs and current code. It implemented and tested
+binary-content safeguards, roster/commit-message checks, explicit environment
+validation and failure receipts, and separate verification of the unchanged
+published document snapshot. It prepared the registered five-case clean-host
+validation and records actual outcomes in `docs/GIT_HISTORY_CHECK_20261130.md`.
+The original omission in commit `9c9af456` remains disclosed. Original member
+authorship, dates, measurements, releases and tags are preserved. This work
+does not certify a student's personal understanding or an instructor's grade.

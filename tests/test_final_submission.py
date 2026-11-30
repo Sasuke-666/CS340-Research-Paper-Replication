@@ -11,7 +11,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
-from check_final_submission import check
+from check_final_submission import check, check_published
 from package_final_submission import package
 
 
@@ -146,6 +146,53 @@ class FinalSubmissionTests(unittest.TestCase):
         git('commit', '--quiet', '-m', 'Change source without updating declared source commit')
         with self.assertRaisesRegex(ValueError, 'Source differs from source_commit'):
             check(self.root)
+
+    def test_published_check_allows_maintenance_but_current_gate_still_fails(self):
+        git = commit_fixture(self.root, self.data)
+        git('tag', 'v1.0')
+        path = self.root / self.data['sources'][0]['path']
+        path.write_bytes(path.read_bytes() + b'Later maintenance\n')
+        git('add', '.')
+        git('commit', '--quiet', '-m', 'Maintain current sources after publication')
+        result = check_published(self.root)
+        self.assertEqual(result['verification_scope'], 'published_snapshot')
+        self.assertTrue(result['git_commit_verified'])
+        self.assertFalse(result['current_sources_verified'])
+        with self.assertRaisesRegex(ValueError, 'Content or size differs'):
+            check(self.root)
+
+    def test_published_check_rejects_changed_exports_or_manifest(self):
+        git = commit_fixture(self.root, self.data)
+        git('tag', 'v1.0')
+        path = self.root / self.data['artifacts'][0]['path']
+        before = path.read_bytes()
+        path.write_bytes(before + b'Corrupt export\n')
+        with self.assertRaisesRegex(ValueError, 'artifact was changed'):
+            check_published(self.root)
+        path.write_bytes(before)
+        manifest = self.root / 'submission/FINAL_RELEASE.json'
+        manifest.write_bytes(manifest.read_bytes() + b'\n')
+        with self.assertRaisesRegex(ValueError, 'manifest differs'):
+            check_published(self.root)
+
+    def test_published_check_requires_the_actual_tag_and_original_source(self):
+        git = commit_fixture(self.root, self.data)
+        with self.assertRaisesRegex(ValueError, 'could not be verified'):
+            check_published(self.root)
+        git('tag', 'v1.0')
+        self.assertEqual(check_published(self.root)['verified_documents'], 6)
+        # Even a tagged manifest must bind source bytes to the declared source commit.
+        path = self.root / self.data['sources'][0]['path']
+        path.write_bytes(path.read_bytes() + b'Unbound source change\n')
+        self.data['sources'][0].update(size_bytes=path.stat().st_size,
+                                      sha256=hashlib.sha256(path.read_bytes()).hexdigest())
+        self.data['tag'] = 'v1.0.1'
+        (self.root / 'submission/FINAL_RELEASE.json').write_text(json.dumps(self.data))
+        git('add', '.')
+        git('commit', '--quiet', '-m', 'Tag an invalid source binding')
+        git('tag', 'v1.0.1')
+        with self.assertRaisesRegex(ValueError, 'source differs'):
+            check_published(self.root)
 
     def test_bundle_contains_the_complete_clean_checkout_and_survives_extraction(self):
         git = commit_fixture(self.root, self.data)

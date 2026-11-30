@@ -13,7 +13,7 @@ import sys
 MAX_BYTES = 50_000_000  # Conservative interpretation of the course's 50 MB limit.
 BANNED_SUFFIXES = {'.o', '.obj', '.a', '.so', '.dylib', '.dll', '.exe', '.iso',
                    '.img', '.qcow', '.qcow2', '.vdi', '.vmdk', '.vhd', '.vhdx',
-                   '.pem', '.key', '.p12', '.pfx', '.pyc', '.pyo'}
+                   '.pem', '.key', '.p12', '.pfx', '.pyc', '.pyo', '.bc', '.class'}
 BANNED_DIRS = {'build', 'dist', 'CMakeFiles', '__pycache__', '.venv', 'venv',
                'large-traces'}
 SECRET_PATTERNS = (
@@ -39,6 +39,27 @@ def validate_identity(student_id: str, full_name: str) -> None:
         raise ValueError('Supply your actual full name.')
 
 
+def compiled_format(data: bytes) -> str:
+    """Recognize common build outputs even after their extension is removed."""
+    if data.startswith(b'\x7fELF'):
+        return 'ELF'
+    if data[:4] in {b'\xfe\xed\xfa\xce', b'\xce\xfa\xed\xfe',
+                    b'\xfe\xed\xfa\xcf', b'\xcf\xfa\xed\xfe',
+                    b'\xca\xfe\xba\xbe', b'\xbe\xba\xfe\xca',
+                    b'\xca\xfe\xba\xbf', b'\xbf\xba\xfe\xca'}:
+        # Java class files share the first universal Mach-O magic; both are outputs.
+        return 'Mach-O / Java class'
+    if data.startswith((b'BC\xc0\xde', b'\xde\xc0\x17\x0b')):
+        return 'LLVM bitcode'
+    if data.startswith((b'!<arch>\n', b'!<thin>\n')):
+        return 'object archive'
+    if data.startswith(b'MZ') and len(data) >= 64:
+        offset = int.from_bytes(data[60:64], 'little')
+        if offset >= 64 and data[offset:offset + 4] == b'PE\0\0':
+            return 'PE executable'
+    return ''
+
+
 def path_errors(path: str, size: int, data: bytes) -> list[str]:
     p = PurePosixPath(path)
     errors = []
@@ -54,6 +75,9 @@ def path_errors(path: str, size: int, data: bytes) -> list[str]:
         errors.append('prohibited generated or credential file')
     if (p.name == '.env' or p.name.startswith('.env.')) and p.name != '.env.example':
         errors.append('environment credential/configuration file')
+    kind = compiled_format(data)
+    if kind:
+        errors.append(f'prohibited compiled build output detected from content ({kind})')
     if any(pattern.search(data) for pattern in SECRET_PATTERNS):
         errors.append('possible credential detected; value intentionally not printed')
     return errors

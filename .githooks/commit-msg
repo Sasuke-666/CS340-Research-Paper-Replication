@@ -7,6 +7,7 @@ import sys
 root = Path(subprocess.check_output(['git', 'rev-parse', '--show-toplevel'], text=True).strip())
 sys.path.insert(0, str(root / 'scripts'))
 from check_repository import validate_identity
+from audit_git_history import load_roster, require_roster_identity
 
 
 def config(key):
@@ -18,6 +19,7 @@ def config(key):
 try:
     sid, name = config('cs340.studentId'), config('cs340.fullName')
     validate_identity(sid, name)
+    require_roster_identity(sid, name, load_roster(root / 'docs' / 'TEAM.csv'))
     if config('user.name') != name:
         raise ValueError('Local user.name must equal the actual configured full name.')
     lines = Path(sys.argv[1]).read_text(encoding='utf-8').splitlines()

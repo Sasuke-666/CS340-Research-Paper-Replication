@@ -6,6 +6,7 @@ import json
 from pathlib import Path, PurePosixPath
 import re
 import subprocess
+import tempfile
 import zipfile
 
 from report_config import report_identity
@@ -140,8 +141,64 @@ def check(root, manifest=None, check_commit=True):
             'status': 'passed'}
 
 
+def check_published(root):
+    """Verify a previously published snapshot while its working sources evolve.
+
+    The default check() remains the publication gate for current sources. This
+    explicit historical mode requires the exact manifest at an existing tag,
+    verifies its original source commit, and still rejects altered local exports.
+    It does not claim that the old documents describe the current working tree.
+    """
+    root = Path(root).resolve()
+    require(is_git_root(root), 'Published snapshot verification requires full Git history and tags')
+    name = 'submission/FINAL_RELEASE.json'
+    manifest_bytes = checked_path(root, name).read_bytes()
+    data = json.loads(manifest_bytes)
+    tag = checked_release_tag(data.get('tag'))
+
+    def git(*args):
+        return subprocess.check_output(['git', '-C', str(root), *args], stderr=subprocess.PIPE)
+
+    try:
+        tag_commit = git('rev-parse', '--verify', 'refs/tags/' + tag + '^{commit}').decode().strip()
+        git('merge-base', '--is-ancestor', tag_commit, 'HEAD')
+        require(git('show', tag_commit + ':' + name) == manifest_bytes,
+                'The current manifest differs from the published tag; run the current-source check')
+        source_commit = data.get('source_commit', '')
+        require(re.fullmatch(r'[0-9a-f]{40}', source_commit) is not None, 'Invalid source commit')
+        git('merge-base', '--is-ancestor', source_commit, tag_commit)
+        with tempfile.TemporaryDirectory(prefix='cs340-published-') as temporary:
+            snapshot = Path(temporary)
+            (snapshot / 'submission').mkdir()
+            (snapshot / name).write_bytes(manifest_bytes)
+            for section in ('sources', 'artifacts'):
+                for row in data.get(section, []):
+                    relative = row['path']
+                    current = checked_path(root, relative)
+                    frozen = git('show', tag_commit + ':' + relative)
+                    if section == 'sources':
+                        require(git('show', source_commit + ':' + relative) == frozen,
+                                'Published source differs from source_commit: ' + relative)
+                    else:
+                        require(current.read_bytes() == frozen,
+                                'Published artifact was changed locally: ' + relative)
+                    destination = snapshot / relative
+                    destination.parent.mkdir(parents=True, exist_ok=True)
+                    destination.write_bytes(frozen)
+            receipt = check(snapshot, check_commit=False)
+    except subprocess.CalledProcessError as error:
+        raise ValueError('Published tag, source objects or ancestry could not be verified') from error
+    receipt.update(git_commit_verified=True, release_commit=tag_commit,
+                   verification_scope='published_snapshot',
+                   current_sources_verified=False,
+                   note='Frozen documents and their historical sources verified; current source publication requires the default check.')
+    return receipt
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', type=Path, default=Path(__file__).resolve().parents[1])
+    parser.add_argument('--published', action='store_true',
+                        help='Verify the unchanged published tag and exports, allowing later working-source edits')
     args = parser.parse_args()
-    print(json.dumps(check(args.root), indent=2))
+    print(json.dumps(check_published(args.root) if args.published else check(args.root), indent=2))
