@@ -16,8 +16,12 @@ tests. Their review records state where assistance was
 used for execution, calculation and drafting.
 
 The group leader authorized the assisted maintenance, archive checks and
-document preparation for v1.0.3. These revisions added no benchmark
-measurements. The dated [development record](../docs/AI_USAGE.md)
+document preparation for v1.0.3, which added no benchmark measurements.
+On 30 November, the separately authorized maintenance registered and executed
+the clean-host and fixed-kernel VM engineering acceptances described in section
+5.6, and prepared the personal-account audit and revised v1.0.4 documents.
+Their new execution records remain separate from the historical scientific
+samples. The dated [development record](../docs/AI_USAGE.md)
 and [contribution table](../docs/CONTRIBUTIONS.csv) preserve the original authors,
 dates and study scopes. Personal rehearsal, oral understanding and course upload
 must be established through the members' own participation.

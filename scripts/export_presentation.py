@@ -7,6 +7,7 @@ from pathlib import Path
 import re
 import subprocess
 from tempfile import TemporaryDirectory
+from xml.dom import minidom
 from xml.etree import ElementTree as ET
 from xml.sax.saxutils import escape
 from zipfile import ZipFile
@@ -226,7 +227,18 @@ def export_pptx(destination, revision):
             rels = f'ppt/notesSlides/_rels/notesSlide{number}.xml.rels'
             changes[notes], changes[rels] = make_notes(base.read(notes), base.read(rels), paragraphs, links, revision)
         meta = 'docProps/core.xml'
-        changes[meta] = base.read(meta).replace(b'{{source_commit}}', revision.encode('ascii'))
+        core = minidom.parseString(base.read(meta).replace(b'{{source_commit}}', revision.encode('ascii')))
+        subjects = core.getElementsByTagNameNS('http://purl.org/dc/elements/1.1/', 'subject')
+        if len(subjects) != 1:
+            raise ValueError('Expected one presentation subject in the core properties')
+        subject = subjects[0]
+        for child in list(subject.childNodes):
+            subject.removeChild(child)
+        dated = revision_date(ROOT)
+        subject.appendChild(core.createTextNode(
+            f'CS340 final presentation, {dated.day} {dated:%B %Y}'))
+        # Preserve QName namespace declarations and the original creation timestamp.
+        changes[meta] = core.toxml(encoding='utf-8')
         with ZipFile(destination, 'w') as out:
             for entry in base.infolist():
                 out.writestr(entry, changes.get(entry.filename, base.read(entry)))

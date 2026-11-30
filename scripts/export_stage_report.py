@@ -263,7 +263,7 @@ def export(root, output, source=None, stem=None, report_date=None, repository_re
                 style = body
                 if text.startswith('**Table '):
                     style = ParagraphStyle('TableCaption', parent=body,
-                                           keepWithNext=not text.startswith('**Table A1.'))
+                                           keepWithNext=True)
                 story.append(Paragraph(inline(text), style))
             elif kind == 'table':
                 rows = block[1]
