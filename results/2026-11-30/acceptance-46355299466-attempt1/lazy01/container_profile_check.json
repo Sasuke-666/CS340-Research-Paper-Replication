@@ -1,0 +1,102 @@
+{
+  "machine": {
+    "system": "Linux",
+    "architecture": "x86_64",
+    "kernel_release": "7.0.0-1020-azure",
+    "kernel_version": "#21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:36:36 UTC 2026",
+    "os_release": {
+      "NAME": "Ubuntu",
+      "VERSION": "18.04.5 LTS (Bionic Beaver)",
+      "ID": "ubuntu",
+      "ID_LIKE": "debian",
+      "PRETTY_NAME": "Ubuntu 18.04.5 LTS",
+      "VERSION_ID": "18.04",
+      "HOME_URL": "https://www.ubuntu.com/",
+      "SUPPORT_URL": "https://help.ubuntu.com/",
+      "BUG_REPORT_URL": "https://bugs.launchpad.net/ubuntu/",
+      "PRIVACY_POLICY_URL": "https://www.ubuntu.com/legal/terms-and-policies/privacy-policy",
+      "VERSION_CODENAME": "bionic",
+      "UBUNTU_CODENAME": "bionic"
+    },
+    "python_version": "3.6.9",
+    "logical_cpus": 4,
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "cpu_models": [
+      "AMD EPYC 9V45 96-Core Processor"
+    ],
+    "memory_total": [
+      "16367500 kB"
+    ]
+  },
+  "commands": {
+    "clang": {
+      "command": [
+        "clang",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "clang version 10.0.0 \nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /workdir/PERIOD/clang+llvm/bin",
+      "stderr": ""
+    },
+    "gcc": {
+      "command": [
+        "gcc",
+        "-dumpfullversion",
+        "-dumpversion"
+      ],
+      "exit_code": 0,
+      "stdout": "7.5.0",
+      "stderr": ""
+    },
+    "source": {
+      "command": [
+        "git",
+        "-C",
+        "/workdir/PERIOD",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout": "cb8deb9a176e5bb292d70d46557dd61dc0e98069",
+      "stderr": ""
+    },
+    "make": {
+      "command": [
+        "make",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "GNU Make 4.1\nBuilt for x86_64-pc-linux-gnu\nCopyright (C) 1988-2014 Free Software Foundation, Inc.\nLicense GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>\nThis is free software: you are free to change and redistribute it.\nThere is NO WARRANTY, to the extent permitted by law.",
+      "stderr": ""
+    },
+    "cmake": {
+      "command": [
+        "cmake",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "cmake version 3.10.2\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake).",
+      "stderr": ""
+    }
+  },
+  "kernel_check": {
+    "reference_release": "7.0.0-1017-azure",
+    "observed_release": "7.0.0-1020-azure",
+    "matches_reference": false,
+    "strict_reference_required": false,
+    "kernel_is_pinned_by_container": false
+  },
+  "problems": [],
+  "schema_version": 1,
+  "scope": "container",
+  "captured_at_utc": "2026-11-30T04:46:50.434640+00:00",
+  "mode": "new-host",
+  "profile_sha256": "105a70b3b39f4b675636e5eef4d31711995fdd2b77c5a6111414a455d9c0c483",
+  "kernel_policy": "Docker pins userland, not the host kernel. New-host mode records the actual Docker daemon kernel. Strict-reference mode rejects a kernel different from reference_kernel_release; it does not install, provision or freeze a kernel, or establish identical hardware.",
+  "passed": true
+}
