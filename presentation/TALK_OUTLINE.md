@@ -1,11 +1,32 @@
 # PERIOD replication: talk and defence outline
 
-Content revision: 25 November 2026, Macau/Beijing time (v1.0.3).
+Content revision: 30 November 2026, Macau/Beijing time (v1.0.4).
 Use this outline with the [fourteen slides](SLIDES.md). It explains the results
 in Chinese, gives concise English messages and provides an offline demonstration
-and answers to likely questions. The [report](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/blob/v1.0.3/report/EXPANDED_REPORT.md)
-contains the full analysis. Confirm the official duration and speaking
-arrangements before choosing how much of the material to present.
+and answers to likely questions. The [report](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/blob/v1.0.4/report/EXPANDED_REPORT.md)
+contains the full analysis. The supplied Presentation Instruction specifies a five-minute
+English talk, two minutes of English questions and participation by every member.
+
+## Five-minute delivery
+
+Use slides 1, 3, 5, 10, 11 and 14 for the main talk. Slides 2, 4, 6–9, 12 and 13
+remain available for questions. All three members speak in English. The detailed
+Chinese explanations below support preparation.
+
+| Time | Member and slide | Spoken task |
+| --- | --- | --- |
+| 0:00–0:20 | Sun, slide 1 | Name the paper, team and partial-reproduction conclusion |
+| 0:20–1:10 | Sun, slide 3 | Explain period constraints and execution feedback in twenty seconds, then C1/C2, five-case scope and the pinned environment |
+| 1:10–2:10 | Sun, slide 5 | Explain four reductions and one tie: account uses 65 versus 136 requests. Its original first-failure mean 10.1 versus the paper's 2 explains partial reproduction |
+| 2:10–3:10 | Li, slide 10 | Explain the independent account host, ten pairs, and why its first-failure results remain a separate sample |
+| 3:10–4:10 | He, slide 11 | Explain the shared-state failure, the necessary order and five replays of one selected witness |
+| 4:10–4:45 | Sun, slide 14 | State C1 partial agreement, C2's driver-configuration scope and the principal limitation |
+| 4:45–5:00 | All | Buffer for handovers and the final sentence |
+
+This is a preparation plan. No completed rehearsal or oral performance is asserted.
+For the two-minute question period, the member responsible for the evidence answers
+first. Keep the six-log recount output open in advance if asked about auditability.
+A complete rebuild is outside the five-minute presentation window.
 
 ## 1. The problem and method
 
@@ -248,7 +269,7 @@ python3 scripts/recount_twostage_acceptance.py
 | 8:00–9:30 | 13，李扬烁、何博宇 | 李从报告定位验收汇总与原始日志；何运行六日志复算，说明二次分析和合成测试分别验证了什么。 |
 | 9:30–10:00 | 14，孙皓扬 | 给出逐项结论、总体部分复现判断，说明尚缺哪类轨迹证据。 |
 
-若正式时长较短，孙保留第 5、6 页两个结果并口头概括拓展，李保留独立宿主对照，何用第 13 页的预存汇总代替现场运行。个人讲解和联合排练由三人实际完成后记录。
+此十分钟安排仅供完整证据复习。正式演讲遵循本文开头的五分钟安排与六页主讲路线。个人讲解和联合排练由三人实际完成后记录。
 
 ## 8. Questions to prepare
 
@@ -268,7 +289,7 @@ python3 scripts/recount_twostage_acceptance.py
 | Does a zero standard deviation prove determinism? | It describes the observed repeated metric. Execution traces and other failure metrics can still vary, and a finite sample does not establish universal behavior. |
 | How can identical requested schedules produce different failure observations? | A shared final period can permit different mutex-acquisition orders. The `account` source gives a conditional example; a validated execution trace is required to attribute a particular recorded outcome. See report §8.3 and S9. |
 | How is the missing original account archive handled? | The failed job, absent artifact and unavailable logs remain documented. Its attempt/completion counts and failure cause are unknown. A registered recovery uses a new host and keeps its observable results separate. See S10. |
-| What did each member do? | Name the actual commits and evidence in [the contribution record](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/blob/v1.0.3/docs/CONTRIBUTIONS.csv); distinguish submitted work from human review or explanation still awaiting completion. |
+| What did each member do? | Name the actual commits and evidence in [the contribution record](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/blob/v1.0.4/docs/CONTRIBUTIONS.csv); distinguish submitted work from human review or explanation still awaiting completion. |
 | Is the twostage table an observed instruction trace? | It gives a source-derived necessary partial order and the observed assertion. Exact preemption points, a unique lock order and final shared-state values remain unknown. See S14. |
 | What does the twostage 5/5 replay result establish? | Five consecutive calls replayed the selected witness and produced the matching assertion on the recorded build and host. It supplies no unconditional or cross-host reliability guarantee. See S15. |
 | Does the account supplementary review claim new measurements? | PR #3 analyses existing evidence and adds request-sequence checks. PR #5 audits report traceability and improves narrative figure/table callouts. Their contribution scopes remain separate from original measurements. See S16. |
@@ -292,8 +313,8 @@ Our overall verdict is partial reproduction.
   ICSE 2022, DOI: 10.1145/3510003.3510178.
   [Original paper](https://wcventure.github.io/pdf/ICSE2022_PERIOD.pdf),
   sections 2.2 and 3 for the method; Table 2 for paper references.
-- S2. [Expanded report](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/blob/v1.0.3/report/EXPANDED_REPORT.md), with numbered tables,
-  figures, scoped verdicts and original data references at the `v1.0.3` revision.
+- S2. [Expanded report](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/blob/v1.0.4/report/EXPANDED_REPORT.md), with numbered tables,
+  figures, scoped verdicts and original data references at the `v1.0.4` revision.
 - S3. [Registered comparison protocol](../experiments/2026-11-07/COMPARISON_PROTOCOL.md).
 - S4. [Compatibility protocol](../experiments/2026-11-07/COMPATIBILITY_PROTOCOL.md)
   and [source/attribution record](../docs/SOURCES.md).

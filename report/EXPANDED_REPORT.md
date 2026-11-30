@@ -1,6 +1,6 @@
 # PERIOD Replication and Controlled Diagnostics
 
-CS340 Operating Systems · Final report revised 25 November 2026. The measurements below keep their original dates. The 14 November layout diagnostic, 15 November twostage replay and 22 November engineering acceptance are separate studies.
+CS340 Operating Systems · Final report revised 30 November 2026. The measurements below keep their original dates. The 14 November layout diagnostic, 15 November twostage replay and 22 November engineering acceptance are separate studies.
 
 Group members: Sun Haoyang 孙皓扬 (1240001201), Li Yangshuo 李扬烁 (1240001156), and He Boyu 何博宇 (1240000576). Section 10 records each member's contribution and review status.
 
@@ -183,6 +183,22 @@ He Boyu's source study follows the default one-writer/one-reader twostage progra
 
 The selected witness comes from PERIOD repetition 1, test 4 in archive 42381922637. On 15 November, run 43681034375 rebuilt the pinned source in the recorded image and replayed that witness five times with the stock driver. All five outputs contain the line-48 funcB assertion after the reproduction marker. The 12 host/build/replay files are checksummed, and the rebuilt target hash matches the original archive's target hash. The assertion is the success criterion; the wrapper's zero exit code alone would be insufficient. These five replays show repeatability for this input, build and host [9]. They are not an estimate of unconditional replay reliability or extra samples for the earlier exploration tables.
 
+### 5.6 Repository validation on 30 November
+
+The maintained container entry point was rebuilt on five clean hosted machines
+in [run 46355299466](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/actions/runs/46355299466).
+All five builds succeeded. This separate batch records 30 complete comparisons,
+15 complete pairs and 40 completed witness diagnostics. Its
+[acceptance receipt](../results/2026-11-30/summaries/acceptance-46355299466-attempt1/acceptance.json)
+is linked to its [raw archive](../results/2026-11-30/acceptance-46355299466-attempt1/), whose batch manifest and case environment files retain the source commit and host identities. The kernels differed between
+those machines, which motivated the fixed-kernel VM procedure registered in the
+[separate protocol](../experiments/2026-11-30/FIXED_VM_ACCEPTANCE.md).
+The VM path pins the booted Ubuntu kernel through a checksummed image, verifies
+its operating-system and kernel packages plus kernel binary before and after
+measurement, and retains the pinned PERIOD container and compiler environment.
+New acceptance observations have separate scopes and leave the historical
+estimates unchanged.
+
 ## 6. Single-factor depth-bound extension
 
 The original follow-up also varied depth on one reorder_3 binary and host. Depth was the only changed factor: 1, 2 and 3, in balanced repetition orders (1,2,3), (3,1,2), (2,3,1), with the same input and budget and three repetitions per condition. Bounds 1 and 2 extend the paper's depth-3 setting. Table 7 reports this study, whose timings are kept separate from the expanded comparison.
@@ -338,11 +354,11 @@ Table 13 records the member contributions and their source submissions.
 
 | Member | Recorded contribution | Submission evidence |
 | --- | --- | --- |
-| Sun Haoyang, 孙皓扬, 1240001201, Sasuke-666 | Confirmed identities and authorized studies and integration; coordinated the registered fresh-host acceptance, evidence checks, member integrations and final report/presentation handoff; authorized the final parser fixes and release reconciliation | Protocols bddb831, ea273fe4 and 2de3787; acceptance archive 7284180; member PR integrations and dated contribution record [7, 12] |
+| Sun Haoyang, 孙皓扬, 1240001201, Sasuke-666 | Confirmed identities and authorized studies and integration; coordinated the registered fresh-host acceptance, evidence checks, member integrations and final report/presentation handoff; authorized the final parser fixes, Git-history audit, fixed-kernel VM validation and release reconciliation | Protocols bddb831, ea273fe4 and 2de3787; acceptance archive 7284180; member PR integrations, [30 November audit](../docs/GIT_HISTORY_CHECK_20261130.md) and [personal account evidence](../docs/INDIVIDUAL_ASSESSMENT_1240001201.md), with dated contributions [7, 12] |
 | Li Yangshuo, 李扬烁, 1240001156, barkhorn996 | Submitted the independent 20-call account rerun and retained setup failure; later added cross-batch and report traceability reviews, release/Windows verification, independent acceptance metrics and parser checks | PR #2: 8ce522d and 9f30843 [5]; PR #3: 94a35c3 and d907517 [10]; PR #5: 7ac3a655 [11]; PR #8: 69484e3 [15] |
 | He Boyu, 何博宇, 1240000576, heboyu0714 | Submitted the 26-log four-thread audit, twostage source-derived partial order and five witness replays; independently recounted six later acceptance logs, revised the presentation and added three synthetic recount regressions | PR #1: b02adef5 [7]; PR #4 and run 43681034375 [9]; PR #6: 9b0f265 and 2aea86e [13]; PR #7: 95731d9 and e4db8da [14] |
 
-The report and evidence are archived in release v1.0.3. Table 13 and the dated
+The current report and evidence are bound by the v1.0.4 document manifest. Table 13 and the dated
 contribution record [7] identify who submitted each measurement, analysis and
 test. The AI usage statement describes assistance with implementation, execution
 and writing.

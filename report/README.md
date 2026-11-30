@@ -1,9 +1,9 @@
 # English final report
 
 [EXPANDED_REPORT.md](EXPANDED_REPORT.md) is the current report, revised on
-25 November 2026. The reviewed PDF and editable Word copy are in
-[submission/](../submission/README.md). The current release is `v1.0.3`. The report identifies the three confirmed
-members and traces their work through PRs #1–#8. Measurement batches and
+30 November 2026. The reviewed PDF and editable Word copy are in
+[submission/](../submission/README.md). The current release is `v1.0.4`. The report identifies the three confirmed
+members and traces their work through PRs #1–#8 and the dated maintainer validation records. Measurement batches and
 conclusions retain their original scope. [PILOT_REPORT.md](PILOT_REPORT.md)
 and the earlier tags preserve the earlier work.
 
@@ -18,7 +18,7 @@ host records. Appendix A collects the setup differences. The final sections
 record contributions, references and the required usage statement.
 
 Use the [final submission checklist](../docs/FINAL_SUBMISSION_CHECKLIST.md) to
-match the evidence to the course criteria. The [validation record](../docs/FINAL_VALIDATION_V1_0_3.md)
+match the evidence to the course criteria. The [validation record](../docs/FINAL_VALIDATION_V1_0_4.md)
 documents this integration. Earlier checks remain in
 [24 November final validation](../docs/FINAL_VALIDATION_20261124.md),
 [22 November validation](../docs/VALIDATION_20261122.md),
@@ -37,8 +37,8 @@ make report
 
 The exporter writes these working copies to `report/export/`:
 
-- `CS340_PERIOD_Final_Report_20261125.pdf`
-- `CS340_PERIOD_Final_Report_20261125.docx`
+- `CS340_PERIOD_Final_Report_20261130.pdf`
+- `CS340_PERIOD_Final_Report_20261130.docx`
 
 [REVISION_DATE](REVISION_DATE) controls the default filenames and footer date;
 an explicit date that disagrees with it is rejected. Working exports are ignored
@@ -62,6 +62,6 @@ does not verify a result.
 The course requires the report in English as a PDF. Confirm the exact deadline,
 portal and any naming rule from the course notice, then retain the upload receipt.
 The [course requirements](../docs/COURSE_REQUIREMENTS.md) and
-[Chinese member handbook](../docs/MEMBER_ACTIONS_ZH.md) list the registration receipt and pending presentation details. The handbook supports task assignment
+[Chinese member handbook](../docs/MEMBER_ACTIONS_ZH.md) record the confirmed five-minute English talk and two-minute English question format, and the remaining course-upload receipt. The handbook supports task assignment
 and rehearsal; the English report is the academic submission. An editable
 [review template](../docs/reviews/REVIEW_TEMPLATE.md) is also available.

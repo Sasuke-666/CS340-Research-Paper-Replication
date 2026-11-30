@@ -1,11 +1,11 @@
 # Final presentation materials
 
-Content revision: 25 November 2026, Macau/Beijing time (v1.0.3).
+Content revision: 30 November 2026, Macau/Beijing time (v1.0.4).
 
 [SLIDES.md](SLIDES.md) contains the fourteen slides, with concise English text,
 Chinese speaker notes and sources for each slide. The [talk and defence
 outline](TALK_OUTLINE.md) explains the results in more detail and includes an
-offline demonstration. Use the [expanded report](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/blob/v1.0.3/report/EXPANDED_REPORT.md)
+offline demonstration. Use the [expanded report](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/blob/v1.0.4/report/EXPANDED_REPORT.md)
 for the full analysis and experimental details.
 
 ## Presentation files
@@ -13,15 +13,18 @@ for the full analysis and experimental details.
 The editable PowerPoint and its PDF preview are available through
 [submission/](../submission/README.md):
 
-- `CS340_PERIOD_Final_Presentation_20261125.pptx`
-- `CS340_PERIOD_Final_Presentation_20261125.pdf`
+- `CS340_PERIOD_Final_Presentation_20261130.pptx`
+- `CS340_PERIOD_Final_Presentation_20261130.pdf`
 
 The deck has fourteen slides, nine editable data tables and one native chart.
+Its default PowerPoint custom show selects slides 1, 3, 5, 10, 11 and 14 for the
+five-minute talk. All fourteen slides remain in their original order for questions,
+and the PDF contains the full fourteen-slide preview.
 Chinese explanations and evidence links are in the speaker notes. The
-[v1.0.3 release](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/releases/tag/v1.0.3)
+[v1.0.4 release](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/releases/tag/v1.0.4)
 packages these files with the report and member handbook. The
-[validation record](../docs/FINAL_VALIDATION_V1_0_3.md) documents the export
-and visual review. Current report and contribution links use `v1.0.3`;
+[validation record](../docs/FINAL_VALIDATION_V1_0_4.md) documents the export
+and visual review. Current report and contribution links use `v1.0.4`;
 references to historical protocols and measurements retain their fixed commits
 and original dates.
 
@@ -95,12 +98,14 @@ the unique instruction trace remains unknown.
 
 ## Course arrangements and preparation
 
-The project document refers to a separate Presentation Instruction, which is
-absent from the inspected materials. The tentative presentation date is
-1 December 2026. Confirm the actual date, duration, slide limit, speaking
-allocation and submission format against that instruction. Fourteen slides is
-the group’s content choice. On 25 November, the team lead relayed the instructor’s
-confirmation that Sun Haoyang, Li Yangshuo and He Boyu form the project team.
+The supplied Presentation Instruction requires a five-minute English talk followed
+by two minutes of English questions, with every group member participating. The
+17 and 24 November classroom transcripts identify 1 December for the presentation
+and 15 December for the English PDF report. Check the actual class slot and upload
+notice. Fourteen slides provide the complete evidence deck. For the timed talk,
+use slides 1, 3, 5, 10, 11 and 14 and keep the remaining slides available for questions.
+The [five-minute speaking plan](TALK_OUTLINE.md#five-minute-delivery) allocates a
+substantive section to each of the three confirmed members.
 
 Use the [member handbook](../docs/MEMBER_ACTIONS_ZH.md) to prepare individual
 explanations and handovers. Describe contributions and assistance consistently

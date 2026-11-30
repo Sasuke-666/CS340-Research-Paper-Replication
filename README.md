@@ -17,11 +17,11 @@ shared-memory capacity change and independent member checks.
 
 | To do | Entry point |
 | --- | --- |
-| Assess Git History Check | [30 November rubric audit](docs/GIT_HISTORY_CHECK_20261130.md), including weekly push evidence, actual account contributions and the remaining historical/tag questions |
+| Assess Git History Check | [30 November rubric audit](docs/GIT_HISTORY_CHECK_20261130.md), including weekly push evidence, actual account contributions and disclosed historical limits |
 | Read the findings | [English report](report/EXPANDED_REPORT.md), especially §§1–4 for results, §5 for discrepancies, §6 for the extension and §8 for the capacity study |
-| Download the final documents | [Report, presentation and Chinese handbook](submission/README.md), or the [complete v1.0.3 bundle](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/releases/tag/v1.0.3) |
+| Download the final documents | [Report, presentation and Chinese handbook](submission/README.md), or the [v1.0.4 revision](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/releases/tag/v1.0.4) |
 | Check the archived evidence | [Clone and run the offline checks](#clone-and-verify-the-archived-evidence); no Docker workload is needed |
-| Run a new experiment | [Linux/Docker instructions](#independently-rebuild-and-run-a-comparison), including settings and expected runtime |
+| Run a new experiment | [Fixed-kernel VM instructions](#provision-the-fixed-kernel-vm) or [Linux/Docker instructions](#independently-rebuild-and-run-a-comparison), including settings and expected runtime |
 | Prepare the presentation | [Fourteen-slide source](presentation/SLIDES.md), [Chinese speaking notes and questions](presentation/TALK_OUTLINE.md), [member preparation](docs/MEMBER_ACTIONS_ZH.md) |
 | Check course requirements and contributions | [Rubric map](docs/FINAL_SUBMISSION_CHECKLIST.md), [actual contributions](docs/CONTRIBUTIONS.csv), [weekly progress](docs/WEEKLY_PROGRESS.md) and [course requirements](docs/COURSE_REQUIREMENTS.md) |
 
@@ -41,7 +41,12 @@ historical identity omission exists. Commit `9c9af456` contains Li Yangshuo's
 student ID but omits his full name. The maintenance gate prints that exact
 known violation and rejects any additional one; it does not award retrospective
 credit or alter the original message. The [rubric audit](docs/GIT_HISTORY_CHECK_20261130.md)
-links the actual member-account and push evidence.
+links the actual member-account and push evidence. Sun Haoyang's separate
+[personal assessment](docs/INDIVIDUAL_ASSESSMENT_1240001201.md) verifies the
+48 commits associated with his own account at baseline `f062cebb`; all 48 include
+his ID and full name. Nine automation commits are counted separately. The
+snapshot records its exact revision and does not assert later commits were
+already reviewed. Run `make audit-personal` to verify it against the Git objects.
 
 Fresh workload execution uses the [comparison instructions below](#independently-rebuild-and-run-a-comparison).
 The [environment reference](experiments/environment/period-reference.json)
@@ -59,23 +64,22 @@ has its own raw archive. `make audit-git-history-acceptance` independently
 rechecks it; that target is also included in `make audit` and Linux/Windows CI.
 The historical report's samples are unchanged.
 
-Repository maintenance after 25 November is separate from the six published
-documents below. `make verify-published` checks those files against the unchanged
-`v1.0.3` tag and original source commit. Publication of newly exported documents
-still uses the strict current-source validator. The exact `v1.0` final-tag
-requirement remains an explicit issue in the audit; the older published tag
-and assets are retained consistently.
+## Final documents and the course tag
 
-## Published documents — 25 November 2026
+The 30 November `v1.0.4` candidate updates the report, editable presentation and
+Chinese handbook to the maintained source. The [validation record](docs/FINAL_VALIDATION_V1_0_4.md)
+and [document manifest](submission/FINAL_RELEASE.json) identify the source commit,
+checks and six exported documents. The [release page](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/releases/tag/v1.0.4)
+is the publication record. Current-source publication uses the strict validator.
+`make verify-published` additionally verifies the exact published tag and artifacts.
 
-Release **v1.0.3** names the three students confirmed by the instructor, as
-reported by the group leader on 25 November. It contains the English report,
-the editable presentation with Chinese speaker notes, the submission handbook
-and the archived evidence. The [rubric map](docs/FINAL_SUBMISSION_CHECKLIST.md)
-links the requirements to the work. The [validation record](docs/FINAL_VALIDATION_V1_0_3.md)
-identifies the source, checks and exported documents. The course-required
-`v1.0`, the prose revision `v1.0.1` and the member integration `v1.0.2` remain
-available in [Releases](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/releases).
+Course-tag finalization verifies that `v1.0` points to the same commit and has the
+same seven asset hashes as v1.0.4. Before that update, it archives the original
+v1.0 commit and all seven original assets under `v1.0-original-20261124` and
+verifies their identities. The source history, member authors and measurement
+dates remain unchanged. Releases v1.0.1–v1.0.3 retain their original snapshots.
+The [rubric map](docs/FINAL_SUBMISSION_CHECKLIST.md) links the grading requirements
+to the work.
 
 The report's fresh-host acceptance was completed on **22 November**.
 [Run 45015126850](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/actions/runs/45015126850)
@@ -179,6 +183,67 @@ The CI job `windows-archive-audit` also checks the historical comparison, layout
 independent member evidence and report. Fresh benchmark builds and executions
 use the documented x86_64 Linux/Docker environment below. The member's original
 Windows failure transcript remains preserved in [PR #6's audit record](docs/reviews/1240000576-audit-20261122.txt).
+
+## Provision the fixed-kernel VM
+
+This path boots an immutable Ubuntu cloud image and runs the existing experiment
+inside the pinned PERIOD Docker image. It fixes the guest kernel as well as the
+container userland and compiler versions. Use a Linux x86-64 host with readable
+and writable `/dev/kvm`, at least 8 GiB host RAM and about 12 GiB free disk space.
+Each VM uses 2 virtual CPUs, 6 GiB RAM and a 40 GiB sparse disposable disk. Run one
+VM at a time on a laptop. Physical CPU and QEMU package versions are recorded;
+this new engineering batch keeps its own timing and failure observations.
+
+On a clean Ubuntu 24.04 host, install the provisioning tools:
+
+```bash
+sudo apt-get update
+sudo apt-get install -y --no-install-recommends qemu-system-x86 qemu-utils cloud-image-utils curl openssh-client python3 git
+test -r /dev/kvm && test -w /dev/kvm
+```
+
+If the last command fails, enable hardware virtualization and give your account
+membership of the system's `kvm` group, then start a new login session. The
+script requires KVM and fails clearly when it is unavailable. It never silently
+substitutes the host kernel. No preinstalled Docker engine is needed on the host.
+
+The checked-in [VM profile](experiments/environment/period-fixed-vm.json) fixes
+Canonical's dated image and SHA-256, Ubuntu 24.04 guest packages, Linux
+`6.8.0-147-generic`, the Docker 28.0.4 static archive and its SHA-256, and the
+PERIOD image/source pins. Guest package upgrades are disabled. The script checks
+the actual booted kernel, its package version and binary hash, the Docker engine,
+and the kernel seen inside the container. A changed download is rejected.
+
+After the clone above, run a complete main-case comparison:
+
+```bash
+VM_OUT="${TMPDIR:-/tmp}/cs340-fixed-account-$(date -u +%Y%m%dT%H%M%SZ)"
+bash scripts/period_fixed_vm.sh account "$VM_OUT"
+```
+
+The command creates the VM, verifies the downloads, boots the fixed kernel,
+installs the pinned engine, builds the pinned instrumentation and target, and
+runs three pairs with the registered 240-second per-call limit. A boot-only
+infrastructure check is available as `bash scripts/period_fixed_vm.sh boot FRESH_OUT`.
+For all five programs, give each VM a new output directory:
+
+```bash
+VM_BATCH="${TMPDIR:-/tmp}/cs340-fixed-batch-$(date -u +%Y%m%dT%H%M%SZ)"
+mkdir "$VM_BATCH"
+for CASE in reorder_3 reorder_4 account lazy01 twostage; do
+  bash scripts/period_fixed_vm.sh "$CASE" "$VM_BATCH/$CASE" || break
+done
+```
+
+Allow roughly 15–45 minutes per fresh VM including downloads and builds; this is
+a planning estimate, and network/hardware can change it. `OUT/vm/` records image
+checksums, host/QEMU information, serial output, before/after kernel evidence,
+Docker versions and exit stages. `OUT/measurement/` preserves the comparison
+wrapper's raw logs, source records and manifests. Existing output directories
+are refused. A nonzero exit is a failed or incomplete attempt, whose available
+logs remain for diagnosis. VM disks, SSH keys and Docker archives stay outside
+Git and the measurement archive. See the [registered protocol](experiments/2026-11-30/FIXED_VM_ACCEPTANCE.md)
+for the five-case acceptance conditions and independently checked outcomes.
 
 ## Independently rebuild and run a comparison
 
@@ -568,8 +633,8 @@ The 17 and 24 November classroom transcripts identify 1 December for the
 presentation and 15 December for the English PDF report. The
 [course requirements](docs/COURSE_REQUIREMENTS.md) distinguish the written
 rules and the transcript's remaining uncertainty about the final Git check.
-The initial final submission is tagged
-`v1.0`; the prose revision is `v1.0.1` and the final member integration is
-`v1.0.2`. The current submission is `v1.0.3`. The release links provide
+The latest source/document candidate is `v1.0.4`; the course-tag finalization
+checks its exact identity with `v1.0`, preserving the original release as a
+dated archive. The release links provide
 the reviewed documents and complete source/evidence bundles. The course portal receipt and oral presentation
 remain actions for the registered members.

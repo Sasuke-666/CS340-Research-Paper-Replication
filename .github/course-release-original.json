@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "repository": "Sasuke-666/CS340-Research-Paper-Replication",
+  "old_commit": "7634e7e381983d5092f9a3e764d0b84f2e4263b7",
+  "release_id": 456449405,
+  "tag_name": "v1.0",
+  "name": "CS340 PERIOD final submission v1.0",
+  "body": "# CS340 PERIOD final submission v1.0\n\nFinal report and presentation revision: 24 November 2026.\n\nThis release preserves a bounded reproduction of PERIOD on five programs, a\nsingle-factor depth extension, controlled capacity diagnostics and genuine\nmember submissions. The overall scientific verdict remains **partially\nreproduced**. All historical attempts, censored results and missing evidence\nretain their original scopes and dates.\n\n## Final changes\n\n- Integrates all six member pull requests, including He Boyu's independent\n  recount of the six twostage acceptance logs.\n- Repairs Windows path serialization and derived-text newlines while keeping\n  strict checksums for original evidence. Adds native Windows archive checks.\n- Completes the English report, fourteen-slide editable presentation with\n  Chinese speaker notes, and Chinese submission/defence handbook.\n- Binds the six frozen document files to their source revision and SHA-256\n  hashes, then publishes only after the Linux and Windows checks succeed.\n\n## Download and reproduce\n\nThe six individual files are attached. The complete delivery ZIP also contains\nthe tracked repository and raw evidence without Git metadata. Read\n`Repository/README.md` in that bundle, or clone this repository at `v1.0`.\n\n`make check` validates the maintained code and repository rules. `make audit`\nrecounts preserved evidence and verifies the published report. The main\nexperiments use the README's pinned x86_64 Linux/Docker procedure.\n\nThe 22 November fresh-host acceptance has its own 30 complete comparison calls,\n15 pairs, 40 separate diagnostic calls and five successful builds. It does not\nreplace the historical 106 attempts, 96 complete calls and 43 complete pairs.\nThe independent member run, depth extension, capacity batches and five fixed-\nwitness replays retain their own denominators.\n\nCourse-platform submission, confirmed presentation arrangements and actual\nmember rehearsal remain actions for the registered students. This release\nrecords the final technical delivery, not a course submission receipt or grade.\n",
+  "created_at": "2026-11-24T07:52:48Z",
+  "published_at": "2026-11-24T07:53:40Z",
+  "immutable": false,
+  "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/releases/tag/v1.0",
+  "observed_date_utc": "2026-11-30",
+  "source_api": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/releases/tags/v1.0",
+  "assets": [
+    {
+      "id": 786230637,
+      "name": "CS340_Final_Deliverables_20261124.zip",
+      "size": 9004790,
+      "digest": "sha256:c098a54210911f87050ccf3ad45a1a4b8c35bc1abb7b7c8d81c767ddc973abd0",
+      "state": "uploaded",
+      "created_at": "2026-11-24T07:53:38Z",
+      "updated_at": "2026-11-24T07:53:39Z",
+      "content_type": "application/zip",
+      "url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/releases/assets/786230637",
+      "browser_download_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/releases/download/v1.0/CS340_Final_Deliverables_20261124.zip"
+    },
+    {
+      "id": 786230606,
+      "name": "CS340_Final_Submission_Handbook_20261124.docx",
+      "size": 43260,
+      "digest": "sha256:e727b20858c89c8a9329d96cdfe531d3bd48b7a4584bb20dc7e5e1f11f6c6c80",
+      "state": "uploaded",
+      "created_at": "2026-11-24T07:53:38Z",
+      "updated_at": "2026-11-24T07:53:38Z",
+      "content_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/releases/assets/786230606",
+      "browser_download_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/releases/download/v1.0/CS340_Final_Submission_Handbook_20261124.docx"
+    },
+    {
+      "id": 786230605,
+      "name": "CS340_Final_Submission_Handbook_20261124.pdf",
+      "size": 308865,
+      "digest": "sha256:54903562c28bc417c56806170cbda1e17d18997764cbb0da7e54e1cd704611fb",
+      "state": "uploaded",
+      "created_at": "2026-11-24T07:53:38Z",
+      "updated_at": "2026-11-24T07:53:38Z",
+      "content_type": "application/pdf",
+      "url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/releases/assets/786230605",
+      "browser_download_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/releases/download/v1.0/CS340_Final_Submission_Handbook_20261124.pdf"
+    },
+    {
+      "id": 786230615,
+      "name": "CS340_PERIOD_Final_Presentation_20261124.pdf",
+      "size": 258741,
+      "digest": "sha256:f1873892f7a3bdd0eb722016eacf466b69bfc73b42b8c2ff42f0d1cd6c418f6c",
+      "state": "uploaded",
+      "created_at": "2026-11-24T07:53:38Z",
+      "updated_at": "2026-11-24T07:53:38Z",
+      "content_type": "application/pdf",
+      "url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/releases/assets/786230615",
+      "browser_download_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/releases/download/v1.0/CS340_PERIOD_Final_Presentation_20261124.pdf"
+    },
+    {
+      "id": 786230613,
+      "name": "CS340_PERIOD_Final_Presentation_20261124.pptx",
+      "size": 83908,
+      "digest": "sha256:61e186c62cb48b9fbf4ed6935471fc44b9d4d369dd808bc6aa39b637b163554f",
+      "state": "uploaded",
+      "created_at": "2026-11-24T07:53:38Z",
+      "updated_at": "2026-11-24T07:53:38Z",
+      "content_type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+      "url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/releases/assets/786230613",
+      "browser_download_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/releases/download/v1.0/CS340_PERIOD_Final_Presentation_20261124.pptx"
+    },
+    {
+      "id": 786230616,
+      "name": "CS340_PERIOD_Final_Report_20261124.docx",
+      "size": 341144,
+      "digest": "sha256:e39196358c719e91aca7a309d4ac0bd1c2a2c48979953c60b0de5b6d7aef7f9d",
+      "state": "uploaded",
+      "created_at": "2026-11-24T07:53:38Z",
+      "updated_at": "2026-11-24T07:53:38Z",
+      "content_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/releases/assets/786230616",
+      "browser_download_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/releases/download/v1.0/CS340_PERIOD_Final_Report_20261124.docx"
+    },
+    {
+      "id": 786230639,
+      "name": "CS340_PERIOD_Final_Report_20261124.pdf",
+      "size": 490282,
+      "digest": "sha256:3311ccc32b6f4b396c43ae34d1ffa5eab825d5d954ee581471440d2514f99bb1",
+      "state": "uploaded",
+      "created_at": "2026-11-24T07:53:38Z",
+      "updated_at": "2026-11-24T07:53:39Z",
+      "content_type": "application/pdf",
+      "url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/releases/assets/786230639",
+      "browser_download_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/releases/download/v1.0/CS340_PERIOD_Final_Report_20261124.pdf"
+    }
+  ],
+  "body_sha256": "89ee2866051d41c919603c934b3078d281e08ba8e66d9364289789850cc0ca2c"
+}

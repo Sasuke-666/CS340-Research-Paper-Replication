@@ -1,7 +1,7 @@
 PYTHON ?= python3
 EVIDENCE_DIR ?= results/local-$(shell date -u +%Y%m%dT%H%M%SZ)
 
-.PHONY: help check pilot followup comparison summarize report checklist presentation deliverables audit summarize-comparisons audit-comparisons audit-member layout audit-layout summarize-layout audit-member-reviews audit-report audit-acceptance audit-twostage audit-validation audit-git verify-published reviewer-check audit-git-history-acceptance
+.PHONY: help check pilot followup comparison summarize report checklist presentation deliverables audit summarize-comparisons audit-comparisons audit-member layout audit-layout summarize-layout audit-member-reviews audit-report audit-acceptance audit-twostage audit-validation audit-git verify-published reviewer-check audit-git-history-acceptance audit-personal
 help:
 	@printf '%s\n' 'make check: unit tests and repository checks' 'make pilot: build and run the pinned three-case pilot in Docker' 'make followup: controlled depth extension and fixed-witness replay' 'make comparison CASE=reorder_3: ten paired repetitions with the compatible serialized baseline' 'make summarize: regenerate the archived summaries' 'make audit: verify raw evidence, summaries and report tables' 'make audit-report: check report numbers, scope and references' 'make deliverables: export all six report, slide and handbook files' 'make layout CASE=account: run the capacity-only diagnostic in Docker' 'make summarize-layout: regenerate the registered diagnostic tables' 'Override EVIDENCE_DIR for a fresh experiment output directory.'
 check:
@@ -10,8 +10,11 @@ check:
 
 # Requires a full Git clone with tags. The known historical message omission
 # remains visible; --allow-known-exceptions prevents only new violations.
-reviewer-check: check audit verify-published
+reviewer-check: check audit audit-personal verify-published
 	$(PYTHON) scripts/audit_git_history.py --allow-known-exceptions
+
+audit-personal:
+	$(PYTHON) scripts/check_individual_assessment.py
 
 audit-git:
 	$(PYTHON) scripts/audit_git_history.py

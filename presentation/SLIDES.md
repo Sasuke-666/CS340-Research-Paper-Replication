@@ -1,6 +1,6 @@
 # PERIOD final presentation source
 
-Content revision: 25 November 2026, Macau/Beijing time (v1.0.3). Fourteen slides with English screen text, Chinese speaker notes and source links. See [the presentation guide](README.md) for delivery files and course arrangements.
+Content revision: 30 November 2026, Macau/Beijing time (v1.0.4). Fourteen slides with English screen text, Chinese speaker notes and source links. See [the presentation guide](README.md) for delivery files and course arrangements.
 
 ## Slide 01: PERIOD Replication
 
@@ -8,7 +8,7 @@ Content revision: 25 November 2026, Macau/Beijing time (v1.0.3). Fourteen slides
 
 - Controlled concurrency testing via periodical scheduling
 - CS340 Operating Systems
-- Three-member project team · 25 November 2026
+- Three-member project team · 30 November 2026
 - Sun Haoyang  1240001201
 - Li Yangshuo  1240001156
 - He Boyu  1240000576
@@ -22,7 +22,7 @@ Content revision: 25 November 2026, Macau/Beijing time (v1.0.3). Fourteen slides
 ### Sources
 
 - [Wen et al., ICSE 2022, DOI 10.1145/3510003.3510178](https://wcventure.github.io/pdf/ICSE2022_PERIOD.pdf)
-- [Group report, sections 1 and 10](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/blob/v1.0.3/report/EXPANDED_REPORT.md)
+- [Group report, sections 1 and 10](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/blob/v1.0.4/report/EXPANDED_REPORT.md)
 
 ## Slide 02: Periods and bounded search
 
@@ -46,7 +46,7 @@ A request sets execution constraints. Threads may still interleave in the final 
 ### Sources
 
 - [Paper, sections 2.2 and 3](https://wcventure.github.io/pdf/ICSE2022_PERIOD.pdf)
-- [Group report, section 1](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/blob/v1.0.3/report/EXPANDED_REPORT.md)
+- [Group report, section 1](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/blob/v1.0.4/report/EXPANDED_REPORT.md)
 
 ## Slide 03: Claims and experimental setup
 
@@ -62,6 +62,8 @@ Source cb8deb9. Image sha256:8f47d8b9…59fbc. The report lists full pins and se
 
 ### Chinese speaker notes
 
+五分钟路线在这一页先用约二十秒介绍方法：PERIOD 给关键操作分配执行 period，前面的 period 完成后才进入后续阶段；驱动运行给定调度并读取执行反馈，继续提出后续请求。再说明 C1/C2、五案例范围，用一句话带过固定源码与镜像。英文可说：PERIOD assigns key operations to execution periods. Earlier periods finish before later ones start. The driver runs a bounded schedule, reads execution feedback and continues its search.
+
 建议主讲：孙皓扬。
 
 我们围绕两个问题做实验。C1 对照论文的枚举总数、首次失败位置和错误调度数。C2 看 PERIOD 能否在找到错误的同时，比适配后的序列化驱动少探索一些调度。
@@ -72,7 +74,7 @@ Source cb8deb9. Image sha256:8f47d8b9…59fbc. The report lists full pins and se
 
 ### Sources
 
-- [Group report, sections 1–2 and Appendix A](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/blob/v1.0.3/report/EXPANDED_REPORT.md)
+- [Group report, sections 1–2 and Appendix A](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/blob/v1.0.4/report/EXPANDED_REPORT.md)
 - [Registered comparison protocol](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/blob/be8688609e9da8aeb0e1eeaf5a60d115486ed1bf/experiments/2026-11-07/COMPARISON_PROTOCOL.md)
 - [Compatibility protocol](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/blob/be8688609e9da8aeb0e1eeaf5a60d115486ed1bf/experiments/2026-11-07/COMPATIBILITY_PROTOCOL.md)
 - Enumeration bounds in the archived [PERIOD driver](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/blob/8b3102c64214e53782ca0496b61c81f50fb17ff1/results/2026-11-07/comparison-42381922637/reorder_3/source/run_PDS.py#L636-L647) and [serialized driver](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/blob/8b3102c64214e53782ca0496b61c81f50fb17ff1/results/2026-11-07/comparison-42381922637/reorder_3/source/run_OldPDS_abi16.py#L617-L630)
@@ -104,7 +106,7 @@ Separate evidence: 20 independent-host calls, 40 readable capacity calls and 5 t
 
 ### Sources
 
-- [Group report, sections 2, 5.2, 7 and 8](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/blob/v1.0.3/report/EXPANDED_REPORT.md)
+- [Group report, sections 2, 5.2, 7 and 8](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/blob/v1.0.4/report/EXPANDED_REPORT.md)
 - [Four-thread completion summary](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/blob/be8688609e9da8aeb0e1eeaf5a60d115486ed1bf/results/2026-11-07/summaries/comparison-42384122902/SUMMARY.md)
 
 ## Slide 05: Four cases require fewer schedules
@@ -126,6 +128,8 @@ Original comparison and four-thread follow-up. Ten pairs per case, except three 
 
 ### Chinese speaker notes
 
+五分钟路线补充一句原主批次 account 首错位置：均值 10.1，论文参考值 2。这与枚举总数一致共同说明为什么总体只能判为部分复现。英文可说：The schedule totals match, but the original account first failure averaged 10.1 requests against 2 in the paper. That is why our conclusion is partial reproduction. 这句话使用原主批次，与第十页独立宿主的 8.8 分开。
+
 建议主讲：孙皓扬。
 
 这张图最直观的结果是：四个案例减少了枚举量，twostage 的两种方法都为 33。减少比例依次为 10.00%、73.96%、52.21%、35.00% 和 0%。
@@ -134,7 +138,7 @@ Original comparison and four-thread follow-up. Ten pairs per case, except three 
 
 ### Sources
 
-- [Group report, Table 4 and C2 verdict](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/blob/v1.0.3/report/EXPANDED_REPORT.md)
+- [Group report, Table 4 and C2 verdict](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/blob/v1.0.4/report/EXPANDED_REPORT.md)
 - [Primary comparison summary](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/blob/be8688609e9da8aeb0e1eeaf5a60d115486ed1bf/results/2026-11-07/summaries/comparison-42381922637/SUMMARY.md)
 - [Four-thread follow-up summary](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/blob/be8688609e9da8aeb0e1eeaf5a60d115486ed1bf/results/2026-11-07/summaries/comparison-42384122902/SUMMARY.md)
 
@@ -164,7 +168,7 @@ account 有九次在第 10 个请求首次失败，一次在第 11 个；lazy01 
 
 ### Sources
 
-- [Group report, Table 2 and C1 verdict](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/blob/v1.0.3/report/EXPANDED_REPORT.md)
+- [Group report, Table 2 and C1 verdict](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/blob/v1.0.4/report/EXPANDED_REPORT.md)
 - [Paper Table 2](https://wcventure.github.io/pdf/ICSE2022_PERIOD.pdf)
 
 ## Slide 07: Testing one capacity correction
@@ -193,7 +197,7 @@ One driver constant changes within each pair. Target binary and native runtime r
 
 ### Sources
 
-- [Group report, section 8.1 and Table 9](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/blob/v1.0.3/report/EXPANDED_REPORT.md)
+- [Group report, section 8.1 and Table 9](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/blob/v1.0.4/report/EXPANDED_REPORT.md)
 - [Registered capacity protocol](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/blob/be8688609e9da8aeb0e1eeaf5a60d115486ed1bf/experiments/2026-11-14/LAYOUT_PROTOCOL.md)
 
 ## Slide 08: The correction leaves first-failure gaps
@@ -223,7 +227,7 @@ account 两臂各请求 65 个调度，lazy01 各请求 39 个，配对的请求
 
 ### Sources
 
-- [Group report, Tables 10–12 and section 8.3](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/blob/v1.0.3/report/EXPANDED_REPORT.md)
+- [Group report, Tables 10–12 and section 8.3](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/blob/v1.0.4/report/EXPANDED_REPORT.md)
 - [Account recovery summary](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/blob/be8688609e9da8aeb0e1eeaf5a60d115486ed1bf/results/2026-11-14/summaries/layout-recovery-43575584325-account/SUMMARY.md)
 - [Original lazy01 summary](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/blob/be8688609e9da8aeb0e1eeaf5a60d115486ed1bf/results/2026-11-14/summaries/layout-43570556202-lazy01/SUMMARY.md)
 
@@ -254,7 +258,7 @@ depth 2 用少 51.85% 的探索量找到了这个已知错误。depth 3 找到�
 
 ### Sources
 
-- [Group report, section 6 and Table 7](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/blob/v1.0.3/report/EXPANDED_REPORT.md)
+- [Group report, section 6 and Table 7](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/blob/v1.0.4/report/EXPANDED_REPORT.md)
 - [Registered follow-up protocol](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/blob/be8688609e9da8aeb0e1eeaf5a60d115486ed1bf/experiments/2026-11-07/FOLLOWUP_PROTOCOL.md)
 
 ## Slide 10: Account on an independent host
@@ -280,7 +284,7 @@ Mean ± sample SD, n=10 per method, on the independent host.
 
 ### Sources
 
-- [Group report, section 7 and Table 8](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/blob/v1.0.3/report/EXPANDED_REPORT.md)
+- [Group report, section 7 and Table 8](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/blob/v1.0.4/report/EXPANDED_REPORT.md)
 - [Independent account summary](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/blob/be8688609e9da8aeb0e1eeaf5a60d115486ed1bf/results/member-reruns/1240001156-account-20261108T122201Z-summary/SUMMARY.md)
 - [Supplementary account audit](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/blob/be8688609e9da8aeb0e1eeaf5a60d115486ed1bf/docs/reviews/1240001156-account-supplement.md)
 
@@ -342,7 +346,7 @@ B 也分两次加锁取样。能到达第 48 行断言，说明它先通过非�
 ### Sources
 
 - [Twostage replay evidence](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/blob/be8688609e9da8aeb0e1eeaf5a60d115486ed1bf/results/member-reruns/1240000576-twostage-43681034375/README.md)
-- [Group report, sections 5.4–5.5 and Table 6](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/blob/v1.0.3/report/EXPANDED_REPORT.md)
+- [Group report, sections 5.4–5.5 and Table 6](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/blob/v1.0.4/report/EXPANDED_REPORT.md)
 - 22 November [per-case comparison summary](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/blob/8b3102c64214e53782ca0496b61c81f50fb17ff1/results/2026-11-22/summaries/acceptance-45015126850-attempt1/SUMMARY.md), [acceptance counts](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/blob/8b3102c64214e53782ca0496b61c81f50fb17ff1/results/2026-11-22/summaries/acceptance-45015126850-attempt1/acceptance.json) and [reorder_3 diagnostic breakdown](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/blob/8b3102c64214e53782ca0496b61c81f50fb17ff1/results/2026-11-22/summaries/acceptance-45015126850-attempt1/summary.json)
 
 ## Slide 13: Contributions and evidence trail
@@ -372,16 +376,16 @@ PR #6 和 PR #8 复核已有档案，PR #7 使用合成测试数据，各批次�
 
 ### Sources
 
-- [Group report, section 10 and contribution table](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/blob/v1.0.3/report/EXPANDED_REPORT.md)
-- [Contribution record](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/blob/v1.0.3/docs/CONTRIBUTIONS.csv)
+- [Group report, section 10 and contribution table](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/blob/v1.0.4/report/EXPANDED_REPORT.md)
+- [Contribution record](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/blob/v1.0.4/docs/CONTRIBUTIONS.csv)
 - [He Boyu four-thread audit PR #1](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/pull/1) and [Li Yangshuo independent account PR #2](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/pull/2)
 - [Li Yangshuo report traceability PR #5](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/pull/5)
 - [He Boyu twostage PR #4](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/pull/4)
 - [He Boyu independent six-log recount and presentation PR #6](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/pull/6)
 - [He Boyu synthetic-log regression tests PR #7](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/pull/7)
 - [Li Yangshuo release, Windows and acceptance evidence audit PR #8](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/pull/8)
-- [Li Yangshuo parser contract, independent metrics and evidence manifest](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/blob/v1.0.3/docs/validation/1240001156-evidence-chain-20261124.md)
-- [Six-log recount source](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/blob/v1.0.3/scripts/recount_twostage_acceptance.py)
+- [Li Yangshuo parser contract, independent metrics and evidence manifest](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/blob/v1.0.4/docs/validation/1240001156-evidence-chain-20261124.md)
+- [Six-log recount source](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/blob/v1.0.4/scripts/recount_twostage_acceptance.py)
 
 ## Slide 14: Verdict and remaining question
 
@@ -404,5 +408,5 @@ Verification entry point: make audit
 
 ### Sources
 
-- [Group report, verdicts and limitations](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/blob/v1.0.3/report/EXPANDED_REPORT.md)
+- [Group report, verdicts and limitations](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/blob/v1.0.4/report/EXPANDED_REPORT.md)
 - [Repository and reproducibility instructions](https://github.com/Sasuke-666/CS340-Research-Paper-Replication)
