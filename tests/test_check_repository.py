@@ -45,10 +45,30 @@ class PathRulesTests(unittest.TestCase):
     def test_prohibited_suffixes_include_case_variants(self):
         for suffix in ('.o', '.obj', '.a', '.so', '.dylib', '.dll', '.exe',
                        '.iso', '.img', '.qcow', '.qcow2', '.vdi', '.vmdk',
-                       '.vhd', '.vhdx', '.pem', '.key', '.p12', '.pfx', '.pyc', '.pyo'):
+                       '.vhd', '.vhdx', '.pem', '.key', '.p12', '.pfx', '.pyc', '.pyo',
+                       '.bc', '.class'):
             for variant in (suffix, suffix.upper()):
                 with self.subTest(suffix=variant):
                     self.assertTrue(checker.path_errors('nested/file' + variant, 0, b''))
+
+    def test_compiled_outputs_are_rejected_without_extensions(self):
+        pe = b'MZ' + b'\0' * 58 + (64).to_bytes(4, 'little') + b'PE\0\0'
+        for data in (b'\x7fELF', b'\xcf\xfa\xed\xfe', b'\xce\xfa\xed\xfe',
+                     b'\xfe\xed\xfa\xcf', b'\xfe\xed\xfa\xce',
+                     b'\xca\xfe\xba\xbe', b'\xbe\xba\xfe\xca',
+                     b'\xca\xfe\xba\xbf', b'\xbf\xba\xfe\xca',
+                     b'BC\xc0\xde', b'\xde\xc0\x17\x0b',
+                     b'!<arch>\n', b'!<thin>\n', pe):
+            with self.subTest(magic=data[:4]):
+                self.assertIn('compiled build output',
+                              '\n'.join(checker.path_errors('bin/account', len(data), data)))
+
+    def test_research_documents_images_and_text_scripts_remain_allowed(self):
+        for data in (b'%PDF-1.7\n', b'\x89PNG\r\n\x1a\n', b'<svg></svg>',
+                     b'#!/bin/sh\necho safe\n', b'MZ is a text prefix',
+                     b'MZ' + b'\0' * 62, b'MZ' + b'\0' * 58 + b'\xff' * 4):
+            with self.subTest(data=data[:8]):
+                self.assertEqual(checker.path_errors('results/evidence', len(data), data), [])
 
     def test_prohibited_directories_at_any_depth(self):
         for directory in ('build', 'dist', 'CMakeFiles', '__pycache__',
@@ -214,6 +234,15 @@ class GitAndFilesystemTests(TemporaryRepository):
         self.assertTrue(checker.check(self.root, staged=True))
         self.assertEqual(checker.check(self.root), [])
 
+    def test_staged_extensionless_binary_is_rejected_after_worktree_replacement(self):
+        self.init_git()
+        path = self.write('bin/account', b'\x7fELF' + b'\0' * 60)
+        self.git('add', 'bin/account')
+        self.assertIn('compiled build output', '\n'.join(checker.check(self.root)))
+        path.write_bytes(b'#!/bin/sh\necho safe\n')
+        self.assertIn('compiled build output', '\n'.join(checker.check(self.root, staged=True)))
+        self.assertEqual(checker.check(self.root), [])
+
     def test_unstaged_secret_does_not_change_the_index_check(self):
         self.init_git()
         path = self.write('notes.txt')
@@ -354,6 +383,10 @@ class CommitHookTests(TemporaryRepository):
         super().setUp()
         self.init_git()
         self.install_script()
+        shutil.copyfile(REPO / 'scripts' / 'audit_git_history.py',
+                        self.root / 'scripts' / 'audit_git_history.py')
+        self.write('docs/TEAM.csv',
+                   b'student_id,full_name,github_login\nA2345,Test Contributor,test-contributor\n')
         self.git('config', 'cs340.studentId', 'A2345')
         self.git('config', 'cs340.fullName', 'Test Contributor')
         self.hook = self.root / '.githooks' / 'commit-msg'
@@ -391,6 +424,12 @@ class CommitHookTests(TemporaryRepository):
         result = self.run_hook('[A2345] Test Contributor: add regression coverage')
         self.assertEqual(result.returncode, 1)
         self.assertIn('user.name', result.stderr)
+
+    def test_plausible_but_unregistered_identity_is_rejected(self):
+        self.git('config', 'cs340.studentId', 'B2345')
+        result = self.run_hook('[B2345] Test Contributor: add regression coverage')
+        self.assertEqual(result.returncode, 1)
+        self.assertIn('TEAM.csv', result.stderr)
 
     def test_empty_message_is_rejected(self):
         self.assertEqual(self.run_hook('# comment only\n').returncode, 1)

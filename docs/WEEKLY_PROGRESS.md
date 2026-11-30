@@ -342,3 +342,21 @@ The leader relayed the instructor's confirmation that the group consists of
 current submission materials and keeps the course registration receipt,
 upload and personal rehearsal as distinct items. The [current closeout](PROJECT_CLOSEOUT_20261125.md)
 links the submission materials and records the scope of each contribution.
+
+## Week beginning 30 November — Git History maintenance
+
+The owner requested an audit against the original five Git History criteria.
+Commit `27f06f53e76a0b6319be0e688680a6c67f25f84c` implements the documented
+repairs and registers a five-case clean-host check. The push-triggered
+[repository checks](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/actions/runs/46355299250)
+and [fresh-host execution](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/actions/runs/46355299466)
+passed. The latter was created on 30 November at 12:45:50 UTC+08:00,
+providing server-side evidence that this work was pushed during the new week.
+It archived 30 complete comparison calls, 15 complete pairs, 40 separate
+diagnostic calls and five successful builds in commit `c3e31525477fe15f18181f9def3cb0691dc35460`.
+These are new validation observations, separate from the historical estimates.
+The [rubric audit](GIT_HISTORY_CHECK_20261130.md) discloses the retained
+historical message omission, fixed-kernel limitation and final-tag question.
+[PR #9](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/pull/9)
+records integration. This new work does not retrospectively change any earlier
+week, and the final Git checkpoint follows the instructor's announcement.

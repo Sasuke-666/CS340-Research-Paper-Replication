@@ -1,19 +1,21 @@
 # Instructor requirements and final-week scope
 
-The page references below follow the team's dated reading of the five-page
-`2609_CS340_Research_Paper_Replication(9).pdf` (24 November 2026, academic
-year 2026–2027) and its earlier review of the seven-page
-`CS340_Operating_Systems_2609_Course Syllabus(20261116-200257).pdf`.
-The syllabus review records a 20% course weight for Paper Presentation on
-page 5. The group has no published weighting for combining the report,
-presentation and Git scores. The two original PDFs were not available for
-direct inspection in the 25 November Mac handover. The rubric below retains
-the team's prior reading and its page references.
+The five-page `2609_CS340_Research_Paper_Replication.pdf`, seven-page
+`CS340_Operating_Systems_2609_Course Syllabus.pdf`, and separate
+`2609_CS340_Presentation_Instruction.pdf` were directly inspected again on
+30 November 2026, together with the supplied 17 and 24 November classroom
+transcripts. Instructor materials are not redistributed here.
+Syllabus page 5 assigns 20% of the course to Paper Presentation. No supplied
+formula allocates that component among the separately graded report,
+presentation and Git History Check; equal weighting is not assumed.
 
 On 25 November the group leader relayed the instructor's confirmation that
 孙皓扬, 李扬烁 and 何博宇 constitute the complete group. Their IDs and GitHub
-accounts are in the [roster](TEAM.csv). The leader designated 23–29 November
-as the final working week, using Macau/Beijing time (UTC+08:00). The group
+accounts are in the [roster](TEAM.csv). The leader previously designated
+23–29 November as the final working week, using Macau/Beijing time (UTC+08:00).
+The subsequently inspected 24 November transcript mentions two remaining
+Sunday checks and 6 December; it does not support stopping Git work on
+29 November. The group
 registration receipt, final upload arrangements and presentation notice are
 tracked separately in the [submission map](FINAL_SUBMISSION_CHECKLIST.md).
 
@@ -44,15 +46,18 @@ Write in English. Word or LaTeX is allowed; submit PDF.
 Claim verdicts: supported, partially supported, not supported, inconclusive.
 Overall verdict: reproduced, partially reproduced, not reproduced.
 
-## Presentation — page 3
+## Presentation — separate Presentation Instruction
 
-The group delivers a final presentation. Its format, structure and assessment
-criteria are assigned to the separate Presentation Instruction. Searches of
-the accessible supplied files on 24 November did not locate that document or
-a later final-submission notice. The five-page project source gives no
-presentation duration, slide count, speaking allocation, language, live-demo
-requirement or presentation upload format. The group's rehearsal materials
-and ten-minute practice plan are internal preparation choices.
+The instruction requires five minutes of presentation followed by two minutes
+of Q&A, English for both, PowerPoint or PDF with page numbers, and participation
+by every member. Nonparticipants receive no credit. The 17 November transcript
+states that the five-minute limit will be enforced. The rubric is Technical
+Accuracy 25%, Analytical Depth 25%, Presentation Efficiency 25%, Q&A Competence
+15%, and Systems Context 10%. Suggested section times are 1 / 1 / 1.5 / 1 /
+0.5 minutes. A live demo is optional; the teacher recommends testing or recording
+any demonstration in advance. The existing fourteen-slide, ten-minute rehearsal
+documents are the 25 November published snapshot and require a five-minute
+delivery plan for the actual presentation.
 
 ## Git history — pages 3–4
 
@@ -80,16 +85,26 @@ Every member makes substantive commits from their own account. Use `.gitignore`.
 Do not commit build outputs, disk images, large traces, credentials or files
 larger than 50 MB. Tag the final version `v1.0`.
 
-## Three external facts to confirm for final delivery
+## Delivery dates and remaining external facts
 
-1. **Final submission:** the exact report/repository deadline, upload location,
-   any required filenames, and the actual submission receipt after uploading.
-2. **Presentation:** the separate Presentation Instruction and the confirmed
-   date/session, duration and other stated delivery requirements. December 1
-   remains the tentative date printed in the supplied project document.
+1. **Final report:** both November transcripts identify 15 December. The
+   24 November transcript says one English PDF per group and a later course
+   upload link. The actual link, filename details and upload receipt remain
+   external administrative facts.
+2. **Presentation:** the November transcripts identify 1 December, and the
+   separate written instruction supplies the five-plus-two-minute format.
 3. **Group registration:** the receipt or course record showing submission of
    the three members, selected paper and repository. A private receipt may be
    retained by the leader. The instructor's grouping decision is recorded above.
+
+The 24 November transcript says two Sunday checks remain and mentions
+6 December. Its surrounding date wording and the denominator of “20%” are
+uncertain; no audio was supplied. The written handout says weekly checks
+continue to the final deadline. Preserve progress for the week ending
+6 December and confirm the exact final Git checkpoint rather than treating
+the report deadline as an established Git-check date. A missed week cannot
+be repaired retrospectively. The supplied evidence does not establish a
+formula for how many of the 30 weekly points each missed check costs.
 
 The handout gave no registration closing hour, timezone for weekly checks or
 first exact check date. [Weekly progress](WEEKLY_PROGRESS.md) identifies server

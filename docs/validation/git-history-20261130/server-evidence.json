@@ -1,0 +1,211 @@
+{
+  "audited_head": "b6f18307d7a6fd645076aeb9fc4e71fd035db947",
+  "main_reachable_commits": 70,
+  "author_account_counts": {
+    "Sasuke-666": 45,
+    "barkhorn996": 9,
+    "heboyu0714": 8,
+    "github-actions[bot]": 8
+  },
+  "weekly_push_upper_bounds": [
+    {
+      "id": 45479682950,
+      "name": "Repository checks",
+      "head_sha": "0940ffbebb7556d515c85281adc2a8d87449eb34",
+      "head_branch": "main",
+      "event": "push",
+      "created_at": "2026-11-24T20:20:00Z",
+      "updated_at": "2026-11-24T20:20:41Z",
+      "conclusion": "success",
+      "actor": "Sasuke-666",
+      "url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/actions/runs/45479682950"
+    },
+    {
+      "id": 43854224918,
+      "name": "Repository checks",
+      "head_sha": "c85b56a4168a277d451cf5761a31a16fc7212efa",
+      "head_branch": "main",
+      "event": "push",
+      "created_at": "2026-11-16T11:02:47Z",
+      "updated_at": "2026-11-16T11:03:23Z",
+      "conclusion": "success",
+      "actor": "Sasuke-666",
+      "url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/actions/runs/43854224918"
+    },
+    {
+      "id": 43570556197,
+      "name": "Repository checks",
+      "head_sha": "bddb831319679c30586d9bbe689fb11b897f1a14",
+      "head_branch": "main",
+      "event": "push",
+      "created_at": "2026-11-14T07:19:28Z",
+      "updated_at": "2026-11-14T07:19:52Z",
+      "conclusion": "success",
+      "actor": "Sasuke-666",
+      "url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/actions/runs/43570556197"
+    },
+    {
+      "id": 42386236242,
+      "name": "Repository checks",
+      "head_sha": "7affd301486741b5db729d746ac36facafd1935d",
+      "head_branch": "main",
+      "event": "push",
+      "created_at": "2026-11-07T15:24:32Z",
+      "updated_at": "2026-11-07T15:24:59Z",
+      "conclusion": "success",
+      "actor": "Sasuke-666",
+      "url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/actions/runs/42386236242"
+    },
+    {
+      "id": 40968740864,
+      "name": "Repository checks",
+      "head_sha": "99ec61af7788b43f94f17632c551cd46f3a7d9fa",
+      "head_branch": "main",
+      "event": "push",
+      "created_at": "2026-10-29T22:49:21Z",
+      "updated_at": "2026-10-29T22:49:44Z",
+      "conclusion": "success",
+      "actor": "Sasuke-666",
+      "url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/actions/runs/40968740864"
+    }
+  ],
+  "member_pull_requests": [
+    {
+      "number": 8,
+      "user": "barkhorn996",
+      "title": "[1240001156] 李扬烁: audit release, acceptance and parser integrity",
+      "created_at": "2026-11-24T13:39:36Z",
+      "merged_at": "2026-11-24T20:19:59Z",
+      "merge_commit_sha": "0940ffbebb7556d515c85281adc2a8d87449eb34",
+      "url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/pull/8"
+    },
+    {
+      "number": 7,
+      "user": "heboyu0714",
+      "title": "[1240000576] 何博宇: Add regression coverage for the twostage recount",
+      "created_at": "2026-11-24T13:14:08Z",
+      "merged_at": "2026-11-24T20:04:15Z",
+      "merge_commit_sha": "e81bf14524c26dda4de4142ae7e4f7c5ca5d3674",
+      "url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/pull/7"
+    },
+    {
+      "number": 6,
+      "user": "heboyu0714",
+      "title": "[1240000576] 何博宇: Verify the six twostage acceptance calls and revise rehearsal notes",
+      "created_at": "2026-11-22T12:27:06Z",
+      "merged_at": "2026-11-24T07:30:23Z",
+      "merge_commit_sha": "7941e2b049bf80cddb0b8be723411badedab19b7",
+      "url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/pull/6"
+    },
+    {
+      "number": 5,
+      "user": "barkhorn996",
+      "title": "[1240001156] 李扬烁: audit final report traceability",
+      "created_at": "2026-11-21T16:06:41Z",
+      "merged_at": "2026-11-21T21:53:55Z",
+      "merge_commit_sha": "7ba2d8f966fcaa1dd13e32d5cc4ee662df59d340",
+      "url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/pull/5"
+    },
+    {
+      "number": 4,
+      "user": "heboyu0714",
+      "title": "[1240000576] 何博宇: analyze the twostage assertion and verify its archived witness",
+      "created_at": "2026-11-15T05:33:23Z",
+      "merged_at": "2026-11-16T10:46:58Z",
+      "merge_commit_sha": "94d0e9b4d16a4cd1907c440f47bcf8242d2c7a72",
+      "url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/pull/4"
+    },
+    {
+      "number": 3,
+      "user": "barkhorn996",
+      "title": "[1240001156] 李扬烁: supplementary account evidence audit",
+      "created_at": "2026-11-14T12:05:04Z",
+      "merged_at": "2026-11-16T10:47:21Z",
+      "merge_commit_sha": "9bb7e6c7d561eafe30d10d01f545c10105d48601",
+      "url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/pull/3"
+    },
+    {
+      "number": 2,
+      "user": "barkhorn996",
+      "title": "[1240001156] 李扬烁: independently validate account comparison",
+      "created_at": "2026-11-08T14:10:19Z",
+      "merged_at": "2026-11-08T14:59:20Z",
+      "merge_commit_sha": "c35bd0e854617118148b56c818208c47a2e06007",
+      "url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/pull/2"
+    },
+    {
+      "number": 1,
+      "user": "heboyu0714",
+      "title": "[1240000576] 何博宇: audit four-thread censoring and matched statistics",
+      "created_at": "2026-11-08T12:31:46Z",
+      "merged_at": "2026-11-08T14:58:59Z",
+      "merge_commit_sha": "ff254d8d26ffd73c1daa8a2fb13ccfc4d9bf8323",
+      "url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/pull/1"
+    }
+  ],
+  "historical_identity_omission": [
+    {
+      "sha": "9c9af456fd98bfc7e8053fd609f46e4d2e83dd9b",
+      "author_login": "barkhorn996",
+      "committer_login": "barkhorn996",
+      "author": {
+        "name": "barkhorn996",
+        "email": "barkhorn1996@gmail.com",
+        "date": "2026-11-24T13:59:56Z"
+      },
+      "committer": {
+        "name": "barkhorn996",
+        "email": "barkhorn1996@gmail.com",
+        "date": "2026-11-24T13:59:56Z"
+      },
+      "message": "[1240001156] Add native Windows parser regression evidence",
+      "parents": [
+        "a7bb3fff2ea5d5493b0f312507072d4276bfbe49"
+      ],
+      "url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/9c9af456fd98bfc7e8053fd609f46e4d2e83dd9b"
+    }
+  ],
+  "tags": [
+    {
+      "ref": "refs/tags/v1.0",
+      "node_id": "REF_kwDOVV_EjK5yZWZzL3RhZ3MvdjEuMA",
+      "url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/git/refs/tags/v1.0",
+      "object": {
+        "sha": "7634e7e381983d5092f9a3e764d0b84f2e4263b7",
+        "type": "commit",
+        "url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/git/commits/7634e7e381983d5092f9a3e764d0b84f2e4263b7"
+      }
+    },
+    {
+      "ref": "refs/tags/v1.0.1",
+      "node_id": "REF_kwDOVV_EjLByZWZzL3RhZ3MvdjEuMC4x",
+      "url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/git/refs/tags/v1.0.1",
+      "object": {
+        "sha": "10ff18acd17d3acd6ccda3d5582c8eecbb496c88",
+        "type": "commit",
+        "url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/git/commits/10ff18acd17d3acd6ccda3d5582c8eecbb496c88"
+      }
+    },
+    {
+      "ref": "refs/tags/v1.0.2",
+      "node_id": "REF_kwDOVV_EjLByZWZzL3RhZ3MvdjEuMC4y",
+      "url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/git/refs/tags/v1.0.2",
+      "object": {
+        "sha": "eb2ea3f69034ceca9905e9aebeea8da663af7779",
+        "type": "commit",
+        "url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/git/commits/eb2ea3f69034ceca9905e9aebeea8da663af7779"
+      }
+    },
+    {
+      "ref": "refs/tags/v1.0.3",
+      "node_id": "REF_kwDOVV_EjLByZWZzL3RhZ3MvdjEuMC4z",
+      "url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/git/refs/tags/v1.0.3",
+      "object": {
+        "sha": "b6f18307d7a6fd645076aeb9fc4e71fd035db947",
+        "type": "commit",
+        "url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/git/commits/b6f18307d7a6fd645076aeb9fc4e71fd035db947"
+      }
+    }
+  ],
+  "scope": "GitHub API observations on 30 November; Actions creation time proves push occurred no later than that time. Not a grading decision; no claimed future weekly credit."
+}

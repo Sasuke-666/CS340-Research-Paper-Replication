@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "exceptions": [
+    {
+      "commit": "9c9af456fd98bfc7e8053fd609f46e4d2e83dd9b",
+      "student_id": "1240001156",
+      "github_login": "barkhorn996",
+      "message": "[1240001156] Add native Windows parser regression evidence",
+      "violations": ["missing_full_name"],
+      "reason": "This historical message omitted the full name. GitHub identifies barkhorn996 as its author and committer. The original history is retained; this exception permits future CI maintenance and does not make the old commit compliant.",
+      "evidence_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/9c9af456fd98bfc7e8053fd609f46e4d2e83dd9b"
+    }
+  ]
+}

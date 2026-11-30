@@ -1,0 +1,112 @@
+{
+  "head": "b6f18307d7a6fd645076aeb9fc4e71fd035db947",
+  "object_count": 2230,
+  "unique_blob_count": 1541,
+  "total_blob_bytes": 17354518,
+  "largest": [
+    {
+      "sha": "48e64470b032ae7994cb97920654fd85ddf4cd2e",
+      "size": 499767,
+      "path": "results/2026-11-07/comparison-42381922637/archive_manifest.json"
+    },
+    {
+      "sha": "03ca9df86dc24865a21693b1c691fdf3bc00b861",
+      "size": 492211,
+      "path": "submission/CS340_PERIOD_Final_Report_20261125.pdf"
+    },
+    {
+      "sha": "a3b2e914df1e5d92bdc789816cd4e995b09be084",
+      "size": 490282,
+      "path": "submission/CS340_PERIOD_Final_Report_20261124.pdf"
+    },
+    {
+      "sha": "1042a7e3e56f14fed076420d50e92b253350dcb3",
+      "size": 489673,
+      "path": "submission/CS340_PERIOD_Final_Report_20261124.pdf"
+    },
+    {
+      "sha": "2479db252d633a5724d7b23e4dddd966b628157b",
+      "size": 483044,
+      "path": "submission/CS340_PERIOD_Final_Report_20261125.pdf"
+    },
+    {
+      "sha": "64b4523933e369e687f7d18f156530a688f5a844",
+      "size": 358566,
+      "path": "submission/CS340_Final_Submission_Handbook_20261125.pdf"
+    },
+    {
+      "sha": "feb72013009be9ead7ba57b246aec40b720e5ca2",
+      "size": 341144,
+      "path": "submission/CS340_PERIOD_Final_Report_20261124.docx"
+    },
+    {
+      "sha": "2612ad6b068744c88dd8ed450709896239172688",
+      "size": 341098,
+      "path": "submission/CS340_PERIOD_Final_Report_20261125.docx"
+    },
+    {
+      "sha": "576650cb7514a772ddd6e87642c9026c84e30645",
+      "size": 340466,
+      "path": "submission/CS340_PERIOD_Final_Report_20261124.docx"
+    },
+    {
+      "sha": "21d095d1dff3520095541cbbcf959a2dc2414fbf",
+      "size": 329418,
+      "path": "submission/CS340_PERIOD_Final_Report_20261125.docx"
+    },
+    {
+      "sha": "a70e8fd3219028eab43d2e7f2953c30828f82b25",
+      "size": 314349,
+      "path": "submission/CS340_Final_Submission_Handbook_20261125.pdf"
+    },
+    {
+      "sha": "7d264a4c585dcdd7b07cd137e6c57cdfeb64ace5",
+      "size": 308865,
+      "path": "submission/CS340_Final_Submission_Handbook_20261124.pdf"
+    },
+    {
+      "sha": "58832dff4c40c56b61e70e48582b844c459e7f04",
+      "size": 307232,
+      "path": "submission/CS340_Final_Submission_Handbook_20261124.pdf"
+    },
+    {
+      "sha": "35b9f633f19d67c7851dd1340edc79dcae65a321",
+      "size": 274453,
+      "path": "results/2026-11-07/comparison-42380929383/archive_manifest.json"
+    },
+    {
+      "sha": "4aef5f78faee5f18c0b84f990d555c968e84f143",
+      "size": 258741,
+      "path": "submission/CS340_PERIOD_Final_Presentation_20261124.pdf"
+    },
+    {
+      "sha": "a8bd37004b77b01a6436c5e9ca5c6552b5ca3e1d",
+      "size": 258590,
+      "path": "submission/CS340_PERIOD_Final_Presentation_20261125.pdf"
+    },
+    {
+      "sha": "2b4180afb37787bc9698f779949a84f8405123b7",
+      "size": 258114,
+      "path": "submission/CS340_PERIOD_Final_Presentation_20261125.pdf"
+    },
+    {
+      "sha": "45abfbdf95ed493fe6c11b55c07597bbb937091c",
+      "size": 258059,
+      "path": "submission/CS340_PERIOD_Final_Presentation_20261124.pdf"
+    },
+    {
+      "sha": "0acc15b5144e0c97b7547566a262dc7abf609c79",
+      "size": 191643,
+      "path": "results/2026-11-07/summaries/comparison-42380929383/summary.json"
+    },
+    {
+      "sha": "1de03a91d66a03df72380b85d52945933bf490cc",
+      "size": 189922,
+      "path": "results/2026-11-07/comparison-42381922637/reorder_4/manifest.json"
+    }
+  ],
+  "over_50MB": [],
+  "build_or_disk_paths": [],
+  "compiled_binary_magic": [],
+  "credential_pattern_candidates": []
+}

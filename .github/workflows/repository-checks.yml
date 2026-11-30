@@ -32,6 +32,10 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Check tracked repository files
         run: python scripts/check_repository.py
+      - name: Audit complete commit identity history
+        env:
+          AUDIT_REVISION: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: python scripts/audit_git_history.py --revision "$AUDIT_REVISION" --allow-known-exceptions
       - name: Verify archived experiment bytes and measurements
         run: python scripts/verify_period_evidence.py
       - name: Independently recount raw experiment records
@@ -46,20 +50,31 @@ jobs:
         run: make audit-member-reviews PYTHON=python
       - name: Audit completed fresh-host acceptance evidence
         run: make audit-acceptance PYTHON=python
+      - name: Audit the maintained Git History clean-host execution
+        run: make audit-git-history-acceptance PYTHON=python
       - name: Independently recount the six twostage acceptance logs
         run: make audit-twostage PYTHON=python
       - name: Audit independent acceptance metrics and validation records
         run: make audit-validation PYTHON=python
       - name: Check report tables against audited measurements
         run: make audit-report PYTHON=python
-      - name: Check every ready document manifest
+      - name: Verify current document candidates or unchanged published snapshots
         shell: python
         run: |
           import json, subprocess, sys
           from pathlib import Path
           manifest = Path('submission/FINAL_RELEASE.json')
           if manifest.is_file() and json.loads(manifest.read_text())['status'] == 'ready':
-              subprocess.run([sys.executable, 'scripts/check_final_submission.py'], check=True)
+              tag = json.loads(manifest.read_text())['tag']
+              frozen = subprocess.run(['git', 'show', 'refs/tags/' + tag + ':submission/FINAL_RELEASE.json'],
+                                      capture_output=True)
+              command = [sys.executable, 'scripts/check_final_submission.py']
+              if frozen.returncode == 0 and frozen.stdout == manifest.read_bytes():
+                  command.append('--published')
+                  print('Verifying unchanged published exports at their original tag and source SHA.')
+              else:
+                  print('Verifying a new document candidate against current working sources.')
+              subprocess.run(command, check=True)
           else:
               print('Document revision is preparing; final document verification follows the ready manifest.')
       - name: Build readable report exports
@@ -148,6 +163,8 @@ jobs:
                   'results/2026-11-14/summaries/' + batch + '-' + case, '--check'], check=True)
       - name: Audit completed fresh-host acceptance evidence
         run: python scripts/check_acceptance.py results/2026-11-22/acceptance-45015126850-attempt1 --output results/2026-11-22/summaries/acceptance-45015126850-attempt1 --check
+      - name: Audit the maintained Git History clean-host execution
+        run: python scripts/check_acceptance.py results/2026-11-30/acceptance-46355299466-attempt1 --output results/2026-11-30/summaries/acceptance-46355299466-attempt1 --check
       - name: Independently recount the six twostage acceptance logs
         run: python scripts/recount_twostage_acceptance.py
       - name: Audit independent acceptance metrics and validation records

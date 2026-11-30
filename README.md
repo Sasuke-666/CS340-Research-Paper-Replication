@@ -17,6 +17,7 @@ shared-memory capacity change and independent member checks.
 
 | To do | Entry point |
 | --- | --- |
+| Assess Git History Check | [30 November rubric audit](docs/GIT_HISTORY_CHECK_20261130.md), including weekly push evidence, actual account contributions and the remaining historical/tag questions |
 | Read the findings | [English report](report/EXPANDED_REPORT.md), especially §§1–4 for results, §5 for discrepancies, §6 for the extension and §8 for the capacity study |
 | Download the final documents | [Report, presentation and Chinese handbook](submission/README.md), or the [complete v1.0.3 bundle](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/releases/tag/v1.0.3) |
 | Check the archived evidence | [Clone and run the offline checks](#clone-and-verify-the-archived-evidence); no Docker workload is needed |
@@ -24,7 +25,48 @@ shared-memory capacity change and independent member checks.
 | Prepare the presentation | [Fourteen-slide source](presentation/SLIDES.md), [Chinese speaking notes and questions](presentation/TALK_OUTLINE.md), [member preparation](docs/MEMBER_ACTIONS_ZH.md) |
 | Check course requirements and contributions | [Rubric map](docs/FINAL_SUBMISSION_CHECKLIST.md), [actual contributions](docs/CONTRIBUTIONS.csv), [weekly progress](docs/WEEKLY_PROGRESS.md) and [course requirements](docs/COURSE_REQUIREMENTS.md) |
 
-## Final documents — 25 November 2026
+## Git History Check — 30 November 2026
+
+For a full clone, the reviewer can check the maintained code, archived evidence,
+published document snapshot and complete reachable commit-message history with:
+
+```bash
+git clone https://github.com/Sasuke-666/CS340-Research-Paper-Replication.git
+cd CS340-Research-Paper-Replication
+make reviewer-check
+```
+
+The default `make audit-git` is stricter: it exits unsuccessfully while any
+historical identity omission exists. Commit `9c9af456` contains Li Yangshuo's
+student ID but omits his full name. The maintenance gate prints that exact
+known violation and rejects any additional one; it does not award retrospective
+credit or alter the original message. The [rubric audit](docs/GIT_HISTORY_CHECK_20261130.md)
+links the actual member-account and push evidence.
+
+Fresh workload execution uses the [comparison instructions below](#independently-rebuild-and-run-a-comparison).
+The [environment reference](experiments/environment/period-reference.json)
+fixes the upstream revision and image contents and explicitly distinguishes
+the historical host kernel from a new machine. The full [upstream change
+inventory and license](docs/SOURCES.md#complete-upstream-change-inventory)
+identify every modified upstream file. Offline audits do not run the workload.
+
+The revised entry point passed a new five-case clean-host validation on
+30 November: [run 46355299466](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/actions/runs/46355299466).
+All five builds succeeded, with 30/30 completed comparisons, 15 complete pairs,
+40 completed diagnostic calls and no acceptance errors. The
+[new acceptance receipt](results/2026-11-30/summaries/acceptance-46355299466-attempt1/acceptance.json)
+has its own raw archive. `make audit-git-history-acceptance` independently
+rechecks it; that target is also included in `make audit` and Linux/Windows CI.
+The historical report's samples are unchanged.
+
+Repository maintenance after 25 November is separate from the six published
+documents below. `make verify-published` checks those files against the unchanged
+`v1.0.3` tag and original source commit. Publication of newly exported documents
+still uses the strict current-source validator. The exact `v1.0` final-tag
+requirement remains an explicit issue in the audit; the older published tag
+and assets are retained consistently.
+
+## Published documents — 25 November 2026
 
 Release **v1.0.3** names the three students confirmed by the instructor, as
 reported by the group leader on 25 November. It contains the English report,
@@ -35,7 +77,7 @@ identifies the source, checks and exported documents. The course-required
 `v1.0`, the prose revision `v1.0.1` and the member integration `v1.0.2` remain
 available in [Releases](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/releases).
 
-The latest fresh-host run was completed on **22 November**.
+The report's fresh-host acceptance was completed on **22 November**.
 [Run 45015126850](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/actions/runs/45015126850)
 rebuilt all five cases and produced **30 complete comparison calls, 15 complete
 method pairs, 40 complete diagnostic calls and five successful builds**.
@@ -153,10 +195,28 @@ From the cloned repository root, run one independent `account` batch:
 uname -a
 docker version
 git rev-parse HEAD
+ENV_CHECK=$(mktemp)
+python3 scripts/check_period_environment.py > "$ENV_CHECK"
+cat "$ENV_CHECK"
 EVIDENCE_PATH="results/local-account-$(date -u +%Y%m%dT%H%M%SZ)"
 make comparison CASE=account EVIDENCE_DIR="$EVIDENCE_PATH"
 printf 'Evidence directory: %s\n' "$EVIDENCE_PATH"
 ```
+
+Preflight must return zero with `"passed": true`. The wrapper automatically
+repeats it and checks the pinned source, OS and compiler versions inside the
+container before building. It saves `host_environment.json`,
+`environment_profile.json`, `container_profile_check.json`, `source_clone.txt`,
+`wrapper_status.json` and `wrapper_exit_code.txt` as the corresponding stages
+are reached. A failed setup returns nonzero with its last stage preserved;
+an existing output directory is rejected without changing its evidence.
+
+To require the recorded reference kernel `7.0.0-1017-azure`, run
+`python3 scripts/check_period_environment.py --strict-reference`, and prefix
+the comparison command with `PERIOD_ENVIRONMENT_MODE=strict-reference`.
+That mode verifies the daemon/container kernel; it does not provision a VM.
+The default new-host mode records actual kernel and Docker versions and keeps
+new-host results separate from the historical measurements.
 
 `make comparison` calls `scripts/period_container_compatible.sh`, using the
 compatible serialized method. Supported `CASE` values are `reorder_3`,
@@ -502,9 +562,13 @@ The submitted independent rerun is complete. Each member's own understanding and
 any new review still require actual participation. Use the [Chinese member action list](docs/MEMBER_ACTIONS_ZH.md),
 [individual review template](docs/reviews/REVIEW_TEMPLATE.md) and
 [course requirement checklist](docs/COURSE_REQUIREMENTS.md).
-Presentation is tentatively 1 December 2026. Its separate rubric and the exact
-final-report deadline still require verification. The final report must be in
-English and submitted as PDF. The initial final submission is tagged
+The supplied Presentation Instruction requires five minutes of presentation,
+two minutes of questions, English for both, and participation by every member.
+The 17 and 24 November classroom transcripts identify 1 December for the
+presentation and 15 December for the English PDF report. The
+[course requirements](docs/COURSE_REQUIREMENTS.md) distinguish the written
+rules and the transcript's remaining uncertainty about the final Git check.
+The initial final submission is tagged
 `v1.0`; the prose revision is `v1.0.1` and the final member integration is
 `v1.0.2`. The current submission is `v1.0.3`. The release links provide
 the reviewed documents and complete source/evidence bundles. The course portal receipt and oral presentation
