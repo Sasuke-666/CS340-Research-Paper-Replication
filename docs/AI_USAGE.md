@@ -55,8 +55,10 @@ complete reachable Git history, GitHub account associations, weekly push
 evidence, historical blobs and current code. It implemented and tested
 binary-content safeguards, roster/commit-message checks, explicit environment
 validation and failure receipts, and separate verification of the unchanged
-published document snapshot. It prepared the registered five-case clean-host
-validation and records actual outcomes in `docs/GIT_HISTORY_CHECK_20261130.md`.
+published document snapshot. It registered and executed the five-case clean-host validation in run
+46355299466: five builds, 30 complete comparisons, 15 pairs and 40 separate
+diagnostic calls passed. The exact source and archived outcomes are recorded
+in `docs/GIT_HISTORY_CHECK_20261130.md`.
 The original omission in commit `9c9af456` remains disclosed. Original member
 authorship, dates, measurements, releases and tags are preserved. This work
 does not certify a student's personal understanding or an instructor's grade.

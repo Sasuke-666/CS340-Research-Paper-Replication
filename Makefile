@@ -1,7 +1,7 @@
 PYTHON ?= python3
 EVIDENCE_DIR ?= results/local-$(shell date -u +%Y%m%dT%H%M%SZ)
 
-.PHONY: help check pilot followup comparison summarize report checklist presentation deliverables audit summarize-comparisons audit-comparisons audit-member layout audit-layout summarize-layout audit-member-reviews audit-report audit-acceptance audit-twostage audit-validation audit-git verify-published reviewer-check
+.PHONY: help check pilot followup comparison summarize report checklist presentation deliverables audit summarize-comparisons audit-comparisons audit-member layout audit-layout summarize-layout audit-member-reviews audit-report audit-acceptance audit-twostage audit-validation audit-git verify-published reviewer-check audit-git-history-acceptance
 help:
 	@printf '%s\n' 'make check: unit tests and repository checks' 'make pilot: build and run the pinned three-case pilot in Docker' 'make followup: controlled depth extension and fixed-witness replay' 'make comparison CASE=reorder_3: ten paired repetitions with the compatible serialized baseline' 'make summarize: regenerate the archived summaries' 'make audit: verify raw evidence, summaries and report tables' 'make audit-report: check report numbers, scope and references' 'make deliverables: export all six report, slide and handbook files' 'make layout CASE=account: run the capacity-only diagnostic in Docker' 'make summarize-layout: regenerate the registered diagnostic tables' 'Override EVIDENCE_DIR for a fresh experiment output directory.'
 check:
@@ -29,7 +29,7 @@ summarize: summarize-comparisons
 	$(PYTHON) scripts/summarize_period.py results/2026-11-07/pilot
 	$(PYTHON) scripts/summarize_followup.py
 
-audit: audit-comparisons audit-member audit-layout audit-member-reviews audit-acceptance audit-twostage audit-validation
+audit: audit-comparisons audit-member audit-layout audit-member-reviews audit-acceptance audit-twostage audit-validation audit-git-history-acceptance
 	$(PYTHON) scripts/verify_period_evidence.py
 	$(PYTHON) scripts/audit_period_results.py
 	$(PYTHON) scripts/audit_report.py
@@ -59,6 +59,9 @@ audit-member:
 
 audit-acceptance:
 	$(PYTHON) scripts/check_acceptance.py results/2026-11-22/acceptance-45015126850-attempt1 --output results/2026-11-22/summaries/acceptance-45015126850-attempt1 --check
+
+audit-git-history-acceptance:
+	$(PYTHON) scripts/check_acceptance.py results/2026-11-30/acceptance-46355299466-attempt1 --output results/2026-11-30/summaries/acceptance-46355299466-attempt1 --check
 
 audit-twostage:
 	$(PYTHON) scripts/recount_twostage_acceptance.py

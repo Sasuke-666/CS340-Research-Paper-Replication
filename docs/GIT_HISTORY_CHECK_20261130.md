@@ -121,9 +121,32 @@ CI failure is not a claim that remote branch protection has been enabled.
 The [22 November run](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/actions/runs/45015126850)
 contains five successful builds, 30 complete comparisons, 15 pairs and 40
 separate completed diagnostic calls. Its original artifacts and estimates
-are unchanged. The new maintenance acceptance is registered in
-[GIT_HISTORY_ACCEPTANCE.md](../experiments/2026-11-30/GIT_HISTORY_ACCEPTANCE.md);
-actual execution status will be recorded after its workflow completes.
+are unchanged. The new maintenance acceptance was registered in
+[GIT_HISTORY_ACCEPTANCE.md](../experiments/2026-11-30/GIT_HISTORY_ACCEPTANCE.md)
+before execution. [Run 46355299466](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/actions/runs/46355299466)
+completed successfully on the exact maintained source
+`27f06f53e76a0b6319be0e688680a6c67f25f84c`.
+All five clean-host builds succeeded. Its independently checked
+[receipt](../results/2026-11-30/summaries/acceptance-46355299466-attempt1/acceptance.json)
+has `accepted: true`, no problems, 30/30 complete comparisons, 15 complete
+pairs and 40 complete diagnostic process calls. The archive commit is
+`c3e31525477fe15f18181f9def3cb0691dc35460`.
+
+Every case's host preflight and container version/source check passed, and
+every wrapper recorded exit 0 at stage `finished`. The new account host used
+kernel `7.0.0-1018-aws`; the other four used `7.0.0-1020-azure`. Those actual
+differences remain recorded under the declared new-host mode. No results are
+pooled with the historical report. `make audit-git-history-acceptance`, also
+included in `make audit` and Linux/Windows CI, rechecks the new archive.
+
+[Repository check run 46355299250](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/actions/runs/46355299250)
+passed on Linux Python 3.9, Linux Python 3.12 and native Windows. The maintained
+suite has 221 methods. One optional report-export test initially skipped without
+dependencies then passed after the documented dependencies were installed;
+the dedicated three-test export suite passed as well. All historical evidence
+audits and the six-document/37-source published snapshot verification passed.
+See [PR #9](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/pull/9)
+for the final integration checks.
 
 The local maintenance environment lacks Docker. Its real preflight correctly
 failed with exit 2 at `host_preflight`, with failure receipts preserved; this

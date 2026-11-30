@@ -50,6 +50,15 @@ the historical host kernel from a new machine. The full [upstream change
 inventory and license](docs/SOURCES.md#complete-upstream-change-inventory)
 identify every modified upstream file. Offline audits do not run the workload.
 
+The revised entry point passed a new five-case clean-host validation on
+30 November: [run 46355299466](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/actions/runs/46355299466).
+All five builds succeeded, with 30/30 completed comparisons, 15 complete pairs,
+40 completed diagnostic calls and no acceptance errors. The
+[new acceptance receipt](results/2026-11-30/summaries/acceptance-46355299466-attempt1/acceptance.json)
+has its own raw archive. `make audit-git-history-acceptance` independently
+rechecks it; that target is also included in `make audit` and Linux/Windows CI.
+The historical report's samples are unchanged.
+
 Repository maintenance after 25 November is separate from the six published
 documents below. `make verify-published` checks those files against the unchanged
 `v1.0.3` tag and original source commit. Publication of newly exported documents
@@ -68,7 +77,7 @@ identifies the source, checks and exported documents. The course-required
 `v1.0`, the prose revision `v1.0.1` and the member integration `v1.0.2` remain
 available in [Releases](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/releases).
 
-The latest fresh-host run was completed on **22 November**.
+The report's fresh-host acceptance was completed on **22 November**.
 [Run 45015126850](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/actions/runs/45015126850)
 rebuilt all five cases and produced **30 complete comparison calls, 15 complete
 method pairs, 40 complete diagnostic calls and five successful builds**.

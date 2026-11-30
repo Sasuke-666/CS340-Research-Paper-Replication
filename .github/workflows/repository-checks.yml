@@ -50,6 +50,8 @@ jobs:
         run: make audit-member-reviews PYTHON=python
       - name: Audit completed fresh-host acceptance evidence
         run: make audit-acceptance PYTHON=python
+      - name: Audit the maintained Git History clean-host execution
+        run: make audit-git-history-acceptance PYTHON=python
       - name: Independently recount the six twostage acceptance logs
         run: make audit-twostage PYTHON=python
       - name: Audit independent acceptance metrics and validation records
@@ -161,6 +163,8 @@ jobs:
                   'results/2026-11-14/summaries/' + batch + '-' + case, '--check'], check=True)
       - name: Audit completed fresh-host acceptance evidence
         run: python scripts/check_acceptance.py results/2026-11-22/acceptance-45015126850-attempt1 --output results/2026-11-22/summaries/acceptance-45015126850-attempt1 --check
+      - name: Audit the maintained Git History clean-host execution
+        run: python scripts/check_acceptance.py results/2026-11-30/acceptance-46355299466-attempt1 --output results/2026-11-30/summaries/acceptance-46355299466-attempt1 --check
       - name: Independently recount the six twostage acceptance logs
         run: python scripts/recount_twostage_acceptance.py
       - name: Audit independent acceptance metrics and validation records
