@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "scope": "Fixed-kernel VM five-case engineering acceptance",
+  "run_id": "46416490256",
+  "run_attempt": 1,
+  "profile_sha256": "7e0f7e4d4ecaa1baee2162b0783c9adc98ebc0e919f25e97e72b6ff749ae23ba",
+  "protocol_commit": "2e40a0bd1bc73466c25f05bc6861b7358a139574",
+  "kernel_release": "6.8.0-147-generic",
+  "cloud_image_sha256": "04e8f2461a16a44e78a370284471f29616cdd9baf1893df25807b71f985b6c94",
+  "docker_version": "28.0.4",
+  "accepted": true,
+  "measurement_acceptance": {
+    "schema_version": 1,
+    "scope": "Fresh-host engineering acceptance; separate from historical estimates",
+    "batch": "fixed-vm-46416490256-attempt1",
+    "cases": [
+      "reorder_3",
+      "reorder_4",
+      "account",
+      "lazy01",
+      "twostage"
+    ],
+    "repeats_per_method": 3,
+    "outer_timeout_seconds": 240,
+    "accepted": true,
+    "problems": [],
+    "comparison_counts": {
+      "comparison_attempts": 30,
+      "comparison_complete": 30,
+      "comparison_eligible": 30,
+      "diagnostic_attempts": 40
+    },
+    "complete_pairs": 15,
+    "diagnostic_eligible": 40
+  },
+  "problems": []
+}

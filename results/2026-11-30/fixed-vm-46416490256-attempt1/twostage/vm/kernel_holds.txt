@@ -1,0 +1,3 @@
+linux-image-6.8.0-147-generic set on hold.
+linux-modules-6.8.0-147-generic set on hold.
+linux-image-virtual set on hold.

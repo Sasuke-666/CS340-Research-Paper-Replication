@@ -1,0 +1,25 @@
+{
+  "files": {
+    "cloud_image": {
+      "sha256": "04e8f2461a16a44e78a370284471f29616cdd9baf1893df25807b71f985b6c94",
+      "expected_sha256": "04e8f2461a16a44e78a370284471f29616cdd9baf1893df25807b71f985b6c94",
+      "bytes": 621284352,
+      "matched": true
+    },
+    "docker": {
+      "sha256": "6b130fa5fb13516620d5ece0b63f63a495cede428bb2f9e24449022e9d72e0cb",
+      "expected_sha256": "6b130fa5fb13516620d5ece0b63f63a495cede428bb2f9e24449022e9d72e0cb",
+      "bytes": 78805317,
+      "matched": true
+    },
+    "cloud_image_manifest": {
+      "sha256": "78d7da6ab1556daa6c0f685bf4e0e3da36395f170e8fad411d7ba032f14d08c2",
+      "expected_sha256": "78d7da6ab1556daa6c0f685bf4e0e3da36395f170e8fad411d7ba032f14d08c2",
+      "bytes": 21275,
+      "matched": true
+    }
+  },
+  "canonical_image_sha256": "04e8f2461a16a44e78a370284471f29616cdd9baf1893df25807b71f985b6c94",
+  "profile_sha256": "7e0f7e4d4ecaa1baee2162b0783c9adc98ebc0e919f25e97e72b6ff749ae23ba",
+  "verified": true
+}

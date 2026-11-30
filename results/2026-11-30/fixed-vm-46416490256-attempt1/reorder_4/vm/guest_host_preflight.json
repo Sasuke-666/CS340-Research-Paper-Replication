@@ -1,0 +1,102 @@
+{
+  "machine": {
+    "system": "Linux",
+    "architecture": "x86_64",
+    "kernel_release": "6.8.0-147-generic",
+    "kernel_version": "#147-Ubuntu SMP PREEMPT_DYNAMIC Thu Sep 24 11:33:16 UTC 2026",
+    "os_release": {
+      "PRETTY_NAME": "Ubuntu 24.04.5 LTS",
+      "NAME": "Ubuntu",
+      "VERSION_ID": "24.04",
+      "VERSION": "24.04.5 LTS (Noble Numbat)",
+      "VERSION_CODENAME": "noble",
+      "ID": "ubuntu",
+      "ID_LIKE": "debian",
+      "HOME_URL": "https://www.ubuntu.com/",
+      "SUPPORT_URL": "https://help.ubuntu.com/",
+      "BUG_REPORT_URL": "https://bugs.launchpad.net/ubuntu/",
+      "PRIVACY_POLICY_URL": "https://www.ubuntu.com/legal/terms-and-policies/privacy-policy",
+      "UBUNTU_CODENAME": "noble",
+      "LOGO": "ubuntu-logo"
+    },
+    "python_version": "3.12.3",
+    "logical_cpus": 2,
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "cpu_models": [
+      "QEMU Virtual CPU version 2.5+"
+    ],
+    "memory_total": [
+      "6068084 kB"
+    ]
+  },
+  "commands": {
+    "git": {
+      "command": [
+        "git",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "git version 2.43.0",
+      "stderr": ""
+    },
+    "timeout": {
+      "command": [
+        "timeout",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "timeout (GNU coreutils) 9.4\nCopyright (C) 2023 Free Software Foundation, Inc.\nLicense GPLv3+: GNU GPL version 3 or later <https://gnu.org/licenses/gpl.html>.\nThis is free software: you are free to change and redistribute it.\nThere is NO WARRANTY, to the extent permitted by law.\n\nWritten by Pádraig Brady.",
+      "stderr": ""
+    },
+    "docker_version": {
+      "command": [
+        "docker",
+        "version",
+        "--format",
+        "{{json .}}"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"Client\":{\"Version\":\"28.0.4\",\"ApiVersion\":\"1.48\",\"DefaultAPIVersion\":\"1.48\",\"GitCommit\":\"b8034c0\",\"GoVersion\":\"go1.23.7\",\"Os\":\"linux\",\"Arch\":\"amd64\",\"BuildTime\":\"Tue Mar 25 15:06:08 2025\",\"Context\":\"default\"},\"Server\":{\"Platform\":{\"Name\":\"Docker Engine - Community\"},\"Components\":[{\"Name\":\"Engine\",\"Version\":\"28.0.4\",\"Details\":{\"ApiVersion\":\"1.48\",\"Arch\":\"amd64\",\"BuildTime\":\"Tue Mar 25 15:07:23 2025\",\"Experimental\":\"false\",\"GitCommit\":\"6430e49\",\"GoVersion\":\"go1.23.7\",\"KernelVersion\":\"6.8.0-147-generic\",\"MinAPIVersion\":\"1.24\",\"Os\":\"linux\"}},{\"Name\":\"containerd\",\"Version\":\"v1.7.27\",\"Details\":{\"GitCommit\":\"05044ec0a9a75232cad458027ca83437aae3f4da\"}},{\"Name\":\"runc\",\"Version\":\"1.2.6\",\"Details\":{\"GitCommit\":\"v1.2.6-0-ge89a299\"}},{\"Name\":\"docker-init\",\"Version\":\"0.19.0\",\"Details\":{\"GitCommit\":\"de40ad0\"}}],\"Version\":\"28.0.4\",\"ApiVersion\":\"1.48\",\"MinAPIVersion\":\"1.24\",\"GitCommit\":\"6430e49\",\"GoVersion\":\"go1.23.7\",\"Os\":\"linux\",\"Arch\":\"amd64\",\"KernelVersion\":\"6.8.0-147-generic\",\"BuildTime\":\"2025-03-25T15:07:23.000000000+00:00\"}}",
+      "stderr": ""
+    },
+    "docker_info": {
+      "command": [
+        "docker",
+        "info",
+        "--format",
+        "{\"os_type\":{{json .OSType}},\"architecture\":{{json .Architecture}},\"kernel_release\":{{json .KernelVersion}},\"operating_system\":{{json .OperatingSystem}},\"cpus\":{{json .NCPU}},\"memory_bytes\":{{json .MemTotal}},\"server_version\":{{json .ServerVersion}},\"storage_driver\":{{json .Driver}}}"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"os_type\":\"linux\",\"architecture\":\"x86_64\",\"kernel_release\":\"6.8.0-147-generic\",\"operating_system\":\"Ubuntu 24.04.5 LTS\",\"cpus\":2,\"memory_bytes\":6213718016,\"server_version\":\"28.0.4\",\"storage_driver\":\"overlay2\"}",
+      "stderr": ""
+    }
+  },
+  "docker_daemon": {
+    "os_type": "linux",
+    "architecture": "x86_64",
+    "kernel_release": "6.8.0-147-generic",
+    "operating_system": "Ubuntu 24.04.5 LTS",
+    "cpus": 2,
+    "memory_bytes": 6213718016,
+    "server_version": "28.0.4",
+    "storage_driver": "overlay2"
+  },
+  "kernel_check": {
+    "reference_release": "7.0.0-1017-azure",
+    "observed_release": "6.8.0-147-generic",
+    "matches_reference": false,
+    "strict_reference_required": false,
+    "kernel_is_pinned_by_container": false
+  },
+  "problems": [],
+  "schema_version": 1,
+  "scope": "host",
+  "captured_at_utc": "2026-11-30T12:16:01.852211+00:00",
+  "mode": "new-host",
+  "profile_sha256": "105a70b3b39f4b675636e5eef4d31711995fdd2b77c5a6111414a455d9c0c483",
+  "kernel_policy": "Docker pins userland, not the host kernel. New-host mode records the actual Docker daemon kernel. Strict-reference mode rejects a kernel different from reference_kernel_release; it does not install, provision or freeze a kernel, or establish identical hardware.",
+  "passed": true
+}

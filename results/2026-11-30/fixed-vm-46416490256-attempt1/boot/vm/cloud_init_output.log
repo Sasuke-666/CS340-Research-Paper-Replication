@@ -1,0 +1,87 @@
+Cloud-init v. 26.1-0ubuntu1~24.04.1 running 'init-local' at Mon, 30 Nov 2026 12:13:44 +0000. Up 5.87 seconds.
+Cloud-init v. 26.1-0ubuntu1~24.04.1 running 'init' at Mon, 30 Nov 2026 12:13:46 +0000. Up 7.90 seconds.
+ci-info: ++++++++++++++++++++++++++++++++++++++Net device info++++++++++++++++++++++++++++++++++++++
+ci-info: +--------+------+----------------------------+---------------+--------+-------------------+
+ci-info: | Device |  Up  |          Address           |      Mask     | Scope  |     Hw-Address    |
+ci-info: +--------+------+----------------------------+---------------+--------+-------------------+
+ci-info: | enp0s2 | True |         10.0.2.15          | 255.255.255.0 | global | 52:54:00:12:34:56 |
+ci-info: | enp0s2 | True | fe80::5054:ff:fe12:3456/64 |       .       |  link  | 52:54:00:12:34:56 |
+ci-info: |   lo   | True |         127.0.0.1          |   255.0.0.0   |  host  |         .         |
+ci-info: |   lo   | True |          ::1/128           |       .       |  host  |         .         |
+ci-info: +--------+------+----------------------------+---------------+--------+-------------------+
+ci-info: ++++++++++++++++++++++++++++Route IPv4 info+++++++++++++++++++++++++++++
+ci-info: +-------+-------------+----------+-----------------+-----------+-------+
+ci-info: | Route | Destination | Gateway  |     Genmask     | Interface | Flags |
+ci-info: +-------+-------------+----------+-----------------+-----------+-------+
+ci-info: |   0   |   0.0.0.0   | 10.0.2.2 |     0.0.0.0     |   enp0s2  |   UG  |
+ci-info: |   1   |   10.0.2.0  | 0.0.0.0  |  255.255.255.0  |   enp0s2  |   U   |
+ci-info: |   2   |   10.0.2.2  | 0.0.0.0  | 255.255.255.255 |   enp0s2  |   UH  |
+ci-info: |   3   |   10.0.2.3  | 0.0.0.0  | 255.255.255.255 |   enp0s2  |   UH  |
+ci-info: +-------+-------------+----------+-----------------+-----------+-------+
+ci-info: +++++++++++++++++++Route IPv6 info+++++++++++++++++++
+ci-info: +-------+-------------+---------+-----------+-------+
+ci-info: | Route | Destination | Gateway | Interface | Flags |
+ci-info: +-------+-------------+---------+-----------+-------+
+ci-info: |   0   |  fe80::/64  |    ::   |   enp0s2  |   U   |
+ci-info: |   2   |    local    |    ::   |   enp0s2  |   U   |
+ci-info: |   3   |  multicast  |    ::   |   enp0s2  |   U   |
+ci-info: +-------+-------------+---------+-----------+-------+
+Created symlink /etc/systemd/system/apt-daily.timer → /dev/null.
+Created symlink /etc/systemd/system/apt-daily-upgrade.timer → /dev/null.
+Created symlink /etc/systemd/system/apt-daily.service → /dev/null.
+Created symlink /etc/systemd/system/apt-daily-upgrade.service → /dev/null.
+Created symlink /etc/systemd/system/unattended-upgrades.service → /dev/null.
+Generating public/private rsa key pair.
+Your identification has been saved in /etc/ssh/ssh_host_rsa_key
+Your public key has been saved in /etc/ssh/ssh_host_rsa_key.pub
+The key fingerprint is:
+SHA256:KR1YC3C8wea0WP9hLhW6udfIzxHkaqAdolQsgby7nws root@cs340-fixed-vm
+The key's randomart image is:
++---[RSA 3072]----+
+| . .o+o .        |
+|  o  +B+ ..      |
+|   ..*+=o. ..    |
+|  . .o+.oo+o     |
+|   .. o SB .o    |
+|  .. . =+oo. .   |
+|  E.. . .+oo.    |
+|  .. .  ..+...   |
+|   .+.   . .o    |
++----[SHA256]-----+
+Generating public/private ecdsa key pair.
+Your identification has been saved in /etc/ssh/ssh_host_ecdsa_key
+Your public key has been saved in /etc/ssh/ssh_host_ecdsa_key.pub
+The key fingerprint is:
+SHA256:7Y3D40HSKYoGne2d2Zt48Kc/r6syBuO4YCvREcBjaNE root@cs340-fixed-vm
+The key's randomart image is:
++---[ECDSA 256]---+
+|+oo              |
+|.=.E             |
+|o ..             |
+|  .. o   o .     |
+| ...o . S =      |
+|. .. ooo.X o     |
+| .o oooo+oO .    |
+|.. +. . +oo*o    |
+| .. .. ..+*=+=.  |
++----[SHA256]-----+
+Generating public/private ed25519 key pair.
+Your identification has been saved in /etc/ssh/ssh_host_ed25519_key
+Your public key has been saved in /etc/ssh/ssh_host_ed25519_key.pub
+The key fingerprint is:
+SHA256:s2bciJ+GRWr84nML2s8x/m+Eo7fqw9kB2YWu+TGMsfQ root@cs340-fixed-vm
+The key's randomart image is:
++--[ED25519 256]--+
+|           .     |
+|          . .    |
+|         + .     |
+|        * o      |
+|     . +SX .     |
+|      +o*=E .    |
+|     .o=O=.*     |
+|     o+BO++ .    |
+|    ..oBX*o+.    |
++----[SHA256]-----+
+Cloud-init v. 26.1-0ubuntu1~24.04.1 running 'modules:config' at Mon, 30 Nov 2026 12:13:48 +0000. Up 9.70 seconds.
+Cloud-init v. 26.1-0ubuntu1~24.04.1 running 'modules:final' at Mon, 30 Nov 2026 12:13:50 +0000. Up 11.30 seconds.
+Cloud-init v. 26.1-0ubuntu1~24.04.1 finished at Mon, 30 Nov 2026 12:13:50 +0000. Datasource DataSourceNoCloud [seed=/dev/vdb].  Up 11.39 seconds

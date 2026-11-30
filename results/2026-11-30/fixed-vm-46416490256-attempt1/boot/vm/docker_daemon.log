@@ -1,0 +1,85 @@
+Nov 30 12:13:57 cs340-fixed-vm systemd[1]: Started cs340-docker.service - Disposable pinned Docker engine for the CS340 experiment.
+Nov 30 12:13:57 cs340-fixed-vm dockerd[1626]: time="2026-11-30T12:13:57.428024464Z" level=info msg="Starting up"
+Nov 30 12:13:57 cs340-fixed-vm dockerd[1626]: time="2026-11-30T12:13:57.430861421Z" level=warning msg="could not change group /var/run/docker.sock to docker: group docker not found"
+Nov 30 12:13:57 cs340-fixed-vm dockerd[1626]: time="2026-11-30T12:13:57.430980778Z" level=info msg="containerd not running, starting managed containerd"
+Nov 30 12:13:57 cs340-fixed-vm dockerd[1626]: time="2026-11-30T12:13:57.431352915Z" level=info msg="started new containerd process" address=/var/run/docker/containerd/containerd.sock module=libcontainerd pid=1645
+Nov 30 12:13:57 cs340-fixed-vm dockerd[1645]: time="2026-11-30T12:13:57.441343508Z" level=info msg="starting containerd" revision=05044ec0a9a75232cad458027ca83437aae3f4da version=v1.7.27
+Nov 30 12:13:57 cs340-fixed-vm dockerd[1645]: time="2026-11-30T12:13:57.451549490Z" level=info msg="loading plugin \"io.containerd.event.v1.exchange\"..." type=io.containerd.event.v1
+Nov 30 12:13:57 cs340-fixed-vm dockerd[1645]: time="2026-11-30T12:13:57.451580726Z" level=info msg="loading plugin \"io.containerd.internal.v1.opt\"..." type=io.containerd.internal.v1
+Nov 30 12:13:57 cs340-fixed-vm dockerd[1645]: time="2026-11-30T12:13:57.451747954Z" level=info msg="loading plugin \"io.containerd.warning.v1.deprecations\"..." type=io.containerd.warning.v1
+Nov 30 12:13:57 cs340-fixed-vm dockerd[1645]: time="2026-11-30T12:13:57.451767353Z" level=info msg="loading plugin \"io.containerd.snapshotter.v1.blockfile\"..." type=io.containerd.snapshotter.v1
+Nov 30 12:13:57 cs340-fixed-vm dockerd[1645]: time="2026-11-30T12:13:57.451834993Z" level=info msg="skip loading plugin \"io.containerd.snapshotter.v1.blockfile\"..." error="no scratch file generator: skip plugin" type=io.containerd.snapshotter.v1
+Nov 30 12:13:57 cs340-fixed-vm dockerd[1645]: time="2026-11-30T12:13:57.451844668Z" level=info msg="loading plugin \"io.containerd.snapshotter.v1.devmapper\"..." type=io.containerd.snapshotter.v1
+Nov 30 12:13:57 cs340-fixed-vm dockerd[1645]: time="2026-11-30T12:13:57.451884307Z" level=info msg="skip loading plugin \"io.containerd.snapshotter.v1.devmapper\"..." error="devmapper not configured: skip plugin" type=io.containerd.snapshotter.v1
+Nov 30 12:13:57 cs340-fixed-vm dockerd[1645]: time="2026-11-30T12:13:57.451890476Z" level=info msg="loading plugin \"io.containerd.snapshotter.v1.native\"..." type=io.containerd.snapshotter.v1
+Nov 30 12:13:57 cs340-fixed-vm dockerd[1645]: time="2026-11-30T12:13:57.452008000Z" level=info msg="loading plugin \"io.containerd.snapshotter.v1.overlayfs\"..." type=io.containerd.snapshotter.v1
+Nov 30 12:13:57 cs340-fixed-vm dockerd[1645]: time="2026-11-30T12:13:57.452184032Z" level=info msg="loading plugin \"io.containerd.snapshotter.v1.aufs\"..." type=io.containerd.snapshotter.v1
+Nov 30 12:13:57 cs340-fixed-vm dockerd[1645]: time="2026-11-30T12:13:57.453823716Z" level=info msg="skip loading plugin \"io.containerd.snapshotter.v1.aufs\"..." error="aufs is not supported (modprobe aufs failed: exit status 1 \"modprobe: FATAL: Module aufs not found in directory /lib/modules/6.8.0-147-generic\\n\"): skip plugin" type=io.containerd.snapshotter.v1
+Nov 30 12:13:57 cs340-fixed-vm dockerd[1645]: time="2026-11-30T12:13:57.453844977Z" level=info msg="loading plugin \"io.containerd.snapshotter.v1.zfs\"..." type=io.containerd.snapshotter.v1
+Nov 30 12:13:57 cs340-fixed-vm dockerd[1645]: time="2026-11-30T12:13:57.453964044Z" level=info msg="skip loading plugin \"io.containerd.snapshotter.v1.zfs\"..." error="path /var/lib/docker/containerd/daemon/io.containerd.snapshotter.v1.zfs must be a zfs filesystem to be used with the zfs snapshotter: skip plugin" type=io.containerd.snapshotter.v1
+Nov 30 12:13:57 cs340-fixed-vm dockerd[1645]: time="2026-11-30T12:13:57.453977795Z" level=info msg="loading plugin \"io.containerd.content.v1.content\"..." type=io.containerd.content.v1
+Nov 30 12:13:57 cs340-fixed-vm dockerd[1645]: time="2026-11-30T12:13:57.453988400Z" level=info msg="loading plugin \"io.containerd.metadata.v1.bolt\"..." type=io.containerd.metadata.v1
+Nov 30 12:13:57 cs340-fixed-vm dockerd[1645]: time="2026-11-30T12:13:57.454050152Z" level=info msg="metadata content store policy set" policy=shared
+Nov 30 12:13:57 cs340-fixed-vm dockerd[1645]: time="2026-11-30T12:13:57.462674586Z" level=info msg="loading plugin \"io.containerd.gc.v1.scheduler\"..." type=io.containerd.gc.v1
+Nov 30 12:13:57 cs340-fixed-vm dockerd[1645]: time="2026-11-30T12:13:57.462718441Z" level=info msg="loading plugin \"io.containerd.differ.v1.walking\"..." type=io.containerd.differ.v1
+Nov 30 12:13:57 cs340-fixed-vm dockerd[1645]: time="2026-11-30T12:13:57.462729798Z" level=info msg="loading plugin \"io.containerd.lease.v1.manager\"..." type=io.containerd.lease.v1
+Nov 30 12:13:57 cs340-fixed-vm dockerd[1645]: time="2026-11-30T12:13:57.462740324Z" level=info msg="loading plugin \"io.containerd.streaming.v1.manager\"..." type=io.containerd.streaming.v1
+Nov 30 12:13:57 cs340-fixed-vm dockerd[1645]: time="2026-11-30T12:13:57.462753193Z" level=info msg="loading plugin \"io.containerd.runtime.v1.linux\"..." type=io.containerd.runtime.v1
+Nov 30 12:13:57 cs340-fixed-vm dockerd[1645]: time="2026-11-30T12:13:57.462860091Z" level=info msg="loading plugin \"io.containerd.monitor.v1.cgroups\"..." type=io.containerd.monitor.v1
+Nov 30 12:13:57 cs340-fixed-vm dockerd[1645]: time="2026-11-30T12:13:57.463132015Z" level=info msg="loading plugin \"io.containerd.runtime.v2.task\"..." type=io.containerd.runtime.v2
+Nov 30 12:13:57 cs340-fixed-vm dockerd[1645]: time="2026-11-30T12:13:57.463250571Z" level=info msg="loading plugin \"io.containerd.runtime.v2.shim\"..." type=io.containerd.runtime.v2
+Nov 30 12:13:57 cs340-fixed-vm dockerd[1645]: time="2026-11-30T12:13:57.463270050Z" level=info msg="loading plugin \"io.containerd.sandbox.store.v1.local\"..." type=io.containerd.sandbox.store.v1
+Nov 30 12:13:57 cs340-fixed-vm dockerd[1645]: time="2026-11-30T12:13:57.463375927Z" level=info msg="loading plugin \"io.containerd.sandbox.controller.v1.local\"..." type=io.containerd.sandbox.controller.v1
+Nov 30 12:13:57 cs340-fixed-vm dockerd[1645]: time="2026-11-30T12:13:57.463394915Z" level=info msg="loading plugin \"io.containerd.service.v1.containers-service\"..." type=io.containerd.service.v1
+Nov 30 12:13:57 cs340-fixed-vm dockerd[1645]: time="2026-11-30T12:13:57.463403448Z" level=info msg="loading plugin \"io.containerd.service.v1.content-service\"..." type=io.containerd.service.v1
+Nov 30 12:13:57 cs340-fixed-vm dockerd[1645]: time="2026-11-30T12:13:57.463429937Z" level=info msg="loading plugin \"io.containerd.service.v1.diff-service\"..." type=io.containerd.service.v1
+Nov 30 12:13:57 cs340-fixed-vm dockerd[1645]: time="2026-11-30T12:13:57.463442686Z" level=info msg="loading plugin \"io.containerd.service.v1.images-service\"..." type=io.containerd.service.v1
+Nov 30 12:13:57 cs340-fixed-vm dockerd[1645]: time="2026-11-30T12:13:57.463467864Z" level=info msg="loading plugin \"io.containerd.service.v1.introspection-service\"..." type=io.containerd.service.v1
+Nov 30 12:13:57 cs340-fixed-vm dockerd[1645]: time="2026-11-30T12:13:57.463476767Z" level=info msg="loading plugin \"io.containerd.service.v1.namespaces-service\"..." type=io.containerd.service.v1
+Nov 30 12:13:57 cs340-fixed-vm dockerd[1645]: time="2026-11-30T12:13:57.463511418Z" level=info msg="loading plugin \"io.containerd.service.v1.snapshots-service\"..." type=io.containerd.service.v1
+Nov 30 12:13:57 cs340-fixed-vm dockerd[1645]: time="2026-11-30T12:13:57.463518849Z" level=info msg="loading plugin \"io.containerd.service.v1.tasks-service\"..." type=io.containerd.service.v1
+Nov 30 12:13:57 cs340-fixed-vm dockerd[1645]: time="2026-11-30T12:13:57.463551127Z" level=info msg="loading plugin \"io.containerd.grpc.v1.containers\"..." type=io.containerd.grpc.v1
+Nov 30 12:13:57 cs340-fixed-vm dockerd[1645]: time="2026-11-30T12:13:57.463559360Z" level=info msg="loading plugin \"io.containerd.grpc.v1.content\"..." type=io.containerd.grpc.v1
+Nov 30 12:13:57 cs340-fixed-vm dockerd[1645]: time="2026-11-30T12:13:57.463567071Z" level=info msg="loading plugin \"io.containerd.grpc.v1.diff\"..." type=io.containerd.grpc.v1
+Nov 30 12:13:57 cs340-fixed-vm dockerd[1645]: time="2026-11-30T12:13:57.463574582Z" level=info msg="loading plugin \"io.containerd.grpc.v1.events\"..." type=io.containerd.grpc.v1
+Nov 30 12:13:57 cs340-fixed-vm dockerd[1645]: time="2026-11-30T12:13:57.463586540Z" level=info msg="loading plugin \"io.containerd.grpc.v1.images\"..." type=io.containerd.grpc.v1
+Nov 30 12:13:57 cs340-fixed-vm dockerd[1645]: time="2026-11-30T12:13:57.463595363Z" level=info msg="loading plugin \"io.containerd.grpc.v1.introspection\"..." type=io.containerd.grpc.v1
+Nov 30 12:13:57 cs340-fixed-vm dockerd[1645]: time="2026-11-30T12:13:57.463602544Z" level=info msg="loading plugin \"io.containerd.grpc.v1.leases\"..." type=io.containerd.grpc.v1
+Nov 30 12:13:57 cs340-fixed-vm dockerd[1645]: time="2026-11-30T12:13:57.463610515Z" level=info msg="loading plugin \"io.containerd.grpc.v1.namespaces\"..." type=io.containerd.grpc.v1
+Nov 30 12:13:57 cs340-fixed-vm dockerd[1645]: time="2026-11-30T12:13:57.463618047Z" level=info msg="loading plugin \"io.containerd.grpc.v1.sandbox-controllers\"..." type=io.containerd.grpc.v1
+Nov 30 12:13:57 cs340-fixed-vm dockerd[1645]: time="2026-11-30T12:13:57.463627210Z" level=info msg="loading plugin \"io.containerd.grpc.v1.sandboxes\"..." type=io.containerd.grpc.v1
+Nov 30 12:13:57 cs340-fixed-vm dockerd[1645]: time="2026-11-30T12:13:57.463633570Z" level=info msg="loading plugin \"io.containerd.grpc.v1.snapshots\"..." type=io.containerd.grpc.v1
+Nov 30 12:13:57 cs340-fixed-vm dockerd[1645]: time="2026-11-30T12:13:57.463640380Z" level=info msg="loading plugin \"io.containerd.grpc.v1.streaming\"..." type=io.containerd.grpc.v1
+Nov 30 12:13:57 cs340-fixed-vm dockerd[1645]: time="2026-11-30T12:13:57.463650064Z" level=info msg="loading plugin \"io.containerd.grpc.v1.tasks\"..." type=io.containerd.grpc.v1
+Nov 30 12:13:57 cs340-fixed-vm dockerd[1645]: time="2026-11-30T12:13:57.463658717Z" level=info msg="loading plugin \"io.containerd.transfer.v1.local\"..." type=io.containerd.transfer.v1
+Nov 30 12:13:57 cs340-fixed-vm dockerd[1645]: time="2026-11-30T12:13:57.463671897Z" level=info msg="loading plugin \"io.containerd.grpc.v1.transfer\"..." type=io.containerd.grpc.v1
+Nov 30 12:13:57 cs340-fixed-vm dockerd[1645]: time="2026-11-30T12:13:57.463678937Z" level=info msg="loading plugin \"io.containerd.grpc.v1.version\"..." type=io.containerd.grpc.v1
+Nov 30 12:13:57 cs340-fixed-vm dockerd[1645]: time="2026-11-30T12:13:57.463685246Z" level=info msg="loading plugin \"io.containerd.internal.v1.restart\"..." type=io.containerd.internal.v1
+Nov 30 12:13:57 cs340-fixed-vm dockerd[1645]: time="2026-11-30T12:13:57.463734199Z" level=info msg="loading plugin \"io.containerd.tracing.processor.v1.otlp\"..." type=io.containerd.tracing.processor.v1
+Nov 30 12:13:57 cs340-fixed-vm dockerd[1645]: time="2026-11-30T12:13:57.463744464Z" level=info msg="skip loading plugin \"io.containerd.tracing.processor.v1.otlp\"..." error="skip plugin: tracing endpoint not configured" type=io.containerd.tracing.processor.v1
+Nov 30 12:13:57 cs340-fixed-vm dockerd[1645]: time="2026-11-30T12:13:57.463750183Z" level=info msg="loading plugin \"io.containerd.internal.v1.tracing\"..." type=io.containerd.internal.v1
+Nov 30 12:13:57 cs340-fixed-vm dockerd[1645]: time="2026-11-30T12:13:57.463756723Z" level=info msg="skip loading plugin \"io.containerd.internal.v1.tracing\"..." error="skip plugin: tracing endpoint not configured" type=io.containerd.internal.v1
+Nov 30 12:13:57 cs340-fixed-vm dockerd[1645]: time="2026-11-30T12:13:57.463762391Z" level=info msg="loading plugin \"io.containerd.grpc.v1.healthcheck\"..." type=io.containerd.grpc.v1
+Nov 30 12:13:57 cs340-fixed-vm dockerd[1645]: time="2026-11-30T12:13:57.463769522Z" level=info msg="loading plugin \"io.containerd.nri.v1.nri\"..." type=io.containerd.nri.v1
+Nov 30 12:13:57 cs340-fixed-vm dockerd[1645]: time="2026-11-30T12:13:57.463776312Z" level=info msg="NRI interface is disabled by configuration."
+Nov 30 12:13:57 cs340-fixed-vm dockerd[1645]: time="2026-11-30T12:13:57.464184538Z" level=info msg=serving... address=/var/run/docker/containerd/containerd-debug.sock
+Nov 30 12:13:57 cs340-fixed-vm dockerd[1645]: time="2026-11-30T12:13:57.464219840Z" level=info msg=serving... address=/var/run/docker/containerd/containerd.sock.ttrpc
+Nov 30 12:13:57 cs340-fixed-vm dockerd[1645]: time="2026-11-30T12:13:57.464242113Z" level=info msg=serving... address=/var/run/docker/containerd/containerd.sock
+Nov 30 12:13:57 cs340-fixed-vm dockerd[1645]: time="2026-11-30T12:13:57.464336183Z" level=info msg="containerd successfully booted in 0.023507s"
+Nov 30 12:13:57 cs340-fixed-vm dockerd[1626]: time="2026-11-30T12:13:57.474644061Z" level=info msg="OTEL tracing is not configured, using no-op tracer provider"
+Nov 30 12:13:57 cs340-fixed-vm dockerd[1626]: time="2026-11-30T12:13:57.474913832Z" level=info msg="detected 127.0.0.53 nameserver, assuming systemd-resolved, so using resolv.conf: /run/systemd/resolve/resolv.conf"
+Nov 30 12:13:57 cs340-fixed-vm dockerd[1626]: time="2026-11-30T12:13:57.494385234Z" level=info msg="Creating a containerd client" address=/var/run/docker/containerd/containerd.sock timeout=1m0s
+Nov 30 12:13:57 cs340-fixed-vm dockerd[1626]: time="2026-11-30T12:13:57.508622211Z" level=info msg="[graphdriver] trying configured driver: overlay2"
+Nov 30 12:13:59 cs340-fixed-vm dockerd[1626]: time="2026-11-30T12:13:59.327327574Z" level=info msg="Loading containers: start."
+Nov 30 12:13:59 cs340-fixed-vm dockerd[1626]: time="2026-11-30T12:13:59.345059584Z" level=info msg="Loading containers: done."
+Nov 30 12:13:59 cs340-fixed-vm dockerd[1626]: time="2026-11-30T12:13:59.483752880Z" level=warning msg="WARNING: IPv4 forwarding is disabled"
+Nov 30 12:13:59 cs340-fixed-vm dockerd[1626]: time="2026-11-30T12:13:59.483826369Z" level=info msg="Docker daemon" commit=6430e49 containerd-snapshotter=false storage-driver=overlay2 version=28.0.4
+Nov 30 12:13:59 cs340-fixed-vm dockerd[1626]: time="2026-11-30T12:13:59.483908441Z" level=info msg="Initializing buildkit"
+Nov 30 12:13:59 cs340-fixed-vm dockerd[1626]: time="2026-11-30T12:13:59.554206827Z" level=info msg="Completed buildkit initialization"
+Nov 30 12:13:59 cs340-fixed-vm dockerd[1626]: time="2026-11-30T12:13:59.559858287Z" level=info msg="Daemon has completed initialization"
+Nov 30 12:13:59 cs340-fixed-vm dockerd[1626]: time="2026-11-30T12:13:59.559899128Z" level=info msg="API listen on /var/run/docker.sock"
+Nov 30 12:13:59 cs340-fixed-vm dockerd[1626]: time="2026-11-30T12:13:59.754605718Z" level=warning msg="reference for unknown type: " digest="sha256:8f47d8b9148f2db579627842026e722d0f205ddeab13e70ee41a8df3dbd59fbc" remote="docker.io/wcventure/period@sha256:8f47d8b9148f2db579627842026e722d0f205ddeab13e70ee41a8df3dbd59fbc"
+Nov 30 12:15:07 cs340-fixed-vm dockerd[1645]: time="2026-11-30T12:15:07.758200577Z" level=info msg="shim disconnected" id=4a0d8045dbcbc96605b9e1ec2b2c1085755271f3d53e2c9917efa2a782957e3d namespace=moby
+Nov 30 12:15:07 cs340-fixed-vm dockerd[1645]: time="2026-11-30T12:15:07.758227144Z" level=warning msg="cleaning up after shim disconnected" id=4a0d8045dbcbc96605b9e1ec2b2c1085755271f3d53e2c9917efa2a782957e3d namespace=moby
+Nov 30 12:15:07 cs340-fixed-vm dockerd[1645]: time="2026-11-30T12:15:07.758233471Z" level=info msg="cleaning up dead shim" namespace=moby
+Nov 30 12:15:07 cs340-fixed-vm dockerd[1626]: time="2026-11-30T12:15:07.758873333Z" level=info msg="ignoring event" container=4a0d8045dbcbc96605b9e1ec2b2c1085755271f3d53e2c9917efa2a782957e3d module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
