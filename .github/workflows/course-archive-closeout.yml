@@ -1,0 +1,120 @@
+name: Restore exact archived course release notes
+
+# One-time owner-authorized maintenance prepared with AI assistance.
+# Only the public release body's exact browser CRLF serialization is repaired.
+# The frozen main source, original assets, and all Git references are preserved.
+on:
+  push:
+    branches:
+      - maintenance/course-tag-closeout-20261130
+    paths:
+      - .github/workflows/course-archive-closeout.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: final-submission-release-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  restore-exact-notes:
+    if: github.repository == 'Sasuke-666/CS340-Research-Paper-Replication' && github.ref == 'refs/heads/maintenance/course-tag-closeout-20261130'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Check out the unchanged final source snapshot
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: f6c2d5d9cbb085ff08b86377b379698600745814
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Restore only the exact archived body and verify all preserved assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_PROMPT_DISABLED: '1'
+        shell: bash
+        run: |
+          python - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+          import sys
+          
+          sys.path.insert(0, 'scripts')
+          import finalize_course_tag as migration
+          
+          root = Path.cwd()
+          target = 'f6c2d5d9cbb085ff08b86377b379698600745814'
+          require = migration.require
+          require(subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip() == target,
+                  'The repair must use the unchanged final source snapshot')
+          baseline = migration.load_baseline(root)
+          api = migration.GitHub(root)
+          require(api.ref('heads/main') == target and api.version_commit() == target,
+                  'The final snapshot changed; no release metadata was changed')
+          require(api.ref('tags/' + migration.ARCHIVE_TAG) == migration.ORIGINAL_COMMIT,
+                  'The original archive tag is not verified')
+          require(api.ref('tags/' + migration.COURSE_TAG) == migration.ORIGINAL_COMMIT,
+                  'The course tag must still identify the preserved old commit')
+          
+          original = api.original()
+          expected = migration.archive_body(baseline)
+          actual = original.get('body')
+          require(original.get('tag_name') == migration.ARCHIVE_TAG,
+                  'Only the already-archived original release may be repaired')
+          require(actual in (expected, expected.replace('\n', '\r\n')),
+                  'Only the exact GitHub form LF-to-CRLF serialization is authorized')
+          candidate = dict(original, body=expected)
+          migration.verify_original(candidate, baseline)
+          
+          changed = actual != expected
+          if changed:
+              api.change('PATCH', 'releases/' + str(migration.ORIGINAL_RELEASE_ID),
+                         {'body': expected}, 200)
+          
+          verified = api.original()
+          migration.verify_original(verified, baseline)
+          require(verified['tag_name'] == migration.ARCHIVE_TAG and verified['body'] == expected,
+                  'The exact archived release notes were not restored')
+          require(api.ref('tags/' + migration.ARCHIVE_TAG) == migration.ORIGINAL_COMMIT,
+                  'The original archive tag changed during the repair')
+          require(api.ref('tags/' + migration.COURSE_TAG) == migration.ORIGINAL_COMMIT,
+                  'The course tag changed during the body-only repair')
+          require(api.ref('heads/main') == target and api.version_commit() == target,
+                  'The final snapshot changed during the repair')
+          
+          receipt = {
+              'status': 'verified',
+              'operation': 'restore_exact_archive_body_after_browser_CRLF_serialization',
+              'body_changed': changed,
+              'source_commit': target,
+              'original_release_id': migration.ORIGINAL_RELEASE_ID,
+              'archive_tag': migration.ARCHIVE_TAG,
+              'original_commit': migration.ORIGINAL_COMMIT,
+              'verified_original_assets': len(verified['assets']),
+              'before_body_sha256': hashlib.sha256(actual.encode('utf-8')).hexdigest(),
+              'after_body_sha256': hashlib.sha256(expected.encode('utf-8')).hexdigest(),
+              'before_CRLF_count': actual.count('\r\n'),
+              'after_CRLF_count': expected.count('\r\n'),
+              'course_tag_was_not_moved': True,
+          }
+          output = Path(os.environ['RUNNER_TEMP']) / 'course-archive-format-receipt.json'
+          output.write_text(json.dumps(receipt, indent=2) + '\n', encoding='utf-8')
+          print(json.dumps(receipt, indent=2))
+          PY
+      - name: Preserve the format recovery receipt
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: course-archive-format-receipt-f6c2d5d9cbb085ff08b86377b379698600745814
+          path: ${{ runner.temp }}/course-archive-format-receipt.json
+          if-no-files-found: error
+          retention-days: 90
