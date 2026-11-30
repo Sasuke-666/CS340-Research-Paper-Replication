@@ -1,17 +1,21 @@
 PYTHON ?= python3
 EVIDENCE_DIR ?= results/local-$(shell date -u +%Y%m%dT%H%M%SZ)
 
-.PHONY: help check pilot followup comparison summarize report checklist presentation deliverables audit summarize-comparisons audit-comparisons audit-member layout audit-layout summarize-layout audit-member-reviews audit-report audit-acceptance audit-twostage audit-validation audit-git verify-published reviewer-check audit-git-history-acceptance
+.PHONY: help check pilot followup comparison summarize report checklist presentation deliverables audit summarize-comparisons audit-comparisons audit-member layout audit-layout summarize-layout audit-member-reviews audit-report audit-acceptance audit-twostage audit-validation audit-git verify-published reviewer-check audit-git-history-acceptance audit-personal audit-fixed-vm
 help:
-	@printf '%s\n' 'make check: unit tests and repository checks' 'make pilot: build and run the pinned three-case pilot in Docker' 'make followup: controlled depth extension and fixed-witness replay' 'make comparison CASE=reorder_3: ten paired repetitions with the compatible serialized baseline' 'make summarize: regenerate the archived summaries' 'make audit: verify raw evidence, summaries and report tables' 'make audit-report: check report numbers, scope and references' 'make deliverables: export all six report, slide and handbook files' 'make layout CASE=account: run the capacity-only diagnostic in Docker' 'make summarize-layout: regenerate the registered diagnostic tables' 'Override EVIDENCE_DIR for a fresh experiment output directory.'
+	@printf '%s\n' 'make check: unit tests and repository checks' 'make pilot: build and run the pinned three-case pilot in Docker' 'make followup: controlled depth extension and fixed-witness replay' 'make comparison CASE=reorder_3: ten paired repetitions with the compatible serialized baseline' 'make summarize: regenerate the archived summaries' 'make audit: verify raw evidence, summaries and report tables' 'make audit-fixed-vm: independently verify the complete archived fixed-kernel VM batch without rerunning experiments' 'make audit-report: check report numbers, scope and references' 'make deliverables: export all six report, slide and handbook files' 'make layout CASE=account: run the capacity-only diagnostic in Docker' 'make summarize-layout: regenerate the registered diagnostic tables' 'Override EVIDENCE_DIR for a fresh experiment output directory.'
 check:
 	$(PYTHON) -m unittest discover -s tests -v
 	$(PYTHON) scripts/check_repository.py
 
 # Requires a full Git clone with tags. The known historical message omission
 # remains visible; --allow-known-exceptions prevents only new violations.
-reviewer-check: check audit verify-published
+# The audit dependency includes the read-only complete fixed-VM acceptance gate.
+reviewer-check: check audit audit-personal verify-published
 	$(PYTHON) scripts/audit_git_history.py --allow-known-exceptions
+
+audit-personal:
+	$(PYTHON) scripts/check_individual_assessment.py
 
 audit-git:
 	$(PYTHON) scripts/audit_git_history.py
@@ -29,7 +33,7 @@ summarize: summarize-comparisons
 	$(PYTHON) scripts/summarize_period.py results/2026-11-07/pilot
 	$(PYTHON) scripts/summarize_followup.py
 
-audit: audit-comparisons audit-member audit-layout audit-member-reviews audit-acceptance audit-twostage audit-validation audit-git-history-acceptance
+audit: audit-comparisons audit-member audit-layout audit-member-reviews audit-acceptance audit-twostage audit-validation audit-git-history-acceptance audit-fixed-vm
 	$(PYTHON) scripts/verify_period_evidence.py
 	$(PYTHON) scripts/audit_period_results.py
 	$(PYTHON) scripts/audit_report.py
@@ -62,6 +66,9 @@ audit-acceptance:
 
 audit-git-history-acceptance:
 	$(PYTHON) scripts/check_acceptance.py results/2026-11-30/acceptance-46355299466-attempt1 --output results/2026-11-30/summaries/acceptance-46355299466-attempt1 --check
+
+audit-fixed-vm:
+	$(PYTHON) scripts/check_fixed_vm_acceptance.py --check results/2026-11-30/fixed-vm-46416490256-attempt1
 
 audit-twostage:
 	$(PYTHON) scripts/recount_twostage_acceptance.py

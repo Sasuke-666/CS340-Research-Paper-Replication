@@ -13,15 +13,24 @@ The initial audit was fixed to main commit
 unique historical blobs. The visible branch union has two additional historical
 maintenance commits; neither is a new student contribution or a required merge.
 
+The later account/message audit is fixed to
+`f062cebb044186ae1f427be76e9bfa0900dbfcd4`: 74 reachable commits, of which
+73 messages contain the corresponding registered ID and full name. Sun
+Haoyang's own account has 48 commits and 48 compliant messages in that snapshot;
+nine automated archive commits are counted separately. The
+[personal evidence record](validation/git-history-20261130/individual-1240001201.json)
+and [assessment](INDIVIDUAL_ASSESSMENT_1240001201.md) preserve that exact scope.
+Subsequent VM and release-preparation commits do not change these baseline counts.
+
 ## Criterion-by-criterion evidence
 
 | Criterion | Weight | Evidence and remaining limits |
 | --- | ---: | --- |
-| Weekly commits | 30 | Server-side push records establish meaningful work in each completed full week through 29 November; see the table below. Author/committer dates alone are not push proof. Continue under the final Git-check announcement. |
-| Reproducibility and environment | 25 | Immutable upstream commit and container digest; README commands; scripted workload acquisition; real clean-host acceptance; explicit host/container checks and preserved setup failures. A provisioned fixed-kernel VM is still absent. |
+| Weekly commits | 30 | Server-side push records establish meaningful work in each completed full week through 29 November and an actual main push on 30 November in the ongoing week. Author/committer dates alone are not push proof. Continue under the final Git-check announcement. |
+| Reproducibility and environment | 25 | Immutable upstream/container pins, README commands and scripted workloads; successful fresh-host batches and the actual fixed-kernel VM run 46416490256. Its boot scope and five case VMs share the verified kernel, with 30 complete comparisons, 15 pairs and 40 complete diagnostics. |
 | README and code quality | 25 | Purpose, prerequisites, build/run commands, expected artifacts and measured runtimes; Makefile; independent archive audits; complete upstream change inventory and MIT notice. New maintenance validation is recorded separately from old measurements. |
-| Individual contributions | 10 | All three approved members have substantive commits from their actual GitHub accounts and matching report statements; eight original PRs preserved. Automated owner-requested work is separately disclosed. |
-| Commit quality and repository management | 10 | Descriptive messages, .gitignore, small evidence files and no detected prohibited binaries/credentials in the scanned history. One historical full-name omission and the older v1.0 final-tag mismatch remain explicit issues. |
+| Individual contributions | 10 | All three approved members have substantive commits from their actual GitHub accounts and matching report statements; eight original member PRs preserved. At f062cebb, all 48 Sun-account messages include his ID and full name; automation remains separately disclosed. |
+| Commit quality and repository management | 10 | Descriptive messages, .gitignore, small evidence files and no detected prohibited binaries/credentials within the historical scan's stated scope. The unique historical full-name omission remains. A checked course-tag migration is implemented; actual v1.0.4 publication and v1.0 rebinding are established by their strict workflow/release receipts. |
 
 The baseline local `make check` completed 193 test methods (one optional report
 dependency test skipped); `make audit` passed all archived evidence checks.
@@ -41,6 +50,7 @@ exact push second. Each representative patch contains substantive work.
 | 9–15 Nov | bddb831 | 14 Nov 15:19:28 | Registered capacity diagnostic and implementation: [43570556197](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/actions/runs/43570556197) |
 | 16–22 Nov | c85b56a | 16 Nov 19:02:47 | Member evidence integration and executable audits: [43854224918](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/actions/runs/43854224918) |
 | 23–29 Nov | 0940ffb | 25 Nov 04:20:00 | Member audits, parser/path repairs and CI: [45479682950](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/actions/runs/45479682950) |
+| 30 Nov–6 Dec, ongoing | f062ceb | 30 Nov 12:58:35 | Merged Git History safeguards, clean-host evidence and continuous checks: [46356567805](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/actions/runs/46356567805) |
 
 The initial 24 October commit `1829541` added 19 files and 666 lines. The
 existing weekly ledger also records the initial branch-creation event. That
@@ -56,9 +66,10 @@ follow the instructor's announcement. The report deadline is 15 December.
 
 ## Actual member-account contributions
 
-The instructor-approved roster has three members. At the baseline, GitHub
-associates 45 commits with Sasuke-666, nine with barkhorn996, eight with
-heboyu0714 and eight with github-actions[bot]. Commit counts describe the
+The instructor-approved roster has three members. At the follow-up baseline
+`f062cebb`, GitHub associates 48 commits with Sasuke-666, nine with barkhorn996,
+eight with heboyu0714 and nine with github-actions[bot]. All 48 Sun-account
+messages include his ID and full name. Commit counts describe this fixed
 history; the content and ownership evidence support contribution credit.
 
 | Member | Substantive evidence | Report consistency |
@@ -84,9 +95,10 @@ has the complete message:
 
 GitHub identifies barkhorn996 as author and committer. This substantive
 43-line change contains the correct student ID but omits 李扬烁. It therefore
-fails the instructor's full-name requirement. The other 69 baseline messages,
-including real merges and automated archive commits, contain matching IDs and
-names. Earlier alternative message layouts remain valid under the written
+fails the instructor's full-name requirement. The initial b6f1830 audit found
+69/70 compliant messages; the later f062cebb audit found 73/74, with this same
+single omission. Real merges and automated archive commits are included.
+Earlier alternative message layouts remain valid under the written
 “include” rule; they need not adopt the newer hook's preferred prefix.
 
 `make audit-git` reports this violation and exits 1. The CI mode uses the
@@ -113,8 +125,16 @@ CI failure is not a claim that remote branch protection has been enabled.
 5. Add direct grader navigation, the complete upstream modification inventory,
    source/license links and updated course instructions.
 6. Verify old published documents against their exact original tag/source.
-   The strict current-source publication and packaging gates remain unchanged;
-   maintained README text is not misrepresented as part of an old export.
+   Preserve the strict current-source publication and packaging checks while
+   allowing explicit historical-snapshot verification for later maintenance.
+7. Provision and actually boot a hash-pinned Ubuntu VM, fix the guest kernel
+   and Docker engine, rebuild and run all five cases, and independently audit
+   the retained boot, before/after kernel, version and measurement evidence.
+8. Prepare a recoverable course-tag finalization that first requires strict
+   v1.0.4 source/asset verification and full VM acceptance, preserves the
+   original release, then binds v1.0 to the same commit and seven asset hashes.
+   The code and regression tests are complete; workflow/release receipts record
+   the actual remote finalization outcome.
 
 ## Environment and execution evidence
 
@@ -140,24 +160,61 @@ pooled with the historical report. `make audit-git-history-acceptance`, also
 included in `make audit` and Linux/Windows CI, rechecks the new archive.
 
 [Repository check run 46355299250](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/actions/runs/46355299250)
-passed on Linux Python 3.9, Linux Python 3.12 and native Windows. The maintained
-suite has 221 methods. One optional report-export test initially skipped without
+passed on Linux Python 3.9, Linux Python 3.12 and native Windows. That earlier
+maintenance revision had 221 test methods. One optional report-export test initially skipped without
 dependencies then passed after the documented dependencies were installed;
 the dedicated three-test export suite passed as well. All historical evidence
 audits and the six-document/37-source published snapshot verification passed.
 See [PR #9](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/pull/9)
 for the final integration checks.
 
-The local maintenance environment lacks Docker. Its real preflight correctly
+At that maintenance stage, the local environment lacked Docker. Its real preflight correctly
 failed with exit 2 at `host_preflight`, with failure receipts preserved; this
-does not substitute for a fresh successful build.
+local failure remains separate from the successful hosted executions.
 
 The image pins Ubuntu 18.04.5, Clang 10.0.0, GCC 7.5.0 and Python 3.6.9.
 Docker shares its daemon host's kernel. The previous five-case acceptance used
 7.0.0-1014-aws for reorder_4 and 7.0.0-1017-azure for the other cases. The new
-strict-reference option checks the latter kernel and rejects differences; it
-does not install or freeze a VM. A provisioned fixed-kernel VM remains a gap
-under a literal reading of the environment criterion.
+strict-reference option checks the latter kernel and rejects differences.
+The additional VM procedure below provisions its own fixed guest kernel.
+
+### Completed fixed-kernel VM acceptance
+
+[Run 46416490256, attempt 1](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/actions/runs/46416490256)
+successfully completed the boot job, all five case jobs and the archive/audit
+job. The registered protocol and executable source are commit
+`2e40a0bd1bc73466c25f05bc6861b7358a139574`; permanent evidence was committed at
+`14a62be902acf59ef0997ee54c6eb8c51c17cc03`. The
+[raw manifest](../results/2026-11-30/fixed-vm-46416490256-attempt1/archive_manifest.json)
+covers 1,179 evidence files. The
+[full receipt](../results/2026-11-30/summaries/fixed-vm-46416490256-attempt1/fixed_vm_acceptance.json)
+records `accepted: true` with no problems: five successful benchmark builds,
+30/30 complete eligible comparisons, 15 complete pairs and 40/40 eligible
+diagnostic calls. The separate boot check adds no comparison samples.
+
+All six scopes actually booted Ubuntu 24.04 with kernel
+`6.8.0-147-generic`, package `6.8.0-147.147`, and Docker 28.0.4. The guest
+kernel records agree before and after each execution and share binary SHA-256
+`41ba36d860aa0b0cd995f4ca8856d80249b244577e704929b55be13fbd1ebd2f`.
+The [VM profile](../experiments/environment/period-fixed-vm.json) fixes the
+Canonical image and Docker archive hashes; the retained PERIOD image fixes
+the Ubuntu 18.04.5 container and compiler versions. Physical hosts and host
+QEMU package versions retain their recorded identities.
+
+The strengthened checker in the source revision identified by
+`FINAL_RELEASE.json` was run against this permanent
+archive and passed. `check_archived` independently verifies complete manifest
+coverage, actual OS/QEMU/kernel/container/toolchain records, all six scopes,
+raw measurement logs and the stored receipt/summary agreement. Missing
+before/after kernel evidence, contradictory version fields and a boot-only
+receipt fail the full publication gate. These new engineering observations
+keep their own scope and do not alter the historical paper estimates.
+
+For this source revision, local `make check` completed 264 tests successfully
+in 14.466 seconds and the repository checker passed. `make audit audit-personal`
+also exited successfully, including the 321 report-cell audit, scope checks,
+personal evidence checks and the real fixed-VM archive gate. The release
+manifest identifies the final source and its CI evidence.
 
 ## Historical file-management review
 
@@ -169,20 +226,28 @@ These results have a stated scanner scope and are not proof that every possible
 form of secret is absent. Small raw logs and the intended submission documents
 are retained deliberately.
 
-## Final-tag issue and immutable releases
+## Course-tag finalization and publication gates
 
-`v1.0` points to `7634e7e381983d5092f9a3e764d0b84f2e4263b7`.
+The original `v1.0` snapshot points to
+`7634e7e381983d5092f9a3e764d0b84f2e4263b7`.
 The audited v1.0.3 points to `b6f18307d7a6fd645076aeb9fc4e71fd035db947`.
-There are 14 later commits, with 83 changed files and substantive member/parser
-fixes between them. The latest final version is therefore not tagged exactly
-`v1.0`. Creating another patch tag alone would not resolve that literal rule.
+The frozen v1.0-to-v1.0.3 comparison contains 14 later commits and 83 changed
+files, including substantive member/parser fixes. Further maintenance follows
+that older comparison. This revision prepares v1.0.4 and same-snapshot
+course-tag binding under the gates below. Actual publication and rebinding
+are established by their workflow/release receipts.
 
-Published tags and their assets are preserved consistently. A final hand-in
-must identify its exact current SHA and settle whether the instructor accepts
-the later immutable tag. Retargeting an already published tag and replacing
-its assets requires a deliberate, consistent release decision. It is not
-silently performed as part of this maintenance.
+[finalize_course_tag.py](../scripts/finalize_course_tag.py) requires a successful
+full VM recount and strict source/document/ZIP verification, then checks the
+already published v1.0.4 commit and all seven remote asset digests. It preserves
+the original commit under `v1.0-original-20261124` and retains the original
+release ID and asset IDs/bytes before moving v1.0 with an exact-old-SHA lease.
+The new v1.0 release is published only after its seven assets match v1.0.4.
+The [original-release baseline](../.github/course-release-original.json)
+records what must survive the migration. Unexpected refs, asset differences
+or permission errors stop the process; prior member commits remain unchanged.
 
-The historical message omission, fixed-kernel limitation and final-tag decision
-are reported openly. The supplied rubric does not justify assigning an exact
-deduction or claiming these issues have already been waived.
+The confirmed historical name omission remains visible. The fixed-kernel
+execution now has successful archived evidence. Actual final document release
+and course-tag verification are established by the strict workflow receipts. The supplied rubric
+does not provide an exact deduction formula or establish a guaranteed score.

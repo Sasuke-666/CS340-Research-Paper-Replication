@@ -62,3 +62,31 @@ in `docs/GIT_HISTORY_CHECK_20261130.md`.
 The original omission in commit `9c9af456` remains disclosed. Original member
 authorship, dates, measurements, releases and tags are preserved. This work
 does not certify a student's personal understanding or an instructor's grade.
+
+## Fixed-kernel VM and course-release finalization
+
+On 30 November the group leader requested completion of the remaining Git
+History issues, with particular attention to his own evidence. The assistant
+prepared the pinned VM provisioning scripts, independent account verification,
+regression checks, and the revised report/presentation/handbook export. Actual
+VM execution outcomes and source commits are recorded in the separate protocol
+and validation record. Personal understanding and rehearsal are not inferred
+from automated validation.
+
+The assistant executed the protocol registered in `2e40a0b` through run
+`46416490256`. The actual boot and five-case VM results passed: five builds,
+30 complete comparisons, 15 complete pairs and 40 complete diagnostic calls.
+Automation preserved all outcomes in `14a62be`; a stricter read-only audit
+independently verified the real kernel, operating-system, compiler, source and
+image records against the pinned profile. Synthetic regression fixtures are
+separate from the archived measurements. The assistant also prepared the
+six-slide native PowerPoint show and revised the six deliverable documents;
+the frozen manifest records the reviewed artifact bytes.
+
+The course-release finalizer archives the original v1.0 release and verifies its
+unchanged asset IDs and hashes before updating the course tag to the new frozen
+revision. It uses an exact expected old SHA and stops on any unexpected remote
+state or permission failure. Original Git commits, authors, dates and historical
+measurements remain intact. The missing full name in 9c9af456 is disclosed with
+its real account association; an added identity explanation does not rewrite that
+message or claim instructor acceptance.

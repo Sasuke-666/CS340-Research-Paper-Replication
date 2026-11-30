@@ -1,0 +1,1 @@
+Formatting '/tmp/tmp.raxXdJVjz2/overlay.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=42949672960 backing_file=/tmp/tmp.raxXdJVjz2/base.img backing_fmt=qcow2 lazy_refcounts=off refcount_bits=16

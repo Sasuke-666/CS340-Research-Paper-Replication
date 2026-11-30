@@ -1,0 +1,71 @@
+[
+    {
+        "Id": "sha256:fcd0a751293a4f6b3d567989357333b0b9bf9448b0b2f6a38580cd691069f312",
+        "RepoTags": [],
+        "RepoDigests": [
+            "wcventure/period@sha256:8f47d8b9148f2db579627842026e722d0f205ddeab13e70ee41a8df3dbd59fbc"
+        ],
+        "Parent": "",
+        "Comment": "",
+        "Created": "2022-01-17T02:55:03.970023478Z",
+        "DockerVersion": "20.10.7",
+        "Author": "",
+        "Config": {
+            "Hostname": "c3fe1676f687",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": true,
+            "AttachStdout": true,
+            "AttachStderr": true,
+            "Tty": true,
+            "OpenStdin": true,
+            "StdinOnce": true,
+            "Env": [
+                "PATH=/workdir/PERIOD/clang+llvm/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "LD_LIBRARY_PATH=/workdir/PERIOD/clang+llvm/lib:",
+                "ROOT_DIR=/workdir/PERIOD"
+            ],
+            "Cmd": [
+                "/bin/bash"
+            ],
+            "Image": "542e7da5270a",
+            "Volumes": null,
+            "WorkingDir": "/workdir/PERIOD",
+            "Entrypoint": null,
+            "OnBuild": null,
+            "Labels": {}
+        },
+        "Architecture": "amd64",
+        "Os": "linux",
+        "Size": 4204357720,
+        "GraphDriver": {
+            "Data": {
+                "LowerDir": "/var/lib/docker/overlay2/e4d6cd6b51bd72b245977b706b6960f189a086bb1c597ad14c481c6f678b1fde/diff:/var/lib/docker/overlay2/e3a40e6516dc0f53aeeabee742b9798ecf6800700a9313c694bc84ed887b604b/diff:/var/lib/docker/overlay2/4e88c35c21e2a959b14483d88baace733741405af6d50b3260a1386698755a9a/diff:/var/lib/docker/overlay2/f16b02ef6631c3dd1490d81937203b64d56e99fb791c66b875b812b9401be377/diff:/var/lib/docker/overlay2/6efa0bd266a98874f17cce4b6238e7aea897b88c98171a1e1d98cc80734f4be2/diff:/var/lib/docker/overlay2/531a037c80ee47a7d02b686a96c7fe737df06ad47d41bf3bc384b37fc4904991/diff:/var/lib/docker/overlay2/2a86ee4ba854b57a1ce1f34a2f21a155542d218dc29767a8268f08249d32a334/diff:/var/lib/docker/overlay2/6a3bca18e91f39a12f52e0f177e3a33f88656cb4fb3d980f578535696cf618d3/diff:/var/lib/docker/overlay2/a448975c96f8f3b48322b2088afb9e0ae431052a74dfa3448da92c55733bad7e/diff:/var/lib/docker/overlay2/3c743bbbe347ef0aa39bc15586e5bf970c695e5201eb5ff35f326ea53c3a99a2/diff:/var/lib/docker/overlay2/9459fb4c946b00e6d71c3b1838a649400ddebfa5ece59dd6431bcf66a3eb10fc/diff",
+                "MergedDir": "/var/lib/docker/overlay2/958bb37cf2a99e4f84ebae266a68cb2fbb34d0a4baeb70ef844d944362a7f5b8/merged",
+                "UpperDir": "/var/lib/docker/overlay2/958bb37cf2a99e4f84ebae266a68cb2fbb34d0a4baeb70ef844d944362a7f5b8/diff",
+                "WorkDir": "/var/lib/docker/overlay2/958bb37cf2a99e4f84ebae266a68cb2fbb34d0a4baeb70ef844d944362a7f5b8/work"
+            },
+            "Name": "overlay2"
+        },
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:b43408d5f11b7b2faf048ae4eb25c296536c571fb2f937b4f1c3883386e93d64",
+                "sha256:23135df75b44a66efa9d8dc1a10051768c27bd95388f436eb9553e0eb17211f6",
+                "sha256:fe6d8881187d429af3f636c574911690455825998c9f366e985eab646665e711",
+                "sha256:194e8ae91b4c643809d4b201a944fb1fc3cad588868fc54f0beb7eb9aa893437",
+                "sha256:098e000f7fcc9b1ccc377f3e8c5db751db5a6b09918441aa471907c2ce0fd004",
+                "sha256:5bedc2c86604437a8de10d29f654bb759a5d1288811b8339f3cba83cc94b6363",
+                "sha256:ba9344cbf99de36b2bcc10392865d93189568fcaca32dea6f49920a6cf597d1c",
+                "sha256:435af7f0628caf9aea6688478eeee66478564f0e65c7f95ff4ac1764aa894c57",
+                "sha256:b959228947d7b2e705390390663f741d1dedeab7da8f06a7d110f78c12735ecb",
+                "sha256:f2ff494d19d42d49c6034dcb6bb0932fe6fdca55deb88b305ba48304d6242960",
+                "sha256:9826a5854c734da838a47e2b7cd12ce3883bf952e0d4a1499e67e2255f44610e",
+                "sha256:852e65d8940af7681ac5daf89cbf1136d908743a1d41ff515d169fe92215eba8"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "0001-01-01T00:00:00Z"
+        }
+    }
+]

@@ -7,6 +7,7 @@ from pathlib import Path
 import re
 import subprocess
 from tempfile import TemporaryDirectory
+from xml.dom import minidom
 from xml.etree import ElementTree as ET
 from xml.sax.saxutils import escape
 from zipfile import ZipFile
@@ -23,6 +24,92 @@ DOCREL = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships'
 PKGREL = '{http://schemas.openxmlformats.org/package/2006/relationships}'
 SHEET = '{http://schemas.openxmlformats.org/spreadsheetml/2006/main}'
 FIELD = re.compile(r'\{\{([a-zA-Z0-9_]+)\}\}')
+MAIN_SHOW_SLIDES = (1, 3, 5, 10, 11, 14)
+MAIN_SHOW_NAME = 'CS340 five-minute presentation'
+
+
+def show_properties(properties_xml, custom_id=None):
+    """Select a native custom show, or every slide for the PDF preview.
+
+    ISO/IEC 29500: showPr belongs to presentationPr, and its custShow
+    references the id in presentation/custShowLst (not a slide id).
+    https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.presentation.showproperties
+    https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.presentation.customshowreference
+    """
+    properties = ET.fromstring(properties_xml)
+    if properties.tag != PRES + 'presentationPr':
+        raise ValueError('Expected the presentation properties part')
+    show = properties.find(PRES + 'showPr')
+    if show is None:
+        show = ET.Element(PRES + 'showPr')
+        # CT_PresentationProperties: prnPr, showPr, clrMru, extLst.
+        position = next((i for i, child in enumerate(properties)
+                         if child.tag in {PRES + 'clrMru', PRES + 'extLst'}), len(properties))
+        properties.insert(position, show)
+    for child in list(show):
+        if child.tag in {PRES + name for name in
+                         ('present', 'browse', 'kiosk', 'sldAll', 'sldRg', 'custShow')}:
+            show.remove(child)
+    # A presenter advances these slides manually; do not inherit timed looping.
+    show.set('loop', '0')
+    show.set('useTimings', '0')
+    show.insert(0, ET.Element(PRES + 'present'))
+    choice = ET.Element(PRES + 'sldAll') if custom_id is None else ET.Element(
+        PRES + 'custShow', {'id': str(custom_id)})
+    show.insert(1, choice)
+    return ET.tostring(properties, encoding='utf-8', xml_declaration=True)
+
+
+def custom_show_parts(presentation_xml, properties_xml, slide_numbers=MAIN_SHOW_SLIDES):
+    """Keep every stored slide and select the six-slide live route by relationship id.
+
+    https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.presentation.customshow
+    """
+    presentation = ET.fromstring(presentation_xml)
+    if presentation.tag != PRES + 'presentation':
+        raise ValueError('Expected the presentation part')
+    slides = presentation.findall(PRES + 'sldIdLst/' + PRES + 'sldId')
+    if (not slide_numbers or len(set(slide_numbers)) != len(slide_numbers)
+            or any(number < 1 or number > len(slides) for number in slide_numbers)):
+        raise ValueError('Custom show refers to an invalid or duplicate slide number')
+    relationship_ids = [slides[number - 1].get('{' + DOCREL + '}id') for number in slide_numbers]
+    if not all(relationship_ids):
+        raise ValueError('Custom show slide is missing its relationship id')
+    shows = presentation.find(PRES + 'custShowLst')
+    if shows is None:
+        shows = ET.Element(PRES + 'custShowLst')
+        # Insert before later CT_Presentation elements; never reorder sldIdLst.
+        following = {PRES + name for name in ('photoAlbum', 'custDataLst', 'kinsoku',
+                     'defaultTextStyle', 'modifyVerifier', 'extLst')}
+        position = next((i for i, child in enumerate(presentation)
+                         if child.tag in following), len(presentation))
+        presentation.insert(position, shows)
+    owned = [show for show in shows if show.get('name') == MAIN_SHOW_NAME]
+    if len(owned) > 1:
+        raise ValueError('Duplicate named presentation custom show')
+    if owned:
+        custom = owned[0]
+        custom_id = custom.attrib['id']
+        custom.clear()
+        custom.attrib.update(name=MAIN_SHOW_NAME, id=custom_id)
+    else:
+        custom_id = str(max((int(show.attrib['id']) for show in shows), default=-1) + 1)
+        custom = ET.SubElement(shows, PRES + 'custShow', name=MAIN_SHOW_NAME, id=custom_id)
+    slide_list = ET.SubElement(custom, PRES + 'sldLst')
+    for relationship_id in relationship_ids:
+        ET.SubElement(slide_list, PRES + 'sld', {'{' + DOCREL + '}id': relationship_id})
+    return (ET.tostring(presentation, encoding='utf-8', xml_declaration=True),
+            show_properties(properties_xml, custom_id))
+
+
+def all_slides_preview(source, destination):
+    """Use an isolated all-slide copy so PDF export includes the eight backup pages."""
+    with ZipFile(source) as archive, ZipFile(destination, 'w') as out:
+        for entry in archive.infolist():
+            data = archive.read(entry)
+            if entry.filename == 'ppt/presProps.xml':
+                data = show_properties(data)
+            out.writestr(entry, data)
 
 
 def parse_slides(markdown):
@@ -128,6 +215,8 @@ def export_pptx(destination, revision):
                               for n in base.namelist()):
             raise ValueError('Slide count differs from the editable layout')
         changes = {}
+        changes['ppt/presentation.xml'], changes['ppt/presProps.xml'] = custom_show_parts(
+            base.read('ppt/presentation.xml'), base.read('ppt/presProps.xml'))
         for number, (fields, table, paragraphs, links) in enumerate(slides, start=1):
             path = f'ppt/slides/slide{number}.xml'
             if number == 5:
@@ -138,7 +227,18 @@ def export_pptx(destination, revision):
             rels = f'ppt/notesSlides/_rels/notesSlide{number}.xml.rels'
             changes[notes], changes[rels] = make_notes(base.read(notes), base.read(rels), paragraphs, links, revision)
         meta = 'docProps/core.xml'
-        changes[meta] = base.read(meta).replace(b'{{source_commit}}', revision.encode('ascii'))
+        core = minidom.parseString(base.read(meta).replace(b'{{source_commit}}', revision.encode('ascii')))
+        subjects = core.getElementsByTagNameNS('http://purl.org/dc/elements/1.1/', 'subject')
+        if len(subjects) != 1:
+            raise ValueError('Expected one presentation subject in the core properties')
+        subject = subjects[0]
+        for child in list(subject.childNodes):
+            subject.removeChild(child)
+        dated = revision_date(ROOT)
+        subject.appendChild(core.createTextNode(
+            f'CS340 final presentation, {dated.day} {dated:%B %Y}'))
+        # Preserve QName namespace declarations and the original creation timestamp.
+        changes[meta] = core.toxml(encoding='utf-8')
         with ZipFile(destination, 'w') as out:
             for entry in base.infolist():
                 out.writestr(entry, changes.get(entry.filename, base.read(entry)))
@@ -167,7 +267,9 @@ def main():
         pptx = work / (stem + '.pptx')
         export_pptx(pptx, revision)
         pdf = pptx.with_suffix('.pdf')
-        convert_pdf(pptx, pdf)
+        preview = work / 'all-slides-preview.pptx'
+        all_slides_preview(pptx, preview)
+        convert_pdf(preview, pdf)
         for path in (pptx, pdf):
             path.replace(output / path.name)
             print(output / path.name)

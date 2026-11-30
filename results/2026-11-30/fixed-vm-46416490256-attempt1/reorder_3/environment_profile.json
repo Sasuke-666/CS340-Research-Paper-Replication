@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "upstream_url": "https://github.com/wcventure/PERIOD.git",
+  "upstream_commit": "cb8deb9a176e5bb292d70d46557dd61dc0e98069",
+  "image": "wcventure/period@sha256:8f47d8b9148f2db579627842026e722d0f205ddeab13e70ee41a8df3dbd59fbc",
+  "container": {
+    "os_id": "ubuntu",
+    "os_version_id": "18.04",
+    "os_version": "18.04.5 LTS (Bionic Beaver)",
+    "clang_version": "10.0.0",
+    "gcc_version": "7.5.0",
+    "python_version": "3.6.9"
+  },
+  "host": {
+    "system": "Linux",
+    "architecture": "x86_64",
+    "reference_kernel_release": "7.0.0-1017-azure"
+  },
+  "reference_evidence": "results/2026-11-22/acceptance-45015126850-attempt1/account/environment.json",
+  "kernel_policy": "Docker pins userland, not the host kernel. New-host mode records the actual Docker daemon kernel. Strict-reference mode rejects a kernel different from reference_kernel_release; it does not install, provision or freeze a kernel, or establish identical hardware."
+}

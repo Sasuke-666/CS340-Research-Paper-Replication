@@ -40,6 +40,7 @@ def export(source, target):
     for name in ['Title','Heading 1','Heading 2']:
         doc.styles[name].font.bold=True
         doc.styles[name].paragraph_format.keep_with_next=True
+    doc.styles['Heading 1'].paragraph_format.space_before=Pt(12)
     normal=doc.styles['Normal'];normal.paragraph_format.widow_control=True
     header=sec.header.paragraphs[0];header.text='CS340 操作系统｜最终提交与答辩'
     header.runs[0].font.size=Pt(8)
@@ -96,9 +97,7 @@ def export(source, target):
             doc.add_paragraph().paragraph_format.space_after=Pt(2);i+=1;continue
         heading=re.match(r'^(#{1,3})\s+(.+)',line)
         if heading:
-            p=doc.add_heading(clean(heading[2]),len(heading[1])-1)
-            if heading[2].startswith(("三、", "五、")):
-                p.paragraph_format.page_break_before = True
+            doc.add_heading(clean(heading[2]),len(heading[1])-1)
             i+=1;continue
         if line.startswith('|'):
             rows=[]

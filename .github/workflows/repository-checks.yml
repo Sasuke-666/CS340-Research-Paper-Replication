@@ -36,6 +36,8 @@ jobs:
         env:
           AUDIT_REVISION: ${{ github.event.pull_request.head.sha || github.sha }}
         run: python scripts/audit_git_history.py --revision "$AUDIT_REVISION" --allow-known-exceptions
+      - name: Verify Sun Haoyang account evidence against the complete baseline Git objects
+        run: python scripts/check_individual_assessment.py
       - name: Verify archived experiment bytes and measurements
         run: python scripts/verify_period_evidence.py
       - name: Independently recount raw experiment records
@@ -52,6 +54,8 @@ jobs:
         run: make audit-acceptance PYTHON=python
       - name: Audit the maintained Git History clean-host execution
         run: make audit-git-history-acceptance PYTHON=python
+      - name: Audit the complete archived fixed-kernel VM execution
+        run: make audit-fixed-vm PYTHON=python
       - name: Independently recount the six twostage acceptance logs
         run: make audit-twostage PYTHON=python
       - name: Audit independent acceptance metrics and validation records
@@ -165,6 +169,8 @@ jobs:
         run: python scripts/check_acceptance.py results/2026-11-22/acceptance-45015126850-attempt1 --output results/2026-11-22/summaries/acceptance-45015126850-attempt1 --check
       - name: Audit the maintained Git History clean-host execution
         run: python scripts/check_acceptance.py results/2026-11-30/acceptance-46355299466-attempt1 --output results/2026-11-30/summaries/acceptance-46355299466-attempt1 --check
+      - name: Audit the complete archived fixed-kernel VM execution
+        run: python scripts/check_fixed_vm_acceptance.py --check results/2026-11-30/fixed-vm-46416490256-attempt1
       - name: Independently recount the six twostage acceptance logs
         run: python scripts/recount_twostage_acceptance.py
       - name: Audit independent acceptance metrics and validation records
@@ -225,6 +231,18 @@ jobs:
       - name: Verify frozen documents and their source commit
         if: steps.freeze.outputs.ready == 'true'
         run: python scripts/check_final_submission.py
+      - name: Recount the complete fixed VM acceptance before final publication
+        if: steps.freeze.outputs.ready == 'true'
+        shell: python
+        run: |
+          import json, sys
+          from pathlib import Path
+          sys.path.insert(0, str(Path('scripts').resolve()))
+          from finalize_course_tag import validate_fixed_vm
+          manifest = json.loads(Path('submission/FINAL_RELEASE.json').read_text())
+          if manifest['tag'] == 'v1.0.4':
+              result = validate_fixed_vm(Path.cwd(), manifest)
+              print('Full fixed VM acceptance independently verified:', result['run_id'])
       - name: Build the complete final delivery bundle
         id: bundle
         if: steps.freeze.outputs.ready == 'true'
@@ -244,3 +262,32 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/publish_final_release.py --bundle "${{ steps.bundle.outputs.path }}" --repository "$GITHUB_REPOSITORY" --target "$GITHUB_SHA"
+      - name: Preserve the old release and finalize the required course tag
+        if: steps.freeze.outputs.ready == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DELIVERY_BUNDLE: ${{ steps.bundle.outputs.path }}
+        shell: python
+        run: |
+          import json, os, subprocess, sys
+          from pathlib import Path
+          manifest = json.loads(Path('submission/FINAL_RELEASE.json').read_text())
+          if manifest['tag'] == 'v1.0.4':
+              subprocess.run(['gh', 'auth', 'setup-git'], check=True)
+              result = subprocess.run([sys.executable, 'scripts/finalize_course_tag.py',
+                  '--bundle', os.environ['DELIVERY_BUNDLE'], '--target', os.environ['GITHUB_SHA'],
+                  '--apply'], capture_output=True, text=True)
+              print(result.stdout)
+              print(result.stderr, file=sys.stderr)
+              if result.returncode == 0:
+                  Path(os.environ['RUNNER_TEMP'], 'course-tag-receipt.json').write_text(result.stdout)
+              raise SystemExit(result.returncode)
+          print('This commit is outside the explicitly configured v1.0.4 course-tag finalization.')
+      - name: Preserve the completed course tag receipt
+        if: steps.freeze.outputs.ready == 'true' && success()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: course-tag-receipt-${{ github.sha }}
+          path: ${{ runner.temp }}/course-tag-receipt.json
+          if-no-files-found: warn
+          retention-days: 30

@@ -1,0 +1,2068 @@
+{
+  "schema_version": 1,
+  "repository": "Sasuke-666/CS340-Research-Paper-Replication",
+  "audit_baseline_commit": "f062cebb044186ae1f427be76e9bfa0900dbfcd4",
+  "observation_date_utc": "2026-11-30",
+  "scope": "Complete ancestor graph of the fixed main baseline. Later commits and other branch-only commits are outside this snapshot.",
+  "student": {
+    "student_id": "1240001201",
+    "full_name": "孙皓扬",
+    "github_login": "Sasuke-666"
+  },
+  "roster": [
+    {
+      "student_id": "1240001201",
+      "full_name": "孙皓扬",
+      "github_login": "Sasuke-666"
+    },
+    {
+      "student_id": "1240001156",
+      "full_name": "李扬烁",
+      "github_login": "barkhorn996"
+    },
+    {
+      "student_id": "1240000576",
+      "full_name": "何博宇",
+      "github_login": "heboyu0714"
+    }
+  ],
+  "sources": {
+    "commit_list_api": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/commits?sha=f062cebb044186ae1f427be76e9bfa0900dbfcd4&per_page=100",
+    "roster_at_baseline": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/blob/f062cebb044186ae1f427be76e9bfa0900dbfcd4/docs/TEAM.csv",
+    "course_handout": "2609_CS340_Research_Paper_Replication.pdf, pages 3-4; retained by the students",
+    "previous_server_evidence": "server-evidence.json"
+  },
+  "counts": {
+    "main_reachable_commits": 74,
+    "owner_author_account_commits": 48,
+    "owner_message_identity_compliant": 48,
+    "owner_message_identity_noncompliant": 0,
+    "other_student_author_account_commits": 17,
+    "automated_archive_commits_excluded_from_owner_personal_count": 9,
+    "all_message_identity_compliant": 73,
+    "all_message_identity_noncompliant": 1,
+    "author_account_counts": {
+      "Sasuke-666": 48,
+      "github-actions[bot]": 9,
+      "barkhorn996": 9,
+      "heboyu0714": 8
+    }
+  },
+  "method": {
+    "account_mapping": "author.login and committer.login are recorded GitHub REST observations. Local Git identity strings are not treated as live proof of a GitHub account.",
+    "message_check": "Full commit message includes the corresponding roster ID and full name; no fixed subject prefix is required.",
+    "graph": "All ancestors and merge parents; automated commits remain in the repository-wide check.",
+    "push_evidence": "Push-triggered main-branch Actions created_at is a server-side upper bound on publication. Author and committer dates are not push dates.",
+    "personal_work": "Account-associated AI-assisted submissions and coordination are distinguished from independent human execution, understanding or oral approval."
+  },
+  "weekly_push_upper_bounds": [
+    {
+      "window_start": "2026-10-26",
+      "window_end": "2026-11-01",
+      "planning_timezone": "Asia/Macau (UTC+08:00)",
+      "work": "Repository safeguard fixes, regression tests and CI",
+      "id": 40968740864,
+      "head_sha": "99ec61af7788b43f94f17632c551cd46f3a7d9fa",
+      "head_branch": "main",
+      "event": "push",
+      "created_at_utc": "2026-10-29T22:49:21Z",
+      "conclusion": "success",
+      "actor_login": "Sasuke-666",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/actions/runs/40968740864",
+      "api_url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/actions/runs/40968740864"
+    },
+    {
+      "window_start": "2026-11-02",
+      "window_end": "2026-11-08",
+      "planning_timezone": "Asia/Macau (UTC+08:00)",
+      "work": "Expanded replication analysis, summaries, figures and audits",
+      "id": 42386236242,
+      "head_sha": "7affd301486741b5db729d746ac36facafd1935d",
+      "head_branch": "main",
+      "event": "push",
+      "created_at_utc": "2026-11-07T15:24:32Z",
+      "conclusion": "success",
+      "actor_login": "Sasuke-666",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/actions/runs/42386236242",
+      "api_url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/actions/runs/42386236242"
+    },
+    {
+      "window_start": "2026-11-09",
+      "window_end": "2026-11-15",
+      "planning_timezone": "Asia/Macau (UTC+08:00)",
+      "work": "Registered layout protocol, isolated runner, implementation and tests",
+      "id": 43570556197,
+      "head_sha": "bddb831319679c30586d9bbe689fb11b897f1a14",
+      "head_branch": "main",
+      "event": "push",
+      "created_at_utc": "2026-11-14T07:19:28Z",
+      "conclusion": "success",
+      "actor_login": "Sasuke-666",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/actions/runs/43570556197",
+      "api_url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/actions/runs/43570556197"
+    },
+    {
+      "window_start": "2026-11-16",
+      "window_end": "2026-11-22",
+      "planning_timezone": "Asia/Macau (UTC+08:00)",
+      "work": "Member evidence integration and executable offline audits",
+      "id": 43854224918,
+      "head_sha": "c85b56a4168a277d451cf5761a31a16fc7212efa",
+      "head_branch": "main",
+      "event": "push",
+      "created_at_utc": "2026-11-16T11:02:47Z",
+      "conclusion": "success",
+      "actor_login": "Sasuke-666",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/actions/runs/43854224918",
+      "api_url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/actions/runs/43854224918"
+    },
+    {
+      "window_start": "2026-11-23",
+      "window_end": "2026-11-29",
+      "planning_timezone": "Asia/Macau (UTC+08:00)",
+      "work": "Preserved member submissions, parser/path fixes and validation integration",
+      "id": 45479682950,
+      "head_sha": "0940ffbebb7556d515c85281adc2a8d87449eb34",
+      "head_branch": "main",
+      "event": "push",
+      "created_at_utc": "2026-11-24T20:20:00Z",
+      "conclusion": "success",
+      "actor_login": "Sasuke-666",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/actions/runs/45479682950",
+      "api_url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/actions/runs/45479682950"
+    },
+    {
+      "window_start": "2026-11-30",
+      "window_end": "2026-12-06",
+      "planning_timezone": "Asia/Macau (UTC+08:00)",
+      "work": "Merged reproducibility repairs and new clean-host validation evidence",
+      "id": 46356567805,
+      "head_sha": "f062cebb044186ae1f427be76e9bfa0900dbfcd4",
+      "head_branch": "main",
+      "event": "push",
+      "created_at_utc": "2026-11-30T04:58:35Z",
+      "conclusion": "success",
+      "actor_login": "Sasuke-666",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/actions/runs/46356567805",
+      "api_url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/actions/runs/46356567805"
+    }
+  ],
+  "initial_registration_stage": {
+    "commit": "18295412609bc31785c52418b3034268544a974e",
+    "commit_author_date_utc": "2026-10-24T15:49:47Z",
+    "repository_created_at_utc": "2026-10-24T15:49:57Z",
+    "previously_documented_branch_creation_activity_id": 47638697412,
+    "previously_documented_branch_creation_at_utc": "2026-10-24T15:50:11Z",
+    "direct_activity_recheck": false,
+    "qualification": "The activity endpoint was unavailable to the current connector. The prior WEEKLY_PROGRESS entry is separate from freshly retrieved Actions evidence. No missed-week or exact first-check conclusion is inferred."
+  },
+  "substantive_owner_examples": [
+    {
+      "commit": "99ec61af7788b43f94f17632c551cd46f3a7d9fa",
+      "author_login": "Sasuke-666",
+      "category": "Repository engineering",
+      "scope": "Repaired staged-file checks and added executable regressions.",
+      "paths": [
+        "scripts/check_repository.py",
+        "tests/test_check_repository.py",
+        ".github/workflows/repository-checks.yml"
+      ],
+      "commit_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/99ec61af7788b43f94f17632c551cd46f3a7d9fa"
+    },
+    {
+      "commit": "bddb831319679c30586d9bbe689fb11b897f1a14",
+      "author_login": "Sasuke-666",
+      "category": "Diagnostic design and implementation",
+      "scope": "Registered the controlled layout study and added its isolated runner before execution.",
+      "paths": [
+        "experiments/2026-11-14/LAYOUT_PROTOCOL.md",
+        "scripts/run_period_layout.py",
+        "tests/test_period_layout.py"
+      ],
+      "commit_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/bddb831319679c30586d9bbe689fb11b897f1a14"
+    },
+    {
+      "commit": "c85b56a4168a277d451cf5761a31a16fc7212efa",
+      "author_login": "Sasuke-666",
+      "category": "Integration and audit",
+      "scope": "Integrated preserved member submissions and added offline evidence checks.",
+      "paths": [
+        "scripts/audit_member_reviews.py",
+        "tests/test_member_review_integration.py",
+        "docs/INTEGRATION_20261116.md"
+      ],
+      "commit_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/c85b56a4168a277d451cf5761a31a16fc7212efa"
+    },
+    {
+      "commit": "2de378771adbeeced2709f9bc4ca436799848197",
+      "author_login": "Sasuke-666",
+      "category": "Reproducibility repair and registered acceptance",
+      "scope": "Repaired execution/archive entry points and registered the fresh-host acceptance.",
+      "paths": [
+        "experiments/2026-11-22/ACCEPTANCE_PROTOCOL.md",
+        ".github/workflows/period-pilot.yml",
+        ".github/workflows/period-acceptance.yml"
+      ],
+      "commit_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/2de378771adbeeced2709f9bc4ca436799848197"
+    },
+    {
+      "commit": "0940ffbebb7556d515c85281adc2a8d87449eb34",
+      "author_login": "Sasuke-666",
+      "category": "Maintainer integration",
+      "scope": "Preserved PR #8 authors, integrated independent checks and applied maintainer parser/path fixes.",
+      "paths": [
+        "scripts/audit_1240001156_acceptance_metrics.py",
+        "scripts/run_period_comparison.py",
+        "docs/FINAL_VALIDATION_20261125.md"
+      ],
+      "commit_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/0940ffbebb7556d515c85281adc2a8d87449eb34"
+    },
+    {
+      "commit": "27f06f53e76a0b6319be0e688680a6c67f25f84c",
+      "author_login": "Sasuke-666",
+      "category": "Git History maintenance",
+      "scope": "Added complete-message auditing and reproducibility safeguards; registered the new five-case validation.",
+      "paths": [
+        "scripts/audit_git_history.py",
+        "scripts/check_repository.py",
+        "experiments/2026-11-30/GIT_HISTORY_ACCEPTANCE.md"
+      ],
+      "commit_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/27f06f53e76a0b6319be0e688680a6c67f25f84c"
+    },
+    {
+      "commit": "91d222d018f876c623dd68621061a9680492cfc7",
+      "author_login": "Sasuke-666",
+      "category": "Evidence integration",
+      "scope": "Bound the completed new clean-host archive to Linux/Windows checks.",
+      "paths": [
+        ".github/workflows/repository-checks.yml",
+        "docs/GIT_HISTORY_CHECK_20261130.md"
+      ],
+      "commit_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/91d222d018f876c623dd68621061a9680492cfc7"
+    },
+    {
+      "commit": "f062cebb044186ae1f427be76e9bfa0900dbfcd4",
+      "author_login": "Sasuke-666",
+      "category": "Maintainer merge",
+      "scope": "Merged PR #9 after recorded automated checks; human review or oral mastery is not certified.",
+      "paths": [
+        "docs/GIT_HISTORY_CHECK_20261130.md"
+      ],
+      "commit_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/f062cebb044186ae1f427be76e9bfa0900dbfcd4"
+    }
+  ],
+  "member_pull_requests": [
+    {
+      "number": 8,
+      "user_login": "barkhorn996",
+      "title": "[1240001156] 李扬烁: audit release, acceptance and parser integrity",
+      "created_at_utc": "2026-11-24T13:39:36Z",
+      "merged_at_utc": "2026-11-24T20:19:59Z",
+      "merge_commit_sha": "0940ffbebb7556d515c85281adc2a8d87449eb34",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/pull/8"
+    },
+    {
+      "number": 7,
+      "user_login": "heboyu0714",
+      "title": "[1240000576] 何博宇: Add regression coverage for the twostage recount",
+      "created_at_utc": "2026-11-24T13:14:08Z",
+      "merged_at_utc": "2026-11-24T20:04:15Z",
+      "merge_commit_sha": "e81bf14524c26dda4de4142ae7e4f7c5ca5d3674",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/pull/7"
+    },
+    {
+      "number": 6,
+      "user_login": "heboyu0714",
+      "title": "[1240000576] 何博宇: Verify the six twostage acceptance calls and revise rehearsal notes",
+      "created_at_utc": "2026-11-22T12:27:06Z",
+      "merged_at_utc": "2026-11-24T07:30:23Z",
+      "merge_commit_sha": "7941e2b049bf80cddb0b8be723411badedab19b7",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/pull/6"
+    },
+    {
+      "number": 5,
+      "user_login": "barkhorn996",
+      "title": "[1240001156] 李扬烁: audit final report traceability",
+      "created_at_utc": "2026-11-21T16:06:41Z",
+      "merged_at_utc": "2026-11-21T21:53:55Z",
+      "merge_commit_sha": "7ba2d8f966fcaa1dd13e32d5cc4ee662df59d340",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/pull/5"
+    },
+    {
+      "number": 4,
+      "user_login": "heboyu0714",
+      "title": "[1240000576] 何博宇: analyze the twostage assertion and verify its archived witness",
+      "created_at_utc": "2026-11-15T05:33:23Z",
+      "merged_at_utc": "2026-11-16T10:46:58Z",
+      "merge_commit_sha": "94d0e9b4d16a4cd1907c440f47bcf8242d2c7a72",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/pull/4"
+    },
+    {
+      "number": 3,
+      "user_login": "barkhorn996",
+      "title": "[1240001156] 李扬烁: supplementary account evidence audit",
+      "created_at_utc": "2026-11-14T12:05:04Z",
+      "merged_at_utc": "2026-11-16T10:47:21Z",
+      "merge_commit_sha": "9bb7e6c7d561eafe30d10d01f545c10105d48601",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/pull/3"
+    },
+    {
+      "number": 2,
+      "user_login": "barkhorn996",
+      "title": "[1240001156] 李扬烁: independently validate account comparison",
+      "created_at_utc": "2026-11-08T14:10:19Z",
+      "merged_at_utc": "2026-11-08T14:59:20Z",
+      "merge_commit_sha": "c35bd0e854617118148b56c818208c47a2e06007",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/pull/2"
+    },
+    {
+      "number": 1,
+      "user_login": "heboyu0714",
+      "title": "[1240000576] 何博宇: audit four-thread censoring and matched statistics",
+      "created_at_utc": "2026-11-08T12:31:46Z",
+      "merged_at_utc": "2026-11-08T14:58:59Z",
+      "merge_commit_sha": "ff254d8d26ffd73c1daa8a2fb13ccfc4d9bf8323",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/pull/1"
+    }
+  ],
+  "historical_identity_clarification": {
+    "commit": "9c9af456fd98bfc7e8053fd609f46e4d2e83dd9b",
+    "original_message": "[1240001156] Add native Windows parser regression evidence",
+    "author_login": "barkhorn996",
+    "committer_login": "barkhorn996",
+    "roster_student_id": "1240001156",
+    "roster_full_name": "李扬烁",
+    "violation": "missing_full_name",
+    "original_commit_message_changed": false,
+    "identity_resolved_by": "Recorded GitHub author/committer account association and the registered TEAM.csv roster",
+    "current_clarification_date_utc": "2026-11-30",
+    "clarification_scope": "Identifies the contributor without amending the old message, asserting that member's approval, restoring literal compliance or determining a grade.",
+    "commit_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/9c9af456fd98bfc7e8053fd609f46e4d2e83dd9b",
+    "api_url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/commits/9c9af456fd98bfc7e8053fd609f46e4d2e83dd9b"
+  },
+  "commits": [
+    {
+      "sha": "f062cebb044186ae1f427be76e9bfa0900dbfcd4",
+      "tree_sha": "ba2837b49b3014b4c0ab31d64d18fec633ba986b",
+      "parents": [
+        "b6f18307d7a6fd645076aeb9fc4e71fd035db947",
+        "91d222d018f876c623dd68621061a9680492cfc7"
+      ],
+      "author_login": "Sasuke-666",
+      "committer_login": "web-flow",
+      "author_type": "User",
+      "git_author": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-30T04:58:32Z"
+      },
+      "git_committer": {
+        "name": "GitHub",
+        "email": "noreply@github.com",
+        "date": "2026-11-30T04:58:32Z"
+      },
+      "message": "[1240001201] 孙皓扬: merge verified Git History Check repairs (#9)\n\nOwner-requested AI-assisted audit and maintenance. Both final push and pull-request checks passed on 91d222d018f876c623dd68621061a9680492cfc7; the registered five-case clean-host run 46355299466 completed successfully and all 992 evidence files are preserved. Original member commits, historical measurements and published tags/assets remain unchanged. The documented historical name omission, fixed-kernel limitation and final-tag question remain explicit assessment facts.",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/f062cebb044186ae1f427be76e9bfa0900dbfcd4",
+      "api_url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/commits/f062cebb044186ae1f427be76e9bfa0900dbfcd4"
+    },
+    {
+      "sha": "91d222d018f876c623dd68621061a9680492cfc7",
+      "tree_sha": "ba2837b49b3014b4c0ab31d64d18fec633ba986b",
+      "parents": [
+        "c3e31525477fe15f18181f9def3cb0691dc35460"
+      ],
+      "author_login": "Sasuke-666",
+      "committer_login": "Sasuke-666",
+      "author_type": "User",
+      "git_author": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-30T04:56:16Z"
+      },
+      "git_committer": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-30T04:56:16Z"
+      },
+      "message": "[1240001201] 孙皓扬: bind successful clean-host evidence to continuous Git History checks\n\nRecord run 46355299466 and its independently accepted 30 comparisons, 15 pairs, 40 diagnostic calls and five builds. Add the new archive to Linux and Windows checks and update current-week, contribution and assistance records. The historical report and immutable releases retain their original evidence scopes.",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/91d222d018f876c623dd68621061a9680492cfc7",
+      "api_url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/commits/91d222d018f876c623dd68621061a9680492cfc7"
+    },
+    {
+      "sha": "c3e31525477fe15f18181f9def3cb0691dc35460",
+      "tree_sha": "2ad6e02be47ab2cc642d08d8c9461002d26d1a7d",
+      "parents": [
+        "27f06f53e76a0b6319be0e688680a6c67f25f84c"
+      ],
+      "author_login": "github-actions[bot]",
+      "committer_login": "github-actions[bot]",
+      "author_type": "Bot",
+      "git_author": {
+        "name": "github-actions[bot]",
+        "email": "41898282+github-actions[bot]@users.noreply.github.com",
+        "date": "2026-11-30T04:53:13Z"
+      },
+      "git_committer": {
+        "name": "github-actions[bot]",
+        "email": "41898282+github-actions[bot]@users.noreply.github.com",
+        "date": "2026-11-30T04:53:13Z"
+      },
+      "message": "[1240001201] 孙皓扬: archive Git History clean-host validation evidence\n\nOwner-requested AI-assisted maintenance validation and automated evidence preservation. New measurements validate the revised wrapper; historical report estimates remain unchanged. See experiments/2026-11-30/GIT_HISTORY_ACCEPTANCE.md.",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/c3e31525477fe15f18181f9def3cb0691dc35460",
+      "api_url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/commits/c3e31525477fe15f18181f9def3cb0691dc35460"
+    },
+    {
+      "sha": "27f06f53e76a0b6319be0e688680a6c67f25f84c",
+      "tree_sha": "21be7352ae4a8cb6b8705c980d1550072f2b9d1b",
+      "parents": [
+        "b6f18307d7a6fd645076aeb9fc4e71fd035db947"
+      ],
+      "author_login": "Sasuke-666",
+      "committer_login": "Sasuke-666",
+      "author_type": "User",
+      "git_author": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-30T04:45:47Z"
+      },
+      "git_committer": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-30T04:45:47Z"
+      },
+      "message": "[1240001201] 孙皓扬: audit Git History criteria and repair reproducibility safeguards\n\nOwner-requested AI-assisted maintenance: verify complete history and real account evidence, preserve the known name omission, reject renamed build artifacts, validate pinned userland and record host/setup failures, and preserve immutable published document provenance. Register an independent five-case clean-host validation. No historical result, author, date, tag or release asset is rewritten; new execution outcomes will be archived separately.",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/27f06f53e76a0b6319be0e688680a6c67f25f84c",
+      "api_url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/commits/27f06f53e76a0b6319be0e688680a6c67f25f84c"
+    },
+    {
+      "sha": "b6f18307d7a6fd645076aeb9fc4e71fd035db947",
+      "tree_sha": "d158a2c3467704aece3c980b5eea1175e1a1a552",
+      "parents": [
+        "a1a21dc9c2dee1a5776224dad5e50f40dd2e230d"
+      ],
+      "author_login": "Sasuke-666",
+      "committer_login": "Sasuke-666",
+      "author_type": "User",
+      "git_author": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-25T00:18:54Z"
+      },
+      "git_committer": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-25T00:18:54Z"
+      },
+      "message": "[1240001201] 孙皓扬: publish verified three-member v1.0.3 documents\n\nBind the reviewed report, presentation and handbook to a1a21dc9c2dee1a5776224dad5e50f40dd2e230d and its successful Linux/Windows run 45516659321. Preserve historical tags, author attribution and all raw evidence. This assisted delivery includes no new benchmark observations.",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/b6f18307d7a6fd645076aeb9fc4e71fd035db947",
+      "api_url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/commits/b6f18307d7a6fd645076aeb9fc4e71fd035db947"
+    },
+    {
+      "sha": "a1a21dc9c2dee1a5776224dad5e50f40dd2e230d",
+      "tree_sha": "a8a747333799defb29195e5bbad3b8036e98f704",
+      "parents": [
+        "eb2ea3f69034ceca9905e9aebeea8da663af7779"
+      ],
+      "author_login": "Sasuke-666",
+      "committer_login": "Sasuke-666",
+      "author_type": "User",
+      "git_author": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-25T00:15:18Z"
+      },
+      "git_committer": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-25T00:15:18Z"
+      },
+      "message": "[1240001201] 孙皓扬: freeze the three-member report, evidence checks and six-file export\n\nRecord the instructor-confirmed team as relayed by its leader. Preserve the original student commits and raw measurements. This owner-authorized, assisted revision corrects archive parsing, signed and absolute pilot differences, output handling and document rendering. The v1.0.3 manifest is preparing.",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/a1a21dc9c2dee1a5776224dad5e50f40dd2e230d",
+      "api_url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/commits/a1a21dc9c2dee1a5776224dad5e50f40dd2e230d"
+    },
+    {
+      "sha": "eb2ea3f69034ceca9905e9aebeea8da663af7779",
+      "tree_sha": "e9ff1af95ae7f951aba18c686f48835ced791feb",
+      "parents": [
+        "0940ffbebb7556d515c85281adc2a8d87449eb34"
+      ],
+      "author_login": "Sasuke-666",
+      "committer_login": "Sasuke-666",
+      "author_type": "User",
+      "git_author": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-24T20:33:31Z"
+      },
+      "git_committer": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-24T20:33:31Z"
+      },
+      "message": "[1240001201] 孙皓扬: publish reviewed v1.0.2 final documents\n\nBind the six report, presentation and member-handbook files to source 0940ffbebb7556d515c85281adc2a8d87449eb34 and its passing Linux/Windows workflow 45479682950. Record all-page visual and structural checks, original chart/workbook preservation, 27 source hashes and the accurate contribution scope of PRs #7 and #8.\n\nReplace the working delivery copies with the 25 November revision. The original v1.0 and v1.0.1 tags and assets remain unchanged. The release workflow will verify this exact delivery commit before publishing its six documents and complete ZIP.",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/eb2ea3f69034ceca9905e9aebeea8da663af7779",
+      "api_url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/commits/eb2ea3f69034ceca9905e9aebeea8da663af7779"
+    },
+    {
+      "sha": "0940ffbebb7556d515c85281adc2a8d87449eb34",
+      "tree_sha": "ab933490c8cbbc94d0a832ddc70e8344aa273ec8",
+      "parents": [
+        "e81bf14524c26dda4de4142ae7e4f7c5ca5d3674",
+        "69484e39843a9cb5610246abe35183bfd36fca13"
+      ],
+      "author_login": "Sasuke-666",
+      "committer_login": "Sasuke-666",
+      "author_type": "User",
+      "git_author": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-24T20:19:56Z"
+      },
+      "git_committer": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-24T20:19:56Z"
+      },
+      "message": "[1240001201] 孙皓扬: integrate member audits and freeze final closeout sources (#8)\n\nPreserve Li Yangshuo's four original PR #8 commits alongside He Boyu's merged PR #7 tests. Add maintainer fixes for footer whitespace/order, events outside the acceptance test body and symlink parent paths, with targeted negative regressions.\n\nCorrect audit date labels using the verified submission date, preserve original transcripts, reconcile all eight member contributions and prepare v1.0.2 report, slide and handbook sources. Add independent validation to Linux/Windows checks and verify every ready document manifest. Local integrated validation: 189 tests passed without skips; complete evidence audits passed. No experimental measurement or historical release changed.",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/0940ffbebb7556d515c85281adc2a8d87449eb34",
+      "api_url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/commits/0940ffbebb7556d515c85281adc2a8d87449eb34"
+    },
+    {
+      "sha": "e81bf14524c26dda4de4142ae7e4f7c5ca5d3674",
+      "tree_sha": "0805e22fb9c10612fd44bc4b4cb740076db57a84",
+      "parents": [
+        "10ff18acd17d3acd6ccda3d5582c8eecbb496c88",
+        "e4db8da35b3e4b298ebd14124830203375e08f74"
+      ],
+      "author_login": "Sasuke-666",
+      "committer_login": "web-flow",
+      "author_type": "User",
+      "git_author": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-24T20:04:14Z"
+      },
+      "git_committer": {
+        "name": "GitHub",
+        "email": "noreply@github.com",
+        "date": "2026-11-24T20:04:14Z"
+      },
+      "message": "[1240001201] 孙皓扬: merge He Boyu's twostage regression coverage (#7)\n\nPreserve He Boyu's original test and contribution commits. The three synthetic-log regressions cover first-error indexing, distinct failing schedules, and the required End Testing marker. Reviewed at e4db8da35b3e4b298ebd14124830203375e08f74; existing measurements remain unchanged.",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/e81bf14524c26dda4de4142ae7e4f7c5ca5d3674",
+      "api_url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/commits/e81bf14524c26dda4de4142ae7e4f7c5ca5d3674"
+    },
+    {
+      "sha": "69484e39843a9cb5610246abe35183bfd36fca13",
+      "tree_sha": "d4e144971636fb8e482bb31f408882bcedd90fe8",
+      "parents": [
+        "9c9af456fd98bfc7e8053fd609f46e4d2e83dd9b"
+      ],
+      "author_login": "barkhorn996",
+      "committer_login": "barkhorn996",
+      "author_type": "User",
+      "git_author": {
+        "name": "barkhorn996",
+        "email": "barkhorn1996@gmail.com",
+        "date": "2026-11-24T14:32:44Z"
+      },
+      "git_committer": {
+        "name": "barkhorn996",
+        "email": "barkhorn1996@gmail.com",
+        "date": "2026-11-24T14:32:44Z"
+      },
+      "message": "[1240001156] 李扬烁: extend independent evidence audit chain\n\nAdd parser contract, acceptance metric reconciliation, and evidence manifest checks.",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/69484e39843a9cb5610246abe35183bfd36fca13",
+      "api_url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/commits/69484e39843a9cb5610246abe35183bfd36fca13"
+    },
+    {
+      "sha": "9c9af456fd98bfc7e8053fd609f46e4d2e83dd9b",
+      "tree_sha": "f95835a31774dfe0da5eb81be7fa96990c61b58d",
+      "parents": [
+        "a7bb3fff2ea5d5493b0f312507072d4276bfbe49"
+      ],
+      "author_login": "barkhorn996",
+      "committer_login": "barkhorn996",
+      "author_type": "User",
+      "git_author": {
+        "name": "barkhorn996",
+        "email": "barkhorn1996@gmail.com",
+        "date": "2026-11-24T13:59:56Z"
+      },
+      "git_committer": {
+        "name": "barkhorn996",
+        "email": "barkhorn1996@gmail.com",
+        "date": "2026-11-24T13:59:56Z"
+      },
+      "message": "[1240001156] Add native Windows parser regression evidence",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/9c9af456fd98bfc7e8053fd609f46e4d2e83dd9b",
+      "api_url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/commits/9c9af456fd98bfc7e8053fd609f46e4d2e83dd9b"
+    },
+    {
+      "sha": "a7bb3fff2ea5d5493b0f312507072d4276bfbe49",
+      "tree_sha": "505dd47e582b5d3c42a9015b311e94827bdc3ad4",
+      "parents": [
+        "d64050622a309835e69da8d093dc4320d05e05c8"
+      ],
+      "author_login": "barkhorn996",
+      "committer_login": "barkhorn996",
+      "author_type": "User",
+      "git_author": {
+        "name": "李扬烁",
+        "email": "188537697+barkhorn996@users.noreply.github.com",
+        "date": "2026-11-24T13:55:41Z"
+      },
+      "git_committer": {
+        "name": "李扬烁",
+        "email": "188537697+barkhorn996@users.noreply.github.com",
+        "date": "2026-11-24T13:55:41Z"
+      },
+      "message": "[1240001156] 李扬烁: harden evidence parsers and recount acceptance\n\nIndependently verify all 948 acceptance archive entries and the 30-call, 15-pair, 40-diagnostic, five-build denominators. Reject malformed logs with duplicate, out-of-order or post-completion events, over-budget schedules and unattributed errors while preserving compatibility with all archived complete logs.",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/a7bb3fff2ea5d5493b0f312507072d4276bfbe49",
+      "api_url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/commits/a7bb3fff2ea5d5493b0f312507072d4276bfbe49"
+    },
+    {
+      "sha": "d64050622a309835e69da8d093dc4320d05e05c8",
+      "tree_sha": "e00b96a5976e4dc2512dd25858fee5af906d3863",
+      "parents": [
+        "10ff18acd17d3acd6ccda3d5582c8eecbb496c88"
+      ],
+      "author_login": "barkhorn996",
+      "committer_login": "barkhorn996",
+      "author_type": "User",
+      "git_author": {
+        "name": "李扬烁",
+        "email": "188537697+barkhorn996@users.noreply.github.com",
+        "date": "2026-11-24T13:39:17Z"
+      },
+      "git_committer": {
+        "name": "李扬烁",
+        "email": "188537697+barkhorn996@users.noreply.github.com",
+        "date": "2026-11-24T13:39:17Z"
+      },
+      "message": "[1240001156] 李扬烁: audit v1.0.1 release on Windows\n\nIndependently verify all seven release assets, the complete ZIP, the frozen document manifest and tracked-file bytes. Exercise the supported Windows Python 3.14 archive, report-table and document-export checks; retain the separate platform-limited full-test findings in the audit record.",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/d64050622a309835e69da8d093dc4320d05e05c8",
+      "api_url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/commits/d64050622a309835e69da8d093dc4320d05e05c8"
+    },
+    {
+      "sha": "e4db8da35b3e4b298ebd14124830203375e08f74",
+      "tree_sha": "0805e22fb9c10612fd44bc4b4cb740076db57a84",
+      "parents": [
+        "95731d91664908be4e0d49454efc1870f65397e6"
+      ],
+      "author_login": "heboyu0714",
+      "committer_login": "heboyu0714",
+      "author_type": "User",
+      "git_author": {
+        "name": "heboyu0714",
+        "email": "tangqianyu846@gmail.com",
+        "date": "2026-11-24T13:13:39Z"
+      },
+      "git_committer": {
+        "name": "heboyu0714",
+        "email": "tangqianyu846@gmail.com",
+        "date": "2026-11-24T13:13:39Z"
+      },
+      "message": "[1240000576] 何博宇: Record the synthetic recount regression tests and verification",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/e4db8da35b3e4b298ebd14124830203375e08f74",
+      "api_url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/commits/e4db8da35b3e4b298ebd14124830203375e08f74"
+    },
+    {
+      "sha": "95731d91664908be4e0d49454efc1870f65397e6",
+      "tree_sha": "2272fa693e6820fea75f0ef0860c838e9faf555b",
+      "parents": [
+        "10ff18acd17d3acd6ccda3d5582c8eecbb496c88"
+      ],
+      "author_login": "heboyu0714",
+      "committer_login": "heboyu0714",
+      "author_type": "User",
+      "git_author": {
+        "name": "heboyu0714",
+        "email": "tangqianyu846@gmail.com",
+        "date": "2026-11-24T13:13:02Z"
+      },
+      "git_committer": {
+        "name": "heboyu0714",
+        "email": "tangqianyu846@gmail.com",
+        "date": "2026-11-24T13:13:02Z"
+      },
+      "message": "[1240000576] 何博宇: Test duplicate failure counting and incomplete twostage logs\n\nExercise the acceptance recount with synthetic logs for distinct failing requests, repeated error events, and a missing end marker with a matching checksum.",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/95731d91664908be4e0d49454efc1870f65397e6",
+      "api_url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/commits/95731d91664908be4e0d49454efc1870f65397e6"
+    },
+    {
+      "sha": "10ff18acd17d3acd6ccda3d5582c8eecbb496c88",
+      "tree_sha": "55f50e4ce0bc22b67ba877f4d9deafb85aa77497",
+      "parents": [
+        "58266473e462e096f1701e91f9a136cd98cf0300"
+      ],
+      "author_login": "Sasuke-666",
+      "committer_login": "Sasuke-666",
+      "author_type": "User",
+      "git_author": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-24T11:30:13Z"
+      },
+      "git_committer": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-24T11:30:13Z"
+      },
+      "message": "[1240001201] 孙皓扬: Publish reviewed document revision v1.0.1",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/10ff18acd17d3acd6ccda3d5582c8eecbb496c88",
+      "api_url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/commits/10ff18acd17d3acd6ccda3d5582c8eecbb496c88"
+    },
+    {
+      "sha": "58266473e462e096f1701e91f9a136cd98cf0300",
+      "tree_sha": "d6aabdc6692bbaf262ea85e3a81cbfd2f0503d6a",
+      "parents": [
+        "c2f41f89d8b1dd9a777602ddff651d78acd068bc"
+      ],
+      "author_login": "Sasuke-666",
+      "committer_login": "Sasuke-666",
+      "author_type": "User",
+      "git_author": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-24T11:23:00Z"
+      },
+      "git_committer": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-24T11:23:00Z"
+      },
+      "message": "[1240001201] 孙皓扬: Clarify final report, presentation and reading instructions",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/58266473e462e096f1701e91f9a136cd98cf0300",
+      "api_url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/commits/58266473e462e096f1701e91f9a136cd98cf0300"
+    },
+    {
+      "sha": "c2f41f89d8b1dd9a777602ddff651d78acd068bc",
+      "tree_sha": "7c5fca4380a45b1a02f147cff4cd744ce7665ea4",
+      "parents": [
+        "7634e7e381983d5092f9a3e764d0b84f2e4263b7"
+      ],
+      "author_login": "Sasuke-666",
+      "committer_login": "Sasuke-666",
+      "author_type": "User",
+      "git_author": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-24T11:04:25Z"
+      },
+      "git_committer": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-24T11:04:25Z"
+      },
+      "message": "[1240001201] 孙皓扬: simplify contribution and validation wording\n\nUse concise contribution rules and remove redundant editorial descriptions from the final validation record. Preserve accurate attribution, course-required statements, raw evidence and the verified v1.0 documents.",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/c2f41f89d8b1dd9a777602ddff651d78acd068bc",
+      "api_url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/commits/c2f41f89d8b1dd9a777602ddff651d78acd068bc"
+    },
+    {
+      "sha": "7634e7e381983d5092f9a3e764d0b84f2e4263b7",
+      "tree_sha": "8883eb73462584fe2729055150ff25b648bfd353",
+      "parents": [
+        "d64fe8001b8f4f7caae5d4606902a66430ffddd9"
+      ],
+      "author_login": "Sasuke-666",
+      "committer_login": "Sasuke-666",
+      "author_type": "User",
+      "git_author": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-24T07:52:48Z"
+      },
+      "git_committer": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-24T07:52:48Z"
+      },
+      "message": "[1240001201] 孙皓扬: freeze verified final documents for v1.0\n\nAttach the reviewed English report, editable fourteen-slide presentation and Chinese submission handbook, each with a portable PDF. Bind all six files to 25 source files at d64fe8001b8f4f7caae5d4606902a66430ffddd9 and retain their SHA-256 hashes.\n\nThe source revision passed Linux Python 3.9/3.12 and native Windows archive verification in run 45350993838. This final snapshot must pass its own checks before the release job creates v1.0 and publishes the complete delivery bundle.",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/7634e7e381983d5092f9a3e764d0b84f2e4263b7",
+      "api_url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/commits/7634e7e381983d5092f9a3e764d0b84f2e4263b7"
+    },
+    {
+      "sha": "d64fe8001b8f4f7caae5d4606902a66430ffddd9",
+      "tree_sha": "a41d2360748c854026a5d4ebe82599ca6cbdaa88",
+      "parents": [
+        "7941e2b049bf80cddb0b8be723411badedab19b7"
+      ],
+      "author_login": "Sasuke-666",
+      "committer_login": "Sasuke-666",
+      "author_type": "User",
+      "git_author": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-24T07:49:31Z"
+      },
+      "git_committer": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-24T07:49:31Z"
+      },
+      "message": "[1240001201] 孙皓扬: finalize report sources, portable audits and release verification\n\nComplete the 24 November report, fourteen-slide presentation and submission handbook sources. Preserve the independent member contributions and distinct experiment scopes. Repair portable archived-evidence verification and require passing Linux/Windows checks, source-bound documents and a clean delivery bundle before publishing v1.0.\n\nValidated locally with 162 passing tests, full evidence/report audits and individual visual review of all six final documents.",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/d64fe8001b8f4f7caae5d4606902a66430ffddd9",
+      "api_url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/commits/d64fe8001b8f4f7caae5d4606902a66430ffddd9"
+    },
+    {
+      "sha": "7941e2b049bf80cddb0b8be723411badedab19b7",
+      "tree_sha": "3831013f45a3f522837e0057eb931a41ccddeed0",
+      "parents": [
+        "8b3102c64214e53782ca0496b61c81f50fb17ff1",
+        "2aea86e1f35fdd8f2b482aec5f4b65b0568f0c9a"
+      ],
+      "author_login": "Sasuke-666",
+      "committer_login": "web-flow",
+      "author_type": "User",
+      "git_author": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-24T07:30:22Z"
+      },
+      "git_committer": {
+        "name": "GitHub",
+        "email": "noreply@github.com",
+        "date": "2026-11-24T07:30:22Z"
+      },
+      "message": "[1240001201] 孙皓扬: integrate PR #6 independent acceptance review\n\nPreserve He Boyu's independent six-log recount, verified audit records and presentation clarification. Keep the fresh-host acceptance separate from the historical study and the five fixed-witness replays. The recorded Windows path comparison issue is retained for a scoped portability fix.",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/7941e2b049bf80cddb0b8be723411badedab19b7",
+      "api_url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/commits/7941e2b049bf80cddb0b8be723411badedab19b7"
+    },
+    {
+      "sha": "2aea86e1f35fdd8f2b482aec5f4b65b0568f0c9a",
+      "tree_sha": "3831013f45a3f522837e0057eb931a41ccddeed0",
+      "parents": [
+        "9b0f26532723a82994830841feb1f35fa6472a02"
+      ],
+      "author_login": "heboyu0714",
+      "committer_login": "heboyu0714",
+      "author_type": "User",
+      "git_author": {
+        "name": "heboyu0714",
+        "email": "tangqianyu846@gmail.com",
+        "date": "2026-11-22T12:26:35Z"
+      },
+      "git_committer": {
+        "name": "heboyu0714",
+        "email": "tangqianyu846@gmail.com",
+        "date": "2026-11-22T12:26:35Z"
+      },
+      "message": "[1240000576] 何博宇: Record review attribution and link verified evidence\n\n1240000576 何博宇 — document AI assistance, group ownership of the acceptance run and pending human rehearsal.",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/2aea86e1f35fdd8f2b482aec5f4b65b0568f0c9a",
+      "api_url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/commits/2aea86e1f35fdd8f2b482aec5f4b65b0568f0c9a"
+    },
+    {
+      "sha": "9b0f26532723a82994830841feb1f35fa6472a02",
+      "tree_sha": "3faaf3a94a40424bc6d7d8ce2096b0b4285239bd",
+      "parents": [
+        "8b3102c64214e53782ca0496b61c81f50fb17ff1"
+      ],
+      "author_login": "heboyu0714",
+      "committer_login": "heboyu0714",
+      "author_type": "User",
+      "git_author": {
+        "name": "heboyu0714",
+        "email": "tangqianyu846@gmail.com",
+        "date": "2026-11-22T12:25:45Z"
+      },
+      "git_committer": {
+        "name": "heboyu0714",
+        "email": "tangqianyu846@gmail.com",
+        "date": "2026-11-22T12:25:45Z"
+      },
+      "message": "[1240000576] 何博宇: Recount six twostage acceptance logs and clarify rehearsal evidence\n\n1240000576 何博宇 — independently verify the group's archived batch, retain platform-specific audit outcomes, and distinguish comparison calls from fixed-witness replays.",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/9b0f26532723a82994830841feb1f35fa6472a02",
+      "api_url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/commits/9b0f26532723a82994830841feb1f35fa6472a02"
+    },
+    {
+      "sha": "8b3102c64214e53782ca0496b61c81f50fb17ff1",
+      "tree_sha": "844a39d14433c5da7e231b1af2f6f4b62f40a32f",
+      "parents": [
+        "7284180dfccb7d90d3b182246f957e059cf0ecc5"
+      ],
+      "author_login": "Sasuke-666",
+      "committer_login": "Sasuke-666",
+      "author_type": "User",
+      "git_author": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-22T11:13:21Z"
+      },
+      "git_committer": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-22T11:13:21Z"
+      },
+      "message": "[1240001201] 孙皓扬: close fresh-host acceptance and preserve report evidence links\n\nRecord the first successful five-case acceptance: 30 complete comparison calls, 15 pairs and 40 separately counted diagnostics with 948 verified raw files. Add the independent acceptance gate to routine checks. Preserve clickable source links in Word/PDF, validate exported link packages, and synchronize the 14-slide rehearsal and dated verification record. Historical study estimates and member attribution remain intact.",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/8b3102c64214e53782ca0496b61c81f50fb17ff1",
+      "api_url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/commits/8b3102c64214e53782ca0496b61c81f50fb17ff1"
+    },
+    {
+      "sha": "7284180dfccb7d90d3b182246f957e059cf0ecc5",
+      "tree_sha": "1386d8a43a1abda2a24043d635bb4506bd7f5b5c",
+      "parents": [
+        "2de378771adbeeced2709f9bc4ca436799848197"
+      ],
+      "author_login": "github-actions[bot]",
+      "committer_login": "github-actions[bot]",
+      "author_type": "Bot",
+      "git_author": {
+        "name": "github-actions[bot]",
+        "email": "41898282+github-actions[bot]@users.noreply.github.com",
+        "date": "2026-11-22T11:06:18Z"
+      },
+      "git_committer": {
+        "name": "github-actions[bot]",
+        "email": "41898282+github-actions[bot]@users.noreply.github.com",
+        "date": "2026-11-22T11:06:18Z"
+      },
+      "message": "[1240001201] 孙皓扬: archive registered fresh-host acceptance evidence\n\nOwner-requested automated evidence preservation. Acceptance outcomes are separate from historical replication estimates; see the registered protocol and usage statement.",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/7284180dfccb7d90d3b182246f957e059cf0ecc5",
+      "api_url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/commits/7284180dfccb7d90d3b182246f957e059cf0ecc5"
+    },
+    {
+      "sha": "2de378771adbeeced2709f9bc4ca436799848197",
+      "tree_sha": "84239bef03fa72d6fd4b3fd534dd3aa78f2bea35",
+      "parents": [
+        "b8e7d213cc1111f773811506f31271149bf69143"
+      ],
+      "author_login": "Sasuke-666",
+      "committer_login": "Sasuke-666",
+      "author_type": "User",
+      "git_author": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-22T11:00:05Z"
+      },
+      "git_committer": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-22T11:00:05Z"
+      },
+      "message": "[1240001201] 孙皓扬: repair reproducibility entry points and register fresh-host acceptance\n\nFix pilot output initialization, target-specific layout defaults and current-run archiving. Clarify driver depth definitions, failure distributions and the controlled extension using independently checked original evidence. Register five-case, three-pair acceptance before measurement, retain setup failures and reject incomplete observations. Update current review navigation while preserving historical member authorship and study scopes.",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/2de378771adbeeced2709f9bc4ca436799848197",
+      "api_url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/commits/2de378771adbeeced2709f9bc4ca436799848197"
+    },
+    {
+      "sha": "b8e7d213cc1111f773811506f31271149bf69143",
+      "tree_sha": "fc48fa92f866bbebc8c30fed0e7baf5a8faadcf8",
+      "parents": [
+        "7ba2d8f966fcaa1dd13e32d5cc4ee662df59d340"
+      ],
+      "author_login": "Sasuke-666",
+      "committer_login": "Sasuke-666",
+      "author_type": "User",
+      "git_author": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-21T22:06:38Z"
+      },
+      "git_committer": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-21T22:06:38Z"
+      },
+      "message": "[1240001201] 孙皓扬: verify report traceability and complete 22 November stage\n\nBind report tables to audited evidence, preserve missing-data and host scopes, add mutation regressions, unify document revision dates, and synchronize accepted member contributions and rehearsal material. Original measurements and member authors remain intact.",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/b8e7d213cc1111f773811506f31271149bf69143",
+      "api_url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/commits/b8e7d213cc1111f773811506f31271149bf69143"
+    },
+    {
+      "sha": "7ba2d8f966fcaa1dd13e32d5cc4ee662df59d340",
+      "tree_sha": "cfc8d9af4e7e3afa406e28691bfeb5a9e832bb34",
+      "parents": [
+        "be8688609e9da8aeb0e1eeaf5a60d115486ed1bf",
+        "7ac3a655edf0bb872d1f457fc2911ab41b4424a7"
+      ],
+      "author_login": "Sasuke-666",
+      "committer_login": "web-flow",
+      "author_type": "User",
+      "git_author": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-21T21:53:55Z"
+      },
+      "git_committer": {
+        "name": "GitHub",
+        "email": "noreply@github.com",
+        "date": "2026-11-21T21:53:55Z"
+      },
+      "message": "[1240001201] 孙皓扬: merge PR #5 report traceability review\n\nIntegrate Li Yangshuo's report-to-evidence review and explicit table/figure references. Preserve the original member commit and distinguish this documentation audit from new measurements.",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/7ba2d8f966fcaa1dd13e32d5cc4ee662df59d340",
+      "api_url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/commits/7ba2d8f966fcaa1dd13e32d5cc4ee662df59d340"
+    },
+    {
+      "sha": "7ac3a655edf0bb872d1f457fc2911ab41b4424a7",
+      "tree_sha": "cfc8d9af4e7e3afa406e28691bfeb5a9e832bb34",
+      "parents": [
+        "be8688609e9da8aeb0e1eeaf5a60d115486ed1bf"
+      ],
+      "author_login": "barkhorn996",
+      "committer_login": "barkhorn996",
+      "author_type": "User",
+      "git_author": {
+        "name": "李扬烁",
+        "email": "188537697+barkhorn996@users.noreply.github.com",
+        "date": "2026-11-21T16:06:23Z"
+      },
+      "git_committer": {
+        "name": "李扬烁",
+        "email": "188537697+barkhorn996@users.noreply.github.com",
+        "date": "2026-11-21T16:06:23Z"
+      },
+      "message": "[1240001156] 李扬烁: audit final report traceability\n\nTrace representative report values to generated summaries, records and raw logs. Add explicit narrative callouts for figures and tables that previously had captions without a nearby text reference. No experimental data or statistical conclusions are changed.",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/7ac3a655edf0bb872d1f457fc2911ab41b4424a7",
+      "api_url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/commits/7ac3a655edf0bb872d1f457fc2911ab41b4424a7"
+    },
+    {
+      "sha": "be8688609e9da8aeb0e1eeaf5a60d115486ed1bf",
+      "tree_sha": "99cd6d720e87843118fb579daf062da183004f85",
+      "parents": [
+        "c85b56a4168a277d451cf5761a31a16fc7212efa"
+      ],
+      "author_login": "Sasuke-666",
+      "committer_login": "Sasuke-666",
+      "author_type": "User",
+      "git_author": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-16T11:08:37Z"
+      },
+      "git_committer": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-16T11:08:37Z"
+      },
+      "message": "[1240001201] 孙皓扬: finalize distinct member-review reference numbers\n\nResolve the bibliography collision observed during exported-report review. Preserve the existing layout review as reference 8, number the twostage witness study 9 and account supplement 10, and update their in-text and contribution-table references. All measurements, authorship, report conclusions and evidence files remain unchanged.",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/be8688609e9da8aeb0e1eeaf5a60d115486ed1bf",
+      "api_url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/commits/be8688609e9da8aeb0e1eeaf5a60d115486ed1bf"
+    },
+    {
+      "sha": "c85b56a4168a277d451cf5761a31a16fc7212efa",
+      "tree_sha": "4ed3816798432a511fa09f739a94b000f7353f3c",
+      "parents": [
+        "9bb7e6c7d561eafe30d10d01f545c10105d48601"
+      ],
+      "author_login": "Sasuke-666",
+      "committer_login": "Sasuke-666",
+      "author_type": "User",
+      "git_author": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-16T11:02:36Z"
+      },
+      "git_committer": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-16T11:02:36Z"
+      },
+      "message": "[1240001201] 孙皓扬: close out member reviews and synchronize verified evidence\n\nIntegrate the accepted PR #3 secondary account review and PR #4 twostage source/witness study into README navigation, member roles, contribution records, weekly progress, deviations and the current report. Preserve original member authorship and all raw results; keep the five witness replays separate from prior exploration statistics.\n\nAdd a maintainer-owned strict offline audit of 40 account logs and the 12 files for five twostage replays, with ten synthetic regression tests and CI coverage. Record actual 16 November integration, retain required generic assistance disclosures, and leave personal explanation and final course submission outside this closeout. The prepared tree passed 121 tests and all existing evidence audits; no new experiment or final v1.0 tag is claimed.",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/c85b56a4168a277d451cf5761a31a16fc7212efa",
+      "api_url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/commits/c85b56a4168a277d451cf5761a31a16fc7212efa"
+    },
+    {
+      "sha": "9bb7e6c7d561eafe30d10d01f545c10105d48601",
+      "tree_sha": "18c05686e6c8529bc274dd2f49dee34da62958e2",
+      "parents": [
+        "94d0e9b4d16a4cd1907c440f47bcf8242d2c7a72",
+        "d907517738a430dabb653db68ae83263f9206b68"
+      ],
+      "author_login": "Sasuke-666",
+      "committer_login": "web-flow",
+      "author_type": "User",
+      "git_author": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-16T10:47:20Z"
+      },
+      "git_committer": {
+        "name": "GitHub",
+        "email": "noreply@github.com",
+        "date": "2026-11-16T10:47:20Z"
+      },
+      "message": "[1240001201] 孙皓扬: merge PR #3 as supplementary account evidence review\n\nAccept Li Yangshuo's provenance clarification and secondary analysis of existing account evidence. Preserve both original member commits. Credit the 8 November independent experiment through PR #2 and retain original attribution for the group's 7 and 14 November work. No new experimental batch or first-discovery claim is created by this merge.",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/9bb7e6c7d561eafe30d10d01f545c10105d48601",
+      "api_url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/commits/9bb7e6c7d561eafe30d10d01f545c10105d48601"
+    },
+    {
+      "sha": "94d0e9b4d16a4cd1907c440f47bcf8242d2c7a72",
+      "tree_sha": "a6b1965545a2b23d97982aaa1033997ac682ee6b",
+      "parents": [
+        "fd0d807f39a9d972dcd4929486d002f53ae4e4f3",
+        "c78fd1c7c597e562160e2d826650a2835a0f8c14"
+      ],
+      "author_login": "Sasuke-666",
+      "committer_login": "web-flow",
+      "author_type": "User",
+      "git_author": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-16T10:46:58Z"
+      },
+      "git_committer": {
+        "name": "GitHub",
+        "email": "noreply@github.com",
+        "date": "2026-11-16T10:46:58Z"
+      },
+      "message": "[1240001201] 孙皓扬: merge PR #4 twostage source and witness study\n\nIntegrate He Boyu's reviewed source-level analysis, trace evidence table and five archived witness replays. Preserve all original member commits and raw evidence. This maintainer merge records accepted technical deliverables; it does not claim new measurements or certify personal oral explanation.",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/94d0e9b4d16a4cd1907c440f47bcf8242d2c7a72",
+      "api_url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/commits/94d0e9b4d16a4cd1907c440f47bcf8242d2c7a72"
+    },
+    {
+      "sha": "d907517738a430dabb653db68ae83263f9206b68",
+      "tree_sha": "6065dc113295db3081e4166bc7e4f187ccb7c5f6",
+      "parents": [
+        "94a35c35f34e54ce7d65c8a94b418d391c051cfc"
+      ],
+      "author_login": "barkhorn996",
+      "committer_login": "barkhorn996",
+      "author_type": "User",
+      "git_author": {
+        "name": "李扬烁",
+        "email": "188537697+barkhorn996@users.noreply.github.com",
+        "date": "2026-11-15T07:33:10Z"
+      },
+      "git_committer": {
+        "name": "李扬烁",
+        "email": "188537697+barkhorn996@users.noreply.github.com",
+        "date": "2026-11-15T07:33:10Z"
+      },
+      "message": "[1240001156] 李扬烁: clarify account evidence provenance\n\nSeparate the member-owned 8 November measurements from secondary review of the group 7 November and 14 November evidence. Record that PR 3 adds analytical checks but no new workload or capacity experiment.",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/d907517738a430dabb653db68ae83263f9206b68",
+      "api_url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/commits/d907517738a430dabb653db68ae83263f9206b68"
+    },
+    {
+      "sha": "c78fd1c7c597e562160e2d826650a2835a0f8c14",
+      "tree_sha": "a6b1965545a2b23d97982aaa1033997ac682ee6b",
+      "parents": [
+        "6f186ddcd8f2a9bc58cea5937e83471d05ca54d7"
+      ],
+      "author_login": "heboyu0714",
+      "committer_login": "heboyu0714",
+      "author_type": "User",
+      "git_author": {
+        "name": "heboyu0714",
+        "email": "tangqianyu846@gmail.com",
+        "date": "2026-11-15T05:32:42Z"
+      },
+      "git_committer": {
+        "name": "heboyu0714",
+        "email": "tangqianyu846@gmail.com",
+        "date": "2026-11-15T05:32:42Z"
+      },
+      "message": "[1240000576] 何博宇: record the twostage contribution and evidence provenance",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/c78fd1c7c597e562160e2d826650a2835a0f8c14",
+      "api_url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/commits/c78fd1c7c597e562160e2d826650a2835a0f8c14"
+    },
+    {
+      "sha": "6f186ddcd8f2a9bc58cea5937e83471d05ca54d7",
+      "tree_sha": "4d05e00dbd9ee349bc51e0a816f0d1d1475ed0d0",
+      "parents": [
+        "62cbb795567a644bf6809227af140d21735eef9d"
+      ],
+      "author_login": "heboyu0714",
+      "committer_login": "heboyu0714",
+      "author_type": "User",
+      "git_author": {
+        "name": "heboyu0714",
+        "email": "tangqianyu846@gmail.com",
+        "date": "2026-11-15T05:32:12Z"
+      },
+      "git_committer": {
+        "name": "heboyu0714",
+        "email": "tangqianyu846@gmail.com",
+        "date": "2026-11-15T05:32:12Z"
+      },
+      "message": "[1240000576] 何博宇: trace the twostage assertion and preserve five independent witness replays",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/6f186ddcd8f2a9bc58cea5937e83471d05ca54d7",
+      "api_url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/commits/6f186ddcd8f2a9bc58cea5937e83471d05ca54d7"
+    },
+    {
+      "sha": "62cbb795567a644bf6809227af140d21735eef9d",
+      "tree_sha": "78c2db0f49fd4865c06c899ea86a966fa710bbf1",
+      "parents": [
+        "fd0d807f39a9d972dcd4929486d002f53ae4e4f3"
+      ],
+      "author_login": "heboyu0714",
+      "committer_login": "heboyu0714",
+      "author_type": "User",
+      "git_author": {
+        "name": "heboyu0714",
+        "email": "tangqianyu846@gmail.com",
+        "date": "2026-11-15T05:25:36Z"
+      },
+      "git_committer": {
+        "name": "heboyu0714",
+        "email": "tangqianyu846@gmail.com",
+        "date": "2026-11-15T05:25:36Z"
+      },
+      "message": "[1240000576] 何博宇: run five fixed twostage witness replays on an isolated Linux runner",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/62cbb795567a644bf6809227af140d21735eef9d",
+      "api_url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/commits/62cbb795567a644bf6809227af140d21735eef9d"
+    },
+    {
+      "sha": "94a35c35f34e54ce7d65c8a94b418d391c051cfc",
+      "tree_sha": "0b46e60d11acb642c49b839f9bcffa4e99825352",
+      "parents": [
+        "9be5e176116790a40f7e55c2813f4ae8505e0461"
+      ],
+      "author_login": "barkhorn996",
+      "committer_login": "barkhorn996",
+      "author_type": "User",
+      "git_author": {
+        "name": "李扬烁",
+        "email": "188537697+barkhorn996@users.noreply.github.com",
+        "date": "2026-11-14T12:03:37Z"
+      },
+      "git_committer": {
+        "name": "李扬烁",
+        "email": "188537697+barkhorn996@users.noreply.github.com",
+        "date": "2026-11-14T12:03:37Z"
+      },
+      "message": "[1240001156] 李扬烁: review account reruns and capacity evidence\n\nCompare the independent account batch with the original primary batch and the controlled capacity recovery. Verify schedule-sequence identity from raw logs, separate host-scoped differences from controlled effects, and audit the report for causal overstatement.",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/94a35c35f34e54ce7d65c8a94b418d391c051cfc",
+      "api_url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/commits/94a35c35f34e54ce7d65c8a94b418d391c051cfc"
+    },
+    {
+      "sha": "fd0d807f39a9d972dcd4929486d002f53ae4e4f3",
+      "tree_sha": "36d5c85105fa6c6587346145f2ac8cd94b6aa0c9",
+      "parents": [
+        "8fbc34d99b62e5587edddc16a54f44d43ef2d40a"
+      ],
+      "author_login": "Sasuke-666",
+      "committer_login": "Sasuke-666",
+      "author_type": "User",
+      "git_author": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-14T08:47:01Z"
+      },
+      "git_committer": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-14T08:47:01Z"
+      },
+      "message": "[1240001201] 孙皓扬: complete third-week diagnostic analysis and verified report materials\n\nIndependently audit the original lazy01 and separate account recovery archives, preserve unknown original account outcomes, and report all paired statistics and paper gaps. Include member evidence in default checks, complete report deviations and contribution records, publish the defence outline, and improve verified document exports. Preserve historical raw bytes, original authors and required generic assistance disclosure.",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/fd0d807f39a9d972dcd4929486d002f53ae4e4f3",
+      "api_url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/commits/fd0d807f39a9d972dcd4929486d002f53ae4e4f3"
+    },
+    {
+      "sha": "8fbc34d99b62e5587edddc16a54f44d43ef2d40a",
+      "tree_sha": "9bfc1a1d750531b9c0e8238d7764976bf3d24eff",
+      "parents": [
+        "ea273fe4b6e49bd1f8f5c5b7c964c02aaf22d144"
+      ],
+      "author_login": "github-actions[bot]",
+      "committer_login": "github-actions[bot]",
+      "author_type": "Bot",
+      "git_author": {
+        "name": "github-actions[bot]",
+        "email": "41898282+github-actions[bot]@users.noreply.github.com",
+        "date": "2026-11-14T08:32:38Z"
+      },
+      "git_committer": {
+        "name": "github-actions[bot]",
+        "email": "41898282+github-actions[bot]@users.noreply.github.com",
+        "date": "2026-11-14T08:32:38Z"
+      },
+      "message": "[1240001201] 孙皓扬: preserve complete account recovery attempt before artifact upload\n\nConditional evidence-transfer recovery. Original attempts remain linked; inspect the archived outcomes and generic assistance statement.",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/8fbc34d99b62e5587edddc16a54f44d43ef2d40a",
+      "api_url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/commits/8fbc34d99b62e5587edddc16a54f44d43ef2d40a"
+    },
+    {
+      "sha": "ea273fe4b6e49bd1f8f5c5b7c964c02aaf22d144",
+      "tree_sha": "083d445e53d19db2007c52379975ac496da349fc",
+      "parents": [
+        "1b92bed66e016f3b84f0bc3cba65e1e3e12e4517"
+      ],
+      "author_login": "Sasuke-666",
+      "committer_login": "Sasuke-666",
+      "author_type": "User",
+      "git_author": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-14T08:23:09Z"
+      },
+      "git_committer": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-14T08:23:09Z"
+      },
+      "message": "[1240001201] 孙皓扬: register separate account evidence recovery after verified archive loss\n\nPreserve the original final metadata and unavailable-log responses. Fix the full account sample and original runner bytes before measurement; archive raw evidence to Git before the secondary artifact channel.",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/ea273fe4b6e49bd1f8f5c5b7c964c02aaf22d144",
+      "api_url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/commits/ea273fe4b6e49bd1f8f5c5b7c964c02aaf22d144"
+    },
+    {
+      "sha": "1b92bed66e016f3b84f0bc3cba65e1e3e12e4517",
+      "tree_sha": "eefcfc034898103799ac7686a794771e72b2d5b7",
+      "parents": [
+        "bddb831319679c30586d9bbe689fb11b897f1a14"
+      ],
+      "author_login": "github-actions[bot]",
+      "committer_login": "github-actions[bot]",
+      "author_type": "Bot",
+      "git_author": {
+        "name": "github-actions[bot]",
+        "email": "41898282+github-actions[bot]@users.noreply.github.com",
+        "date": "2026-11-14T08:17:00Z"
+      },
+      "git_committer": {
+        "name": "github-actions[bot]",
+        "email": "41898282+github-actions[bot]@users.noreply.github.com",
+        "date": "2026-11-14T08:17:00Z"
+      },
+      "message": "[1240001201] 孙皓扬: archive controlled shared-memory layout experiment\n\nAutomated evidence publication requested by the owner. Outcomes remain separate from historical batches; see docs/AI_USAGE.md.",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/1b92bed66e016f3b84f0bc3cba65e1e3e12e4517",
+      "api_url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/commits/1b92bed66e016f3b84f0bc3cba65e1e3e12e4517"
+    },
+    {
+      "sha": "bddb831319679c30586d9bbe689fb11b897f1a14",
+      "tree_sha": "9d7219c724723de6b05229407b1b1433885ff1fa",
+      "parents": [
+        "0dc19a89cfe82439ebffa78e8f8bdd6c2201f7bb"
+      ],
+      "author_login": "Sasuke-666",
+      "committer_login": "Sasuke-666",
+      "author_type": "User",
+      "git_author": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-14T07:19:21Z"
+      },
+      "git_committer": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-14T07:19:21Z"
+      },
+      "message": "[1240001201] 孙皓扬: preregister controlled shared-memory layout comparison\n\nTest the released and corrected array capacities in twenty matched pairs across account and lazy01. Preserve all attempts, validate native field offsets, and isolate each invocation. This owner-requested study uses the generic assistance disclosure in docs/AI_USAGE.md.",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/bddb831319679c30586d9bbe689fb11b897f1a14",
+      "api_url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/commits/bddb831319679c30586d9bbe689fb11b897f1a14"
+    },
+    {
+      "sha": "0dc19a89cfe82439ebffa78e8f8bdd6c2201f7bb",
+      "tree_sha": "932fe28c8325f6c9df7be6f620d68116943ff99a",
+      "parents": [
+        "c35bd0e854617118148b56c818208c47a2e06007"
+      ],
+      "author_login": "Sasuke-666",
+      "committer_login": "Sasuke-666",
+      "author_type": "User",
+      "git_author": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-08T15:01:13Z"
+      },
+      "git_committer": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-08T15:01:13Z"
+      },
+      "message": "[1240001201] 孙皓扬: reconcile merged member contributions and documentation\n\nRecord the original member submissions and maintainer merge commits in the contribution ledger and report. Add main-branch navigation to the new account batch and four-thread evidence review, update confirmed roles/access, and preserve the earlier inspection as a dated snapshot.\n\nCorrect two summary references and limit a causal statement to the available evidence. Use generic assistance terminology while retaining the required disclosure. Archived experiments, statistics, original member authorship and historical commit objects remain unchanged.",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/0dc19a89cfe82439ebffa78e8f8bdd6c2201f7bb",
+      "api_url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/commits/0dc19a89cfe82439ebffa78e8f8bdd6c2201f7bb"
+    },
+    {
+      "sha": "c35bd0e854617118148b56c818208c47a2e06007",
+      "tree_sha": "2b1c587f1068d83d69bb8da36b34c5e6db0ca0d6",
+      "parents": [
+        "ff254d8d26ffd73c1daa8a2fb13ccfc4d9bf8323",
+        "9f30843b229af10bcf3cde37e288789247a08a8c"
+      ],
+      "author_login": "Sasuke-666",
+      "committer_login": "web-flow",
+      "author_type": "User",
+      "git_author": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-08T14:59:19Z"
+      },
+      "git_committer": {
+        "name": "GitHub",
+        "email": "noreply@github.com",
+        "date": "2026-11-08T14:59:19Z"
+      },
+      "message": "[1240001201] 孙皓扬: merge Li Yangshuo account comparison evidence\n\nIntegrate PR #2 by 李扬烁 (1240001156, barkhorn996), preserving both original member commits and authorship. The new host batch contains twenty complete account comparisons and retained setup-failure evidence. Keep its data separate from the earlier study; record this commit as maintainer integration.",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/c35bd0e854617118148b56c818208c47a2e06007",
+      "api_url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/commits/c35bd0e854617118148b56c818208c47a2e06007"
+    },
+    {
+      "sha": "ff254d8d26ffd73c1daa8a2fb13ccfc4d9bf8323",
+      "tree_sha": "9afc3ed66b738177140623ff24677945dee67531",
+      "parents": [
+        "9be5e176116790a40f7e55c2813f4ae8505e0461",
+        "b02adef5d66f6dd3cee6c6215338ac0792d9bb0f"
+      ],
+      "author_login": "Sasuke-666",
+      "committer_login": "web-flow",
+      "author_type": "User",
+      "git_author": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-08T14:58:58Z"
+      },
+      "git_committer": {
+        "name": "GitHub",
+        "email": "noreply@github.com",
+        "date": "2026-11-08T14:58:58Z"
+      },
+      "message": "[1240001201] 孙皓扬: merge He Boyu four-thread evidence review\n\nIntegrate PR #1 by 何博宇 (1240000576, heboyu0714) after checking the 26 archived comparison logs and reported statistics. Preserve the member's original commit and authorship. This maintainer merge records integration; it does not assert additional experiments or personal sign-off.",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/ff254d8d26ffd73c1daa8a2fb13ccfc4d9bf8323",
+      "api_url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/commits/ff254d8d26ffd73c1daa8a2fb13ccfc4d9bf8323"
+    },
+    {
+      "sha": "9f30843b229af10bcf3cde37e288789247a08a8c",
+      "tree_sha": "101731f1730b397771f9f4ac81d1c2602c724065",
+      "parents": [
+        "8ce522d24a36c2ab5806401d0b10a64bad7ef382"
+      ],
+      "author_login": "barkhorn996",
+      "committer_login": "barkhorn996",
+      "author_type": "User",
+      "git_author": {
+        "name": "李扬烁",
+        "email": "188537697+barkhorn996@users.noreply.github.com",
+        "date": "2026-11-08T13:14:33Z"
+      },
+      "git_committer": {
+        "name": "李扬烁",
+        "email": "188537697+barkhorn996@users.noreply.github.com",
+        "date": "2026-11-08T13:14:33Z"
+      },
+      "message": "[1240001156] 李扬烁: record account comparison evidence\n\nLink the contribution row to the rewritten English account comparison commit and confirm the member GitHub identity.",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/9f30843b229af10bcf3cde37e288789247a08a8c",
+      "api_url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/commits/9f30843b229af10bcf3cde37e288789247a08a8c"
+    },
+    {
+      "sha": "8ce522d24a36c2ab5806401d0b10a64bad7ef382",
+      "tree_sha": "4ea29133339dee5c74f8e141888999e93608220a",
+      "parents": [
+        "0d83c792648e90095b0b81cc103d326ed078ae24"
+      ],
+      "author_login": "barkhorn996",
+      "committer_login": "barkhorn996",
+      "author_type": "User",
+      "git_author": {
+        "name": "李扬烁",
+        "email": "188537697+barkhorn996@users.noreply.github.com",
+        "date": "2026-11-08T13:14:20Z"
+      },
+      "git_committer": {
+        "name": "李扬烁",
+        "email": "188537697+barkhorn996@users.noreply.github.com",
+        "date": "2026-11-08T13:14:20Z"
+      },
+      "message": "[1240001156] 李扬烁: independently validate account comparison\n\nPreserve the image-pull failure, preflight checks, successful 10+10 comparison, independent summary, compatibility evidence, English member review, and AI use disclosure.\n\nThe run partially replicates Table 2: schedule totals and Serialized first-error position match, while PERIOD first-error position does not. AI assistance executed the requested work; independent human understanding and cross-review remain pending.",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/8ce522d24a36c2ab5806401d0b10a64bad7ef382",
+      "api_url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/commits/8ce522d24a36c2ab5806401d0b10a64bad7ef382"
+    },
+    {
+      "sha": "b02adef5d66f6dd3cee6c6215338ac0792d9bb0f",
+      "tree_sha": "9afc3ed66b738177140623ff24677945dee67531",
+      "parents": [
+        "9be5e176116790a40f7e55c2813f4ae8505e0461"
+      ],
+      "author_login": "heboyu0714",
+      "committer_login": "heboyu0714",
+      "author_type": "User",
+      "git_author": {
+        "name": "heboyu0714",
+        "email": "tangqianyu846@gmail.com",
+        "date": "2026-11-08T12:30:15Z"
+      },
+      "git_committer": {
+        "name": "heboyu0714",
+        "email": "tangqianyu846@gmail.com",
+        "date": "2026-11-08T12:30:15Z"
+      },
+      "message": "[1240000576] 何博宇: audit four-thread censoring and matched statistics",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/b02adef5d66f6dd3cee6c6215338ac0792d9bb0f",
+      "api_url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/commits/b02adef5d66f6dd3cee6c6215338ac0792d9bb0f"
+    },
+    {
+      "sha": "9be5e176116790a40f7e55c2813f4ae8505e0461",
+      "tree_sha": "4854de913f8eaed36ed70d6e82d28b628ea71371",
+      "parents": [
+        "0d83c792648e90095b0b81cc103d326ed078ae24"
+      ],
+      "author_login": "Sasuke-666",
+      "committer_login": "Sasuke-666",
+      "author_type": "User",
+      "git_author": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-08T11:44:37Z"
+      },
+      "git_committer": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-08T11:44:37Z"
+      },
+      "message": "[1240001201] 孙皓扬: verify Sunday evidence and refine independent member reviews\n\nVerify the 2–8 November remote history, push-triggered checks, member permissions and missing review evidence. Update the existing checklist with one independent account rerun, a parallel four-thread censoring/statistics review, explicit single-case summarization and preserved failure transcripts. Correct stale roster status in the requirements notes and expanded report.\n\nKeep archived experiments and contribution rows unchanged. Member reruns, reviews, invitation acceptance and fourth-member allocation remain pending; this documentation audit does not certify independent student execution.",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/9be5e176116790a40f7e55c2813f4ae8505e0461",
+      "api_url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/commits/9be5e176116790a40f7e55c2813f4ae8505e0461"
+    },
+    {
+      "sha": "0d83c792648e90095b0b81cc103d326ed078ae24",
+      "tree_sha": "44860fb3785c0e6edb8337ea75234dd7f5e58c25",
+      "parents": [
+        "84b44a4e4bc31a5ccf4d9003b2e97c62ce8e6be2"
+      ],
+      "author_login": "Sasuke-666",
+      "committer_login": "Sasuke-666",
+      "author_type": "User",
+      "git_author": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-08T04:26:40Z"
+      },
+      "git_committer": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-08T04:26:40Z"
+      },
+      "message": "docs: correct 李扬烁 (1240001156) GitHub username — 孙皓扬 (1240001201)",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/0d83c792648e90095b0b81cc103d326ed078ae24",
+      "api_url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/commits/0d83c792648e90095b0b81cc103d326ed078ae24"
+    },
+    {
+      "sha": "84b44a4e4bc31a5ccf4d9003b2e97c62ce8e6be2",
+      "tree_sha": "27690319072192a748b40e21c0740f60af8aae9e",
+      "parents": [
+        "c81ca2d41a446518dfc572966692643f00f2e79e"
+      ],
+      "author_login": "Sasuke-666",
+      "committer_login": "Sasuke-666",
+      "author_type": "User",
+      "git_author": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-08T04:26:38Z"
+      },
+      "git_committer": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-08T04:26:38Z"
+      },
+      "message": "docs: correct 李扬烁 (1240001156) GitHub username — 孙皓扬 (1240001201)",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/84b44a4e4bc31a5ccf4d9003b2e97c62ce8e6be2",
+      "api_url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/commits/84b44a4e4bc31a5ccf4d9003b2e97c62ce8e6be2"
+    },
+    {
+      "sha": "c81ca2d41a446518dfc572966692643f00f2e79e",
+      "tree_sha": "1e93b8fae4490a8ea5cb14bf90dac726e2457c7a",
+      "parents": [
+        "ba72fb802ee69337b11df7e6660b4212604ccef6"
+      ],
+      "author_login": "Sasuke-666",
+      "committer_login": "Sasuke-666",
+      "author_type": "User",
+      "git_author": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-08T04:22:34Z"
+      },
+      "git_committer": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-08T04:22:34Z"
+      },
+      "message": "docs: add 李扬烁 (1240001156) GitHub username — 孙皓扬 (1240001201)",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/c81ca2d41a446518dfc572966692643f00f2e79e",
+      "api_url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/commits/c81ca2d41a446518dfc572966692643f00f2e79e"
+    },
+    {
+      "sha": "ba72fb802ee69337b11df7e6660b4212604ccef6",
+      "tree_sha": "d099dbf8e92fb5a51a2a03584629348d0fa8069e",
+      "parents": [
+        "d1fe52916e1bb45d09c8865fd156f9f30a125ec2"
+      ],
+      "author_login": "Sasuke-666",
+      "committer_login": "Sasuke-666",
+      "author_type": "User",
+      "git_author": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-08T04:22:32Z"
+      },
+      "git_committer": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-08T04:22:32Z"
+      },
+      "message": "docs: add 李扬烁 (1240001156) GitHub username — 孙皓扬 (1240001201)",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/ba72fb802ee69337b11df7e6660b4212604ccef6",
+      "api_url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/commits/ba72fb802ee69337b11df7e6660b4212604ccef6"
+    },
+    {
+      "sha": "d1fe52916e1bb45d09c8865fd156f9f30a125ec2",
+      "tree_sha": "772dc11f5d7e3dd06048c71ac98c518c06ad9901",
+      "parents": [
+        "0ba87586a4cddf06ea92000f0c7d6fe3446c3a1b"
+      ],
+      "author_login": "Sasuke-666",
+      "committer_login": "Sasuke-666",
+      "author_type": "User",
+      "git_author": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-08T04:20:49Z"
+      },
+      "git_committer": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-08T04:20:49Z"
+      },
+      "message": "docs: add 何博宇 (1240000576) GitHub username — 孙皓扬 (1240001201)",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/d1fe52916e1bb45d09c8865fd156f9f30a125ec2",
+      "api_url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/commits/d1fe52916e1bb45d09c8865fd156f9f30a125ec2"
+    },
+    {
+      "sha": "0ba87586a4cddf06ea92000f0c7d6fe3446c3a1b",
+      "tree_sha": "454a2235e22f7edae2eeb51479e9e92e2d396772",
+      "parents": [
+        "7affd301486741b5db729d746ac36facafd1935d"
+      ],
+      "author_login": "Sasuke-666",
+      "committer_login": "Sasuke-666",
+      "author_type": "User",
+      "git_author": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-08T04:20:47Z"
+      },
+      "git_committer": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-08T04:20:47Z"
+      },
+      "message": "docs: add 何博宇 (1240000576) GitHub username — 孙皓扬 (1240001201)",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/0ba87586a4cddf06ea92000f0c7d6fe3446c3a1b",
+      "api_url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/commits/0ba87586a4cddf06ea92000f0c7d6fe3446c3a1b"
+    },
+    {
+      "sha": "7affd301486741b5db729d746ac36facafd1935d",
+      "tree_sha": "8d1e8c14c363af2871203339c8012760e6ea2d11",
+      "parents": [
+        "d75ffc0e22af765920c90a74995c8986e1a11d6f"
+      ],
+      "author_login": "Sasuke-666",
+      "committer_login": "Sasuke-666",
+      "author_type": "User",
+      "git_author": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-07T15:24:27Z"
+      },
+      "git_committer": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-07T15:24:27Z"
+      },
+      "message": "[1240001201] 孙皓扬: publish expanded replication analysis and member verification checklist\n\nReconcile 106 compatible-study attempts: 96 complete calls, 10 censored calls and 43 matched pairs across separately registered host batches. Preserve original-driver failures and report partial replication, source compatibility limits and replay uncertainty.\n\nAdd independently checked summaries, figures, expanded English report exports, dated progress and a separate Chinese member action checklist. Record 98 passing tests and raw-evidence audits. Independent member rerunning and human review remain pending.",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/7affd301486741b5db729d746ac36facafd1935d",
+      "api_url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/commits/7affd301486741b5db729d746ac36facafd1935d"
+    },
+    {
+      "sha": "d75ffc0e22af765920c90a74995c8986e1a11d6f",
+      "tree_sha": "e338008aa041c8b793641e90593df8801753eec2",
+      "parents": [
+        "15ae481e0c906221fb85260a578e5b7039a1e5a4"
+      ],
+      "author_login": "github-actions[bot]",
+      "committer_login": "github-actions[bot]",
+      "author_type": "Bot",
+      "git_author": {
+        "name": "github-actions[bot]",
+        "email": "41898282+github-actions[bot]@users.noreply.github.com",
+        "date": "2026-11-07T15:08:10Z"
+      },
+      "git_committer": {
+        "name": "github-actions[bot]",
+        "email": "41898282+github-actions[bot]@users.noreply.github.com",
+        "date": "2026-11-07T15:08:10Z"
+      },
+      "message": "[1240001201] 孙皓扬: archive registered four-thread timeout follow-up\n\nAutomated evidence publication requested by the owner. Unmodified-driver failures, adapted measurements and human contributions remain separate; see docs/AI_USAGE.md.",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/d75ffc0e22af765920c90a74995c8986e1a11d6f",
+      "api_url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/commits/d75ffc0e22af765920c90a74995c8986e1a11d6f"
+    },
+    {
+      "sha": "15ae481e0c906221fb85260a578e5b7039a1e5a4",
+      "tree_sha": "00dd73a91ab71f85a72ddaabbfc81aff40cc85d6",
+      "parents": [
+        "43323b5207b9108c9ff5f18203acccf35df19b7a"
+      ],
+      "author_login": "Sasuke-666",
+      "committer_login": "Sasuke-666",
+      "author_type": "User",
+      "git_author": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-07T14:58:52Z"
+      },
+      "git_committer": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-07T14:58:52Z"
+      },
+      "message": "[1240001201] 孙皓扬: register three-pair four-thread timeout follow-up\n\nPreserve all ten 120-second censored serialized runs. Repeat only reorder_4 with a 240-second outer watchdog and three predeclared paired repetitions; keep scheduler, input, source and depth unchanged. Record runner settings and prevent stale witness attribution. Automated implementation and experiment execution remain disclosed in docs/AI_USAGE.md.",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/15ae481e0c906221fb85260a578e5b7039a1e5a4",
+      "api_url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/commits/15ae481e0c906221fb85260a578e5b7039a1e5a4"
+    },
+    {
+      "sha": "43323b5207b9108c9ff5f18203acccf35df19b7a",
+      "tree_sha": "3adb5263a29cf61665d8082250edf78554d5e31e",
+      "parents": [
+        "09cfa0abd9e5b92f6546d6228fd46ff52c3c18a4"
+      ],
+      "author_login": "github-actions[bot]",
+      "committer_login": "github-actions[bot]",
+      "author_type": "Bot",
+      "git_author": {
+        "name": "github-actions[bot]",
+        "email": "41898282+github-actions[bot]@users.noreply.github.com",
+        "date": "2026-11-07T14:55:41Z"
+      },
+      "git_committer": {
+        "name": "github-actions[bot]",
+        "email": "41898282+github-actions[bot]@users.noreply.github.com",
+        "date": "2026-11-07T14:55:41Z"
+      },
+      "message": "[1240001201] 孙皓扬: archive ABI-compatible PERIOD comparison and original setup failures\n\nAutomated evidence publication requested by the owner. Unmodified-driver failures, adapted measurements and human contributions remain separate; see docs/AI_USAGE.md.",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/43323b5207b9108c9ff5f18203acccf35df19b7a",
+      "api_url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/commits/43323b5207b9108c9ff5f18203acccf35df19b7a"
+    },
+    {
+      "sha": "09cfa0abd9e5b92f6546d6228fd46ff52c3c18a4",
+      "tree_sha": "bc8d8dbb28872c0e095c7e9b8e8a8644fac25992",
+      "parents": [
+        "7b57ac8b284ee5087e90efd4b61860c4eccc6163"
+      ],
+      "author_login": "Sasuke-666",
+      "committer_login": "Sasuke-666",
+      "author_type": "User",
+      "git_author": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-07T14:30:26Z"
+      },
+      "git_committer": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-07T14:30:26Z"
+      },
+      "message": "[1240001201] 孙皓扬: correct paired-run method selection and preserve partial attempt\n\nResolve the configured baseline label instead of hard-coding the legacy name. Retain run 42381557337, which stopped after one primary invocation per case. Two added regression tests cover adapted method order and invalid method sets; all thirteen comparison/compatibility tests passed locally. The fixed scientific design is repeated in a fresh batch.",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/09cfa0abd9e5b92f6546d6228fd46ff52c3c18a4",
+      "api_url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/commits/09cfa0abd9e5b92f6546d6228fd46ff52c3c18a4"
+    },
+    {
+      "sha": "7b57ac8b284ee5087e90efd4b61860c4eccc6163",
+      "tree_sha": "c6223c7ea1d7fe49856b44ea9fb797671e632356",
+      "parents": [
+        "7251fb27d93bf64697c36271428504a2aa00c02b"
+      ],
+      "author_login": "github-actions[bot]",
+      "committer_login": "github-actions[bot]",
+      "author_type": "Bot",
+      "git_author": {
+        "name": "github-actions[bot]",
+        "email": "41898282+github-actions[bot]@users.noreply.github.com",
+        "date": "2026-11-07T14:27:38Z"
+      },
+      "git_committer": {
+        "name": "github-actions[bot]",
+        "email": "41898282+github-actions[bot]@users.noreply.github.com",
+        "date": "2026-11-07T14:27:38Z"
+      },
+      "message": "[1240001201] 孙皓扬: archive ABI-compatible PERIOD comparison and original setup failures\n\nAutomated evidence publication requested by the owner. Unmodified-driver failures, adapted measurements and human contributions remain separate; see docs/AI_USAGE.md.",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/7b57ac8b284ee5087e90efd4b61860c4eccc6163",
+      "api_url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/commits/7b57ac8b284ee5087e90efd4b61860c4eccc6163"
+    },
+    {
+      "sha": "7251fb27d93bf64697c36271428504a2aa00c02b",
+      "tree_sha": "b44e877debeaaf42c961f391d361b6036c830c91",
+      "parents": [
+        "a72d93c091ea583e8579951d34cc2c86d79ba68d"
+      ],
+      "author_login": "Sasuke-666",
+      "committer_login": "Sasuke-666",
+      "author_type": "User",
+      "git_author": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-07T14:25:41Z"
+      },
+      "git_committer": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-07T14:25:41Z"
+      },
+      "message": "[1240001201] 孙皓扬: register minimal serial IPC adaptation and matched comparison\n\nRetain original-driver failures. Backport only the current IPC helper block and four array types into a separately named serialized driver; assert the enumeration section is unchanged. Register the same five-case paired study and a separate replay diagnostic batch, with actual shared-memory errno probes. Three new patch tests and exact-source validation passed locally. Do not claim a historical unmodified baseline or independent student review.",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/7251fb27d93bf64697c36271428504a2aa00c02b",
+      "api_url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/commits/7251fb27d93bf64697c36271428504a2aa00c02b"
+    },
+    {
+      "sha": "a72d93c091ea583e8579951d34cc2c86d79ba68d",
+      "tree_sha": "a23aa116735aad232231c0446117bd6e67cbac9e",
+      "parents": [
+        "46421de64d3d99974918531c50e4dcbe585998be"
+      ],
+      "author_login": "github-actions[bot]",
+      "committer_login": "github-actions[bot]",
+      "author_type": "Bot",
+      "git_author": {
+        "name": "github-actions[bot]",
+        "email": "41898282+github-actions[bot]@users.noreply.github.com",
+        "date": "2026-11-07T14:23:28Z"
+      },
+      "git_committer": {
+        "name": "github-actions[bot]",
+        "email": "41898282+github-actions[bot]@users.noreply.github.com",
+        "date": "2026-11-07T14:23:28Z"
+      },
+      "message": "[1240001201] 孙皓扬: archive expanded PERIOD comparison and replay evidence\n\nAutomated evidence publication requested by the repository owner. All attempts are retained; scientific interpretation and member review are separate. See docs/AI_USAGE.md.",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/a72d93c091ea583e8579951d34cc2c86d79ba68d",
+      "api_url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/commits/a72d93c091ea583e8579951d34cc2c86d79ba68d"
+    },
+    {
+      "sha": "46421de64d3d99974918531c50e4dcbe585998be",
+      "tree_sha": "655e1c2ac064d4f0889951363fd254d40fbd0513",
+      "parents": [
+        "6faea3605b6978a1a02bd7048da274b8aae1b55e"
+      ],
+      "author_login": "Sasuke-666",
+      "committer_login": "Sasuke-666",
+      "author_type": "User",
+      "git_author": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-07T14:17:48Z"
+      },
+      "git_committer": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-07T14:17:48Z"
+      },
+      "message": "[1240001201] 孙皓扬: repair UTF-8 experiment startup and preserve original evidence\n\nCorrect the Python 3.6 ASCII-locale source read failure from run 42380166815. Preserve verbatim upstream whitespace in the bounded evidence archive. The preregistered five cases, paired methods, repetition counts and replay conditions are unchanged; 74 local tests pass.\n\nAutomated assistance implements the owner's requested work; no new experimental results or member review are claimed by this commit. See docs/AI_USAGE.md.",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/46421de64d3d99974918531c50e4dcbe585998be",
+      "api_url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/commits/46421de64d3d99974918531c50e4dcbe585998be"
+    },
+    {
+      "sha": "6faea3605b6978a1a02bd7048da274b8aae1b55e",
+      "tree_sha": "a810825a21ad30f1e237b27a6f7f7a44c42fcc4a",
+      "parents": [
+        "986d782cbc3a2191b83b08ddb5f8b41880aaeb16"
+      ],
+      "author_login": "Sasuke-666",
+      "committer_login": "Sasuke-666",
+      "author_type": "User",
+      "git_author": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-07T14:07:57Z"
+      },
+      "git_committer": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-07T14:07:57Z"
+      },
+      "message": "[1240001201] 孙皓扬: register expanded paired PERIOD comparison and replay diagnosis\n\nPredeclare five original cases, ten repetitions per method and a controlled forty-call replay diagnostic. Preserve the authors' parallel and serialized drivers, pin source/image versions and retain failures. Eight new synthetic tests passed in local validation. The experiment workflow archives each attempt with checksums in a new run-ID directory.\n\nAutomated assistance prepared this implementation at the owner's request; results are not yet claimed. Member review remains separate and required assistance disclosure is retained.",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/6faea3605b6978a1a02bd7048da274b8aae1b55e",
+      "api_url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/commits/6faea3605b6978a1a02bd7048da274b8aae1b55e"
+    },
+    {
+      "sha": "986d782cbc3a2191b83b08ddb5f8b41880aaeb16",
+      "tree_sha": "e988aa0d60e53af4c6fd04b1e8233cadd780faf4",
+      "parents": [
+        "6904828b5db7220a3db9f164087293060198f618"
+      ],
+      "author_login": "Sasuke-666",
+      "committer_login": "Sasuke-666",
+      "author_type": "User",
+      "git_author": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-07T13:29:08Z"
+      },
+      "git_committer": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-07T13:29:08Z"
+      },
+      "message": "[1240001201] 孙皓扬: add owner-provided team member names and student IDs\n\nRecord 李扬烁 (1240001156) and 何博宇 (1240000576) from the owner's supplied information. Leave their GitHub usernames empty and roles pending. This roster update does not assert collaborator invitations, independent contributions, or completed review.",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/986d782cbc3a2191b83b08ddb5f8b41880aaeb16",
+      "api_url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/commits/986d782cbc3a2191b83b08ddb5f8b41880aaeb16"
+    },
+    {
+      "sha": "6904828b5db7220a3db9f164087293060198f618",
+      "tree_sha": "332eac00394f4a913ef7a12f6550ab48a2991991",
+      "parents": [
+        "89a86e4d9b36409d6551d508b368e34512131176"
+      ],
+      "author_login": "Sasuke-666",
+      "committer_login": "Sasuke-666",
+      "author_type": "User",
+      "git_author": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-07T13:14:47Z"
+      },
+      "git_committer": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-07T13:14:47Z"
+      },
+      "message": "[1240001201] 孙皓扬: independently verify PERIOD evidence and export the stage report\n\nRecount the archived study without the original parser, prevent accidental evidence overwrite, add eleven regression cases, and export the English report to PDF and Word. All 126 raw files and previous commits are preserved. The local suite passes 66 tests; continuous checks repeat verification and package the exports.\n\nAutomated assistance performed the recorded checks and document preparation at the owner's request. Required disclosure and pending group review are retained in docs/AI_USAGE.md; no independent student execution or final submission is claimed.",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/6904828b5db7220a3db9f164087293060198f618",
+      "api_url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/commits/6904828b5db7220a3db9f164087293060198f618"
+    },
+    {
+      "sha": "89a86e4d9b36409d6551d508b368e34512131176",
+      "tree_sha": "2b3600b866756a439517f65b97954cc023e81ac4",
+      "parents": [
+        "4b9ae3f6e7c3bbbd99e971b4b61c82c9a7722b7b"
+      ],
+      "author_login": "Sasuke-666",
+      "committer_login": "Sasuke-666",
+      "author_type": "User",
+      "git_author": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-07T12:06:14Z"
+      },
+      "git_committer": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-07T12:06:14Z"
+      },
+      "message": "[1240001201] 孙皓扬: publish verified PERIOD stage report and reproducibility package\n\nDocument all 33 test/replay invocations, preserve the 126-file raw archive, publish sample statistics and figures, and add evidence verification and clean rebuild entry points. Report numerical mismatches and replay exceptions without suppressing them. Consolidate the required assistance disclosure without rewriting history. Group review, remaining member details, teaching access and final deliverables remain explicitly unconfirmed.",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/89a86e4d9b36409d6551d508b368e34512131176",
+      "api_url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/commits/89a86e4d9b36409d6551d508b368e34512131176"
+    },
+    {
+      "sha": "4b9ae3f6e7c3bbbd99e971b4b61c82c9a7722b7b",
+      "tree_sha": "d63d5a56f100b75568b4ef4a076af8fec1c45aac",
+      "parents": [
+        "59701671fb2bd2c949ecfaffabadc8b1fc1499d8"
+      ],
+      "author_login": "github-actions[bot]",
+      "committer_login": "github-actions[bot]",
+      "author_type": "Bot",
+      "git_author": {
+        "name": "github-actions[bot]",
+        "email": "41898282+github-actions[bot]@users.noreply.github.com",
+        "date": "2026-11-07T11:43:10Z"
+      },
+      "git_committer": {
+        "name": "github-actions[bot]",
+        "email": "41898282+github-actions[bot]@users.noreply.github.com",
+        "date": "2026-11-07T11:43:10Z"
+      },
+      "message": "[1240001201] 孙皓扬: archive PERIOD pilot and controlled follow-up evidence\n\nAutomated experiment evidence archived at the repository owner request; no independent student review is implied. See docs/AI_USAGE.md.",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/4b9ae3f6e7c3bbbd99e971b4b61c82c9a7722b7b",
+      "api_url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/commits/4b9ae3f6e7c3bbbd99e971b4b61c82c9a7722b7b"
+    },
+    {
+      "sha": "59701671fb2bd2c949ecfaffabadc8b1fc1499d8",
+      "tree_sha": "64c6021476eae21f20890f1407d8356901161b0a",
+      "parents": [
+        "bf5e6deef764358978bce56727a5cf993dbceff5"
+      ],
+      "author_login": "Sasuke-666",
+      "committer_login": "Sasuke-666",
+      "author_type": "User",
+      "git_author": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-07T11:40:22Z"
+      },
+      "git_committer": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-07T11:40:22Z"
+      },
+      "message": "[1240001201] 孙皓扬: add controlled PERIOD replay and depth sensitivity study\n\nPreserve the original pilot, pin its exact image digest, test log processing, and predeclare a balanced depth-bound extension and five fixed-witness replays per case. Archive original evidence without treating workflow success as a scientific verdict. Human review remains pending; assistance is disclosed in docs/AI_USAGE.md.",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/59701671fb2bd2c949ecfaffabadc8b1fc1499d8",
+      "api_url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/commits/59701671fb2bd2c949ecfaffabadc8b1fc1499d8"
+    },
+    {
+      "sha": "bf5e6deef764358978bce56727a5cf993dbceff5",
+      "tree_sha": "cc718574abb4f8f5e6e540e8158b5da9f3f86e66",
+      "parents": [
+        "99ec61af7788b43f94f17632c551cd46f3a7d9fa"
+      ],
+      "author_login": "Sasuke-666",
+      "committer_login": "Sasuke-666",
+      "author_type": "User",
+      "git_author": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-07T11:25:21Z"
+      },
+      "git_committer": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-11-07T11:25:21Z"
+      },
+      "message": "[1240001201] 孙皓扬: define PERIOD pilot protocol and reproducible execution scripts\n\nConfirm the selected paper, pin upstream source, preselect two Table 2 cases and a smoke check, and preserve bounded successful or failed runs. Assistance disclosure remains in docs/AI_USAGE.md. No experimental result is asserted by this setup commit.",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/bf5e6deef764358978bce56727a5cf993dbceff5",
+      "api_url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/commits/bf5e6deef764358978bce56727a5cf993dbceff5"
+    },
+    {
+      "sha": "99ec61af7788b43f94f17632c551cd46f3a7d9fa",
+      "tree_sha": "a135bb675978d8a6d4c3c565ce061d0c2c1a7d0b",
+      "parents": [
+        "18295412609bc31785c52418b3034268544a974e"
+      ],
+      "author_login": "Sasuke-666",
+      "committer_login": "Sasuke-666",
+      "author_type": "User",
+      "git_author": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-10-29T22:48:55Z"
+      },
+      "git_committer": {
+        "name": "Sasuke-666",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-10-29T22:48:55Z"
+      },
+      "message": "[1240001201] 孙皓扬: test repository safeguards and fix staged-file bypasses\n\nAdd 43 standard-library regression tests, repair staged type-change filtering,\ngenerated-file rules and private-key header detection, and run repository checks\nin GitHub Actions. Preserve failing/passing evidence and AI attribution.\n\nAI assistance: ChatGPT/Codex implemented and reviewed these changes and ran the\nrecorded local tests at the owner's request. Human code review remains pending;\nsee docs/AI_USAGE.md. No PERIOD experiment was run.",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/99ec61af7788b43f94f17632c551cd46f3a7d9fa",
+      "api_url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/commits/99ec61af7788b43f94f17632c551cd46f3a7d9fa"
+    },
+    {
+      "sha": "18295412609bc31785c52418b3034268544a974e",
+      "tree_sha": "300a92eb1a29a6c8896926a4747b9721659326d7",
+      "parents": [],
+      "author_login": "Sasuke-666",
+      "committer_login": "Sasuke-666",
+      "author_type": "User",
+      "git_author": {
+        "name": "孙皓扬",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-10-24T15:49:47Z"
+      },
+      "git_committer": {
+        "name": "孙皓扬",
+        "email": "160415007+Sasuke-666@users.noreply.github.com",
+        "date": "2026-10-24T15:49:47Z"
+      },
+      "message": "[1240001201] 孙皓扬: initialize CS340 reproduction plan and evidence conventions\n\nAI assistance: ChatGPT prepared the initial documentation and local checks. Scientific claims, group membership and experimental results remain unverified; see docs/AI_USAGE.md. No experiments have been run by this initializer.",
+      "html_url": "https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/18295412609bc31785c52418b3034268544a974e",
+      "api_url": "https://api.github.com/repos/Sasuke-666/CS340-Research-Paper-Replication/commits/18295412609bc31785c52418b3034268544a974e"
+    }
+  ],
+  "limits": [
+    "Account linkage and server events are a dated API snapshot, not a new live authentication by the offline verifier.",
+    "The evidence establishes message format and traceable submitted work, not an instructor score.",
+    "Automated archive commits remain separate from the owner's personal count.",
+    "No independent human rehearsal, understanding, signature, member approval or course-platform submission is asserted.",
+    "The repository-wide strict result remains noncompliant while the original member message remains unchanged.",
+    "New maintenance uses its real account and date and is excluded from this earlier baseline."
+  ],
+  "preparation": {
+    "requested_by": "Sun Haoyang (孙皓扬, 1240001201), repository owner",
+    "method": "AI-assisted extraction, cross-checking and documentation",
+    "human_review_or_understanding_certified": false,
+    "publication_commit": null
+  }
+}

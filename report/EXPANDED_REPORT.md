@@ -1,6 +1,6 @@
 # PERIOD Replication and Controlled Diagnostics
 
-CS340 Operating Systems · Final report revised 25 November 2026. The measurements below keep their original dates. The 14 November layout diagnostic, 15 November twostage replay and 22 November engineering acceptance are separate studies.
+CS340 Operating Systems · Final report revised 30 November 2026. The measurements below keep their original dates. The 14 November layout diagnostic, 15 November twostage replay and 22 November engineering acceptance are separate studies.
 
 Group members: Sun Haoyang 孙皓扬 (1240001201), Li Yangshuo 李扬烁 (1240001156), and He Boyu 何博宇 (1240000576). Section 10 records each member's contribution and review status.
 
@@ -183,6 +183,38 @@ He Boyu's source study follows the default one-writer/one-reader twostage progra
 
 The selected witness comes from PERIOD repetition 1, test 4 in archive 42381922637. On 15 November, run 43681034375 rebuilt the pinned source in the recorded image and replayed that witness five times with the stock driver. All five outputs contain the line-48 funcB assertion after the reproduction marker. The 12 host/build/replay files are checksummed, and the rebuilt target hash matches the original archive's target hash. The assertion is the success criterion; the wrapper's zero exit code alone would be insufficient. These five replays show repeatability for this input, build and host [9]. They are not an estimate of unconditional replay reliability or extra samples for the earlier exploration tables.
 
+### 5.6 Repository validation on 30 November
+
+The maintained container entry point was rebuilt on five clean hosted machines
+in [run 46355299466](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/actions/runs/46355299466).
+All five builds succeeded. This separate batch records 30 complete comparisons,
+15 complete pairs and 40 completed witness diagnostics. Its
+[acceptance receipt](../results/2026-11-30/summaries/acceptance-46355299466-attempt1/acceptance.json)
+is linked to its [raw archive](../results/2026-11-30/acceptance-46355299466-attempt1/), whose batch manifest and case environment files retain the source commit and host identities. The kernels differed between
+those machines, which motivated the fixed-kernel VM procedure registered in the
+[separate protocol](../experiments/2026-11-30/FIXED_VM_ACCEPTANCE.md).
+The fixed-kernel path then passed the complete registered protocol in
+[run 46416490256](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/actions/runs/46416490256),
+starting from protocol commit `2e40a0b`. Its boot check and five case VMs all
+recorded Ubuntu 24.04.5 and kernel 6.8.0-147-generic, package 6.8.0-147.147,
+with the same kernel binary hash before and after execution. Each VM used two
+virtual CPUs, 6144 MiB memory and Docker 28.0.4. The measured container retained
+Ubuntu 18.04.5, Python 3.6.9, Clang 10.0.0, GCC 7.5.0 and the pinned upstream
+revision `cb8deb9`. Checksummed image and Docker downloads, actual QEMU arguments,
+guest/container version outputs and package records are retained with the logs.
+
+All five builds succeeded. With the registered three repetitions per method
+and 240-second outer limit, all 30 comparisons and 40 separate witness
+diagnostics completed, providing 15 eligible pairs. The
+[fixed-VM receipt](../results/2026-11-30/summaries/fixed-vm-46416490256-attempt1/fixed_vm_acceptance.json)
+and [permanent raw archive](../results/2026-11-30/fixed-vm-46416490256-attempt1/)
+were committed as `14a62be`. The read-only `make audit-fixed-vm` command
+independently rechecks the environment and recounts the measurements. This
+validates the maintained provisioning and execution path on a fixed guest
+kernel; the physical host and the paper's workstation remain distinct.
+Each engineering acceptance retains its own scope and leaves the historical
+estimates unchanged.
+
 ## 6. Single-factor depth-bound extension
 
 The original follow-up also varied depth on one reorder_3 binary and host. Depth was the only changed factor: 1, 2 and 3, in balanced repetition orders (1,2,3), (3,1,2), (2,3,1), with the same input and budget and three repetitions per condition. Bounds 1 and 2 extend the paper's depth-3 setting. Table 7 reports this study, whose timings are kept separate from the expanded comparison.
@@ -338,11 +370,11 @@ Table 13 records the member contributions and their source submissions.
 
 | Member | Recorded contribution | Submission evidence |
 | --- | --- | --- |
-| Sun Haoyang, 孙皓扬, 1240001201, Sasuke-666 | Confirmed identities and authorized studies and integration; coordinated the registered fresh-host acceptance, evidence checks, member integrations and final report/presentation handoff; authorized the final parser fixes and release reconciliation | Protocols bddb831, ea273fe4 and 2de3787; acceptance archive 7284180; member PR integrations and dated contribution record [7, 12] |
+| Sun Haoyang, 孙皓扬, 1240001201, Sasuke-666 | Confirmed identities and authorized studies and integration; coordinated the registered fresh-host acceptance, evidence checks, member integrations and final report/presentation handoff; authorized the final parser fixes, Git-history audit, fixed-kernel VM validation and release reconciliation | Protocols bddb831, ea273fe4 and 2de3787; acceptance archive 7284180; member PR integrations, [30 November audit](../docs/GIT_HISTORY_CHECK_20261130.md) and [personal account evidence](../docs/INDIVIDUAL_ASSESSMENT_1240001201.md), with dated contributions [7, 12] |
 | Li Yangshuo, 李扬烁, 1240001156, barkhorn996 | Submitted the independent 20-call account rerun and retained setup failure; later added cross-batch and report traceability reviews, release/Windows verification, independent acceptance metrics and parser checks | PR #2: 8ce522d and 9f30843 [5]; PR #3: 94a35c3 and d907517 [10]; PR #5: 7ac3a655 [11]; PR #8: 69484e3 [15] |
 | He Boyu, 何博宇, 1240000576, heboyu0714 | Submitted the 26-log four-thread audit, twostage source-derived partial order and five witness replays; independently recounted six later acceptance logs, revised the presentation and added three synthetic recount regressions | PR #1: b02adef5 [7]; PR #4 and run 43681034375 [9]; PR #6: 9b0f265 and 2aea86e [13]; PR #7: 95731d9 and e4db8da [14] |
 
-The report and evidence are archived in release v1.0.3. Table 13 and the dated
+The current report and evidence are bound by the v1.0.4 document manifest. Table 13 and the dated
 contribution record [7] identify who submitted each measurement, analysis and
 test. The AI usage statement describes assistance with implementation, execution
 and writing.
@@ -373,6 +405,7 @@ Table A1 consolidates the consequential deviations from the paper setup.
 | Layout evidence recovery | Original two-case protocol, ten pairs each | Original lazy01 archive retained; original account failed without readable logs or results; new account batch separately registered with original runner bytes | Original account actual counts remain unknown; recovery host and all outcomes remain separate |
 | Twostage witness follow-up | Archived two-worker input from PERIOD test 4 | Five stock-driver replays on 15 November; Intel Xeon Platinum 8573C, four permitted CPUs, kernel 7.0.0-1017-azure, pinned container; 30-second wrapper limit | Separate input/host scope, no capacity modification; five observed assertions do not establish universal replay reliability [9] |
 | Fresh-host engineering acceptance | Existing registered build/run path and published comparison settings | 22 November: five case hosts, three calls per method per case, 240-second outer limit; 30 complete comparisons and 40 separate diagnostics | Independent acceptance scope; earlier estimates and their missing/censored observations remain unchanged [12] |
+| Fixed-kernel engineering acceptance | Existing pinned PERIOD container; historical hosts had separately recorded kernels | 30 November run 46416490256: Ubuntu 24.04.5 VM, kernel 6.8.0-147-generic, Docker 28.0.4, two vCPUs and 6144 MiB RAM; five cases, 30 complete comparisons and 40 diagnostics | Separate registered acceptance; actual guest and container kernel records agree across six scopes; physical hosts remain distinct; historical samples are unchanged (section 5.6) |
 | Evidence and dependency limits | Paper's original testbed | Source, commands, logs, manifests and binary hashes retained; generated binaries excluded | Binary hashes record provenance; rebuilds can differ; no unsupported byte-for-byte binary replication claim |
 
 ## References

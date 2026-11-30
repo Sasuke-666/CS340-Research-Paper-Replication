@@ -1,0 +1,9 @@
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  1  592M    1 6416k    0     0  6492k      0  0:01:33 --:--:--  0:01:33 6487k 33  592M   33  199M    0     0   100M      0  0:00:05  0:00:01  0:00:04  100M 67  592M   67  397M    0     0   132M      0  0:00:04  0:00:02  0:00:02  132M 89  592M   89  531M    0     0   133M      0  0:00:04  0:00:03  0:00:01  133M100  592M  100  592M    0     0   132M      0  0:00:04  0:00:04 --:--:--  132M
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100  7843  100  7843    0     0  32572      0 --:--:-- --:--:-- --:--:-- 32679
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100 21275  100 21275    0     0  63887      0 --:--:-- --:--:-- --:--:-- 63888
