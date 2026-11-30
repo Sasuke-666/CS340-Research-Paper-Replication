@@ -355,8 +355,33 @@ providing server-side evidence that this work was pushed during the new week.
 It archived 30 complete comparison calls, 15 complete pairs, 40 separate
 diagnostic calls and five successful builds in commit `c3e31525477fe15f18181f9def3cb0691dc35460`.
 These are new validation observations, separate from the historical estimates.
-The [rubric audit](GIT_HISTORY_CHECK_20261130.md) discloses the retained
-historical message omission, fixed-kernel limitation and final-tag question.
+The [rubric audit](GIT_HISTORY_CHECK_20261130.md) records the initial
+historical message omission, fixed-kernel limitation and final-tag question,
+with the subsequent repairs and publication gates recorded separately.
 [PR #9](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/pull/9)
 records integration. This new work does not retrospectively change any earlier
 week, and the final Git checkpoint follows the instructor's announcement.
+
+### Fixed-kernel validation and personal evidence — 30 November
+
+Protocol commit `2e40a0bd1bc73466c25f05bc6861b7358a139574` registered the
+fixed-kernel VM provisioner and complete five-case acceptance before execution.
+[Run 46416490256](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/actions/runs/46416490256)
+was created at 20:13:10 UTC+08:00 on 30 November and passed its boot, five-case
+and independent archive jobs. All five builds succeeded; all 30 comparisons
+and 40 diagnostic calls completed, giving 15 complete pairs. The six VM scopes
+observed kernel `6.8.0-147-generic` with identical before/after kernel binary
+hashes. Commit `14a62be902acf59ef0997ee54c6eb8c51c17cc03` permanently archives
+the original outcomes and derived receipts. The audit recomputes both environment
+and measurement acceptance from those files. Historical sample sizes are unchanged.
+
+Commit `6f7e42267d4dc48dd1f93918127d8f6a557ff23b` records Sun Haoyang's separate
+personal-account evidence at baseline `f062cebb`, implements guarded course-tag
+finalization, and prepares the revised report, editable six-page presentation
+route and member handbook. Its
+[source checks](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/actions/runs/46417183040)
+passed. [PR #10](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/pull/10)
+records this maintenance; the frozen document manifest and release receipts
+identify its final source and publication outcome. The owner authorized this
+assisted work. It does not relabel automation as another student's independent
+work or certify personal oral performance.

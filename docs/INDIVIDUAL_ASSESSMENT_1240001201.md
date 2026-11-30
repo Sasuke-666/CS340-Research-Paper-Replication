@@ -28,6 +28,44 @@ contribution statement consistent with the work. The original handout remains
 with the students. See the [group audit](GIT_HISTORY_CHECK_20261130.md) for all
 five weighted criteria and their remaining limits.
 
+## Subsequent fixed-kernel VM evidence — outside the personal-count baseline
+
+[Run 46416490256, attempt 1](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/actions/runs/46416490256)
+executed the fixed-VM protocol registered in
+[`2e40a0bd1bc73466c25f05bc6861b7358a139574`](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/2e40a0bd1bc73466c25f05bc6861b7358a139574).
+The original evidence and derived summaries were preserved in
+[`14a62be902acf59ef0997ee54c6eb8c51c17cc03`](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/14a62be902acf59ef0997ee54c6eb8c51c17cc03).
+The [VM acceptance receipt](../results/2026-11-30/summaries/fixed-vm-46416490256-attempt1/fixed_vm_acceptance.json)
+records `accepted: true` and an empty `problems` list, with **30/30 complete
+comparison calls, 15 complete pairs and 40/40 eligible diagnostic calls**.
+The comparison denominator is five cases × two methods × three repetitions.
+The 40 diagnostic calls and the preliminary boot check have separate purposes
+and are counted separately.
+
+All six scopes — boot, reorder_3, reorder_4, account, lazy01 and twostage —
+record the guest and observed container kernel as **6.8.0-147-generic**,
+with kernel package version **6.8.0-147.147**. Every scope retains identical
+before/after guest kernel records, including its kernel binary digest. For
+example, see account's [guest before](../results/2026-11-30/fixed-vm-46416490256-attempt1/account/vm/guest_before.json),
+[guest after](../results/2026-11-30/fixed-vm-46416490256-attempt1/account/vm/guest_after.json)
+and [container observation](../results/2026-11-30/fixed-vm-46416490256-attempt1/account/vm/container_kernel.txt).
+The [registered protocol](../experiments/2026-11-30/FIXED_VM_ACCEPTANCE.md)
+states the image and userland pins, virtual resources and retained physical-host
+and host-QEMU differences.
+
+This successful scope supplies additional fixed-kernel build/run evidence.
+The original paper-replication batches retain their existing observations,
+sample denominators and partial-reproduction conclusion. The new VM results
+are reported separately. Protocol work, hosted execution, archive preservation
+and AI-assisted maintenance retain their stated provenance; an automated run
+does not establish that the student has rehearsed or can personally explain it.
+Final release publication is a separate operation documented by its actual
+receipt when completed.
+
+These later commits do **not** change the fixed `f062ceb` personal result of
+48/48, the nine separately counted automated archives or the baseline group's
+73/74 message result. The machine-readable baseline remains unchanged.
+
 ## Account attribution and substantive work
 
 GitHub REST `author.login` supplies the recorded account association; Git's
@@ -139,29 +177,72 @@ These are preparation targets. No completed human rehearsal, oral understanding
 or personal sign-off is certified by this document.
 
 1. **Problem and scope.** Explain the concurrency-testing problem addressed by
-   PERIOD, the five selected Table 2 programs, the bounded study settings and
-   what the reduced scope can establish. Locate the paper claims and the
-   starting upstream commit in the report and source record.
+   PERIOD and how period constraints and execution feedback guide exploration.
+   Introduce C1/C2 and the five selected Table 2 programs within the slide 3
+   time allocation. Locate the paper claims and the starting upstream commit
+   in the report and source record, and state what this reduced scope establishes.
 2. **Meaning of a run.** Distinguish an experiment invocation, a requested
    schedule, a failing request and a fixed-witness replay. Explain why timeouts,
    setup failures and separate diagnostic calls have separate denominators.
+   Derive the new VM batch's 30 comparison calls and 15 pairs, then identify
+   its separately recorded 40 diagnostics and six environment scopes.
 3. **Trace one result.** Starting from a report table row, locate the source
    batch, raw log, manifest entry, parser output and summary calculation. Explain
-   the sample count, mean and standard deviation and why another host batch is
-   kept separate.
+   account's 65 versus 136 requests and `(136 - 65) / 136 = 52.21%`, then the
+   original main batch's first-error mean of 10.1 versus the paper's 2. Explain
+   the sample count, mean and sample standard deviation. Keep the original
+   main batch, the member's independent host and the new VM results identifiable.
 4. **Explain one discrepancy.** Describe the controlled capacity-layout
    diagnostic and the evidence supporting its limited interpretation. Explain
    which observed gaps it resolves and which remain unexplained, using the
    report's claim verdicts rather than speculation.
 5. **Reproduce the setup.** Walk through the README's build/run entry points,
-   pinned userland and upstream inputs. Explain the recorded host-kernel limit,
-   the effect of consequential settings and how a failed/incomplete run is
-   preserved instead of being counted as a successful result.
+   pinned userland and upstream inputs. Explain how Docker shares its running
+   host kernel and why an actually booted VM fixes the guest kernel for this
+   new scope. Open the receipt for run 46416490256 and trace its protocol SHA,
+   six guest/container kernel records and 30/30, 15-pair, 40/40 results. State
+   the remaining physical-host/QEMU differences and explain how failed or
+   incomplete attempts remain preserved with their actual outcomes.
 6. **Explain responsibility and history.** Identify the owner's coordination and
    AI-assisted maintenance, each member's separate submissions, the difference
    between commit date and server push evidence, and the retained name omission.
    Explain how the final course tag is verified against its published commit
    and asset digests using the final release record when that operation finishes.
+
+## Personal presentation route and English questions
+
+The formal presentation is **five minutes in English**, followed by **two
+minutes of English questions**, with all three students participating. The
+editable fourteen-slide PPTX selects the native custom show
+`CS340 five-minute presentation`: **1, 3, 5, 10, 11, 14**. The eight other slides
+remain in the file for supporting questions; the PDF contains all fourteen.
+Check the default show on the presentation computer before the session.
+
+| Time | Speaker and evidence task |
+| --- | --- |
+| 0:00–0:20 | Sun, slide 1: identify the paper and group; state partial reproduction |
+| 0:20–1:10 | Sun, slide 3: explain the PERIOD mechanism in about twenty seconds, then C1/C2, five cases and the recorded environment |
+| 1:10–2:10 | Sun, slide 5: explain four reductions and one tie; account 65/136 and the original 10.1/paper 2 gap |
+| 2:10–3:10 | Li, slide 10: explain his independent account sample and host limits |
+| 3:10–4:10 | He, slide 11: explain shared state, the necessary ordering and five fixed-witness replays |
+| 4:10–4:45 | Sun, slide 14: restate the claim verdicts and main limits |
+| 4:45–5:00 | Allow time for handoffs and the final sentence |
+
+Sun should practise a brief English answer to each of the six explanations
+above, followed by opening one supporting file. For the new environment result,
+the essential answer is: “The fixed-kernel VM acceptance completed all thirty
+comparisons and forty diagnostics. The boot check and all five cases recorded
+kernel 6.8.0-147-generic. We report this new batch separately from the original
+paper comparison.” Explain the difference between a successful engineering
+acceptance and the paper's scientific claim verdict when asked.
+
+Before presenting, personally run the read-only recount command
+`python3 scripts/recount_twostage_acceptance.py`, identify its six source logs,
+and agree which teammate answers the statistical calculation and the assertion
+mechanism. This demo reads the earlier acceptance logs; it does not rerun or
+represent the new fixed-VM measurements. Then complete one timed group rehearsal
+and a two-minute question round. Record these human preparations only after
+they occur; the passing automated evidence checks do not certify completion.
 
 Preparation sources: [report](../report/EXPANDED_REPORT.md),
 [registered sources](SOURCES.md), [deviations](DEVIATIONS.csv),

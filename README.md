@@ -64,9 +64,22 @@ has its own raw archive. `make audit-git-history-acceptance` independently
 rechecks it; that target is also included in `make audit` and Linux/Windows CI.
 The historical report's samples are unchanged.
 
+The full fixed-kernel VM validation also passed on 30 November in
+[run 46416490256](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/actions/runs/46416490256).
+All five builds succeeded, all 30 comparisons completed, and all 40 diagnostic
+calls completed, giving 15 eligible pairs. The boot check and all five case VMs
+observed the same `6.8.0-147-generic` kernel and identical kernel binary hashes
+before and after execution. The [VM acceptance receipt](results/2026-11-30/summaries/fixed-vm-46416490256-attempt1/fixed_vm_acceptance.json)
+is bound to the pre-registered protocol commit `2e40a0b` and the complete
+[raw archive](results/2026-11-30/fixed-vm-46416490256-attempt1/).
+Run `make audit-fixed-vm` to independently recheck the retained downloads,
+boot provenance, observed VM/container versions, raw logs and both acceptance
+receipts without executing the workloads again. This validation is a distinct
+batch; its observations do not replace the historical scientific results.
+
 ## Final documents and the course tag
 
-The 30 November `v1.0.4` candidate updates the report, editable presentation and
+The 30 November `v1.0.4` revision updates the report, editable presentation and
 Chinese handbook to the maintained source. The [validation record](docs/FINAL_VALIDATION_V1_0_4.md)
 and [document manifest](submission/FINAL_RELEASE.json) identify the source commit,
 checks and six exported documents. The [release page](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/releases/tag/v1.0.4)
@@ -633,7 +646,7 @@ The 17 and 24 November classroom transcripts identify 1 December for the
 presentation and 15 December for the English PDF report. The
 [course requirements](docs/COURSE_REQUIREMENTS.md) distinguish the written
 rules and the transcript's remaining uncertainty about the final Git check.
-The latest source/document candidate is `v1.0.4`; the course-tag finalization
+The latest source/document revision is `v1.0.4`; the course-tag finalization
 checks its exact identity with `v1.0`, preserving the original release as a
 dated archive. The release links provide
 the reviewed documents and complete source/evidence bundles. The course portal receipt and oral presentation

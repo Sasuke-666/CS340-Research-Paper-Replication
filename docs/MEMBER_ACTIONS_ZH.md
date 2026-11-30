@@ -1,10 +1,10 @@
 # CS340 PERIOD 最终提交与成员答辩手册
 
-2026 年 11 月 30 日，澳门／北京时间。孙皓扬、李扬烁、何博宇使用本手册准备 12 月 1 日展示和 12 月 15 日报告提交。三人分组由组长于 11 月 25 日转述教师已确认。材料对应 `v1.0.4`，见[技术核验](FINAL_VALIDATION_V1_0_4.md)、[课程要求](COURSE_REQUIREMENTS.md)和[交付清单](FINAL_SUBMISSION_CHECKLIST.md)。
+2026 年 11 月 30 日，澳门／北京时间。孙皓扬、李扬烁、何博宇使用本手册准备 12 月 1 日展示和 12 月 15 日报告提交。三人分组由组长于 11 月 25 日转述教师已确认。本手册对应 `v1.0.4` 修订，发布状态和最终文件以[技术核验](FINAL_VALIDATION_V1_0_4.md)及发布回执为准。课程安排见[课程要求](COURSE_REQUIREMENTS.md)和[交付清单](FINAL_SUBMISSION_CHECKLIST.md)。
 
 ## 一、组长提交前后要做的事
 
-1. **下载材料。** 从 [v1.0.4 发布页](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/releases/tag/v1.0.4)领取英文报告 PDF／Word、演示 PPTX／PDF 和本手册 Word／PDF。完整源码与证据也在压缩包中。`DELIVERY.json` 列出对应提交和文档摘要；[验证记录](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/blob/v1.0.4/docs/FINAL_VALIDATION_V1_0_4.md)说明检查范围。
+1. **领取最终材料。** 发布完成后，从 [v1.0.4 发布页](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/releases/tag/v1.0.4)领取英文报告 PDF／Word、演示 PPTX／PDF 和本手册 Word／PDF，以及完整源码与证据压缩包。核对 `DELIVERY.json` 中的对应提交和文档摘要，并查看[验证记录](FINAL_VALIDATION_V1_0_4.md)中的实际完成情况。固定 VM 验收通过与最终发布是分别记录的步骤。
 2. **核对并上传。** 按课程通知确认截止时间、入口、文件名和姓名学号，上传英文报告 PDF 及要求的展示文件。报告中的贡献与通用使用声明随正文保留，PR #6 的日志复算、PR #7 的合成测试和 PR #8 的审计分别记入本人贡献，原始实验归属保留。
 3. **查看提交结果。** 确认课程页面显示成功、上传文件能够打开，保存真实回执。展示前练习各自的讲解和交接，并在电脑上准备可离线打开的材料。
 
@@ -22,12 +22,17 @@
 | 容量诊断 | lazy01 原批次与 account 恢复批次各 20 次、各 10 对；原 account 缺失结果保持未知 |
 | 何博宇固定见证重放 | 同一个 twostage 输入重放 5 次，5 次命中指定断言 |
 | 22 日新宿主验收 | 五案例共 30 次完整比较、15 对；另有 40 次固定见证诊断及 5 次成功构建 |
+| 30 日固定内核 VM 验收 | run 46416490256 的 30/30 次比较完整、15 对完整配对、40/40 次诊断有效；boot 与五案例共六个运行范围均记录同一内核版本 6.8.0-147-generic |
 
 来源见[报告第 3—8 节](../report/EXPANDED_REPORT.md)和[22 日验收汇总](../results/2026-11-22/summaries/acceptance-45015126850-attempt1/SUMMARY.md)。这些研究各用自己的样本统计。reorder_3 的深度 2 在三次重复中都检出已知错误，比深度 3 少枚举 51.85%。容量修正影响反馈读取，请求序列保持相同；修正后的首次失败均值仍为 account 10.2、lazy01 8.2，高于论文的 2、3。错误调度数按请求编号统计，每个触发失败的调度计一次；多个调度可以触发同一缺陷。
 
+新增固定 VM 实测来自 [run 46416490256](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/actions/runs/46416490256)，运行前协议为 [`2e40a0b`](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/2e40a0bd1bc73466c25f05bc6861b7358a139574)，原始证据与汇总归档于 [`14a62be`](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/commit/14a62be902acf59ef0997ee54c6eb8c51c17cc03)。[验收凭据](../results/2026-11-30/summaries/fixed-vm-46416490256-attempt1/fixed_vm_acceptance.json)记录 `accepted=true`、`problems=[]`。六个范围各自保留 VM 启动、运行前后内核和容器内核记录，内核版本均为 `6.8.0-147-generic`；同一范围运行前后的内核记录一致。该结果支持固定内核环境中的重新构建和执行。物理宿主与宿主 QEMU 版本仍按实际记录，旧批次的均值、超时和样本数保持原样，固定 VM 结果单列。
+
 ## 三、每个人准备讲什么
 
-**孙皓扬，1240001201，Sasuke-666。** 组织实验协议、组内实验、仓库整合和报告。讲清 C1/C2、批次关系、时限截断和总体结论。实现、托管执行和写作辅助见[使用说明](AI_USAGE.md)，个人贡献按已记录的工作说明。
+**孙皓扬，1240001201，Sasuke-666。** 组织实验协议、组内实验、仓库整合和报告。重点负责第 1、3、5、14 页，讲清 PERIOD 机制、C1/C2、批次关系、时限截断和总体结论。新增固定 VM 协议、执行归档及核验按真实日期说明；实现、托管执行和写作辅助见[使用说明](AI_USAGE.md)。[个人 Git 证据](INDIVIDUAL_ASSESSMENT_1240001201.md)固定在 `f062ceb`：本人账户关联的 48/48 条提交说明含姓名与学号，九条自动归档另列。后续工作独立说明，不把该数字改写为当前历史总数。
+
+孙皓扬先脱稿讲清“方法机制—65 对 136—首错 10.1 对 2—部分复现”这条主线，再练习打开日志解释一个数字、展示固定 VM 的真实凭据、说明三人贡献。详细的六项个人自测、英语追问示例和证据入口见[个人答辩准备](INDIVIDUAL_ASSESSMENT_1240001201.md)。合练与本人理解完成后再据实记录。
 
 **李扬烁，1240001156，barkhorn996。** PR #2 提交独立 account 的 20 次调用， PR #3 补充跨批次证据和来源分析，PR #5 核对报告数字与图表引用，24 日的 PR #8 提交发布包与 Windows 核验、验收指标独立重算和解析器检查。准备讲独立宿主结果、均值与样本标准差，再选一个数字展示它在原始日志中的出处。PR #8 的记录日期及三处边界由后续整合修正，说明时区分原提交与维护修复。
 
@@ -62,6 +67,7 @@
 7. **何博宇的五次重放与六条验收日志分别说明什么？** 五次重放使用同一个已选输入，都命中第 48 行断言。源码给出必要偏序。另六条日志来自三对新搜索，PR #6 重算了它们的失败位置与次数。见[见证研究](reviews/1240000576-twostage-witness-review.md)和[验收复核](reviews/1240000576-presentation-check-20261122.md)。
 8. **如何用原始日志解释一个数字？** 报告表 4 的 account 减少 52.21%。从[逐次统计表](../results/2026-11-07/summaries/comparison-42381922637/all_trials.csv)筛选 account 的第 1 次重复，在 [PERIOD 原始日志](../results/2026-11-07/comparison-42381922637/account/period_r01.txt)和[序列化原始日志](../results/2026-11-07/comparison-42381922637/account/author_serialized_abi16_r01.txt)的测试结束区核对总数 65、136，再计算 (136−65)/136。
 9. **三人各贡献了什么？** 对照本手册第三节和[贡献台账](CONTRIBUTIONS.csv)，分别说明原始测量、成员独立运行、已有日志复算、代码测试和最终整合的归属。
+10. **新的固定 VM 验收证明了什么？** run 46416490256 在运行前协议 `2e40a0b` 下完成五案例的 30/30 次比较、15 对和 40/40 次诊断；boot 加五案例的 guest 与容器记录均为 `6.8.0-147-generic`。它增加固定内核环境的可复现证据，原论文比较仍按各批次独立报告。先展示[验收凭据](../results/2026-11-30/summaries/fixed-vm-46416490256-attempt1/fixed_vm_acceptance.json)，追问时再打开[account 的 VM 记录](../results/2026-11-30/fixed-vm-46416490256-attempt1/account/vm/guest_before.json)。
 
 ## 六、还要向课程核实的信息
 

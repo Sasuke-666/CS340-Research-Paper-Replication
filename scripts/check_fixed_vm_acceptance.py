@@ -12,6 +12,7 @@ import summarize_comparison as audit
 
 CASES = ('reorder_3', 'reorder_4', 'account', 'lazy01', 'twostage')
 PROFILE = Path(__file__).resolve().parents[1] / 'experiments/environment/period-fixed-vm.json'
+REFERENCE_PROFILE = PROFILE.with_name('period-reference.json')
 
 
 def digest(path):
@@ -112,8 +113,39 @@ def check_vm(directory, profile, profile_hash, measurement, protocol_commit=None
             problems.append('The container did not observe the fixed guest kernel')
         if read('docker_version.json').get('Server', {}).get('Version') != profile['docker_version']:
             problems.append('The guest Docker engine version differs from its pin')
-        if read('guest_host_preflight.json').get('passed') is not True:
+        reference = json.loads(REFERENCE_PROFILE.read_text(encoding='utf-8'))
+        reference_hash = digest(REFERENCE_PROFILE)
+        if reference['image'] != profile['period_image'] or reference['upstream_commit'] != profile['upstream_commit']:
+            problems.append('The container reference differs from the fixed-VM source/image pins')
+        inspected = read('boot_image_inspect.json')
+        if (not isinstance(inspected, list) or len(inspected) != 1 or
+                profile['period_image'] not in inspected[0].get('RepoDigests', []) or
+                inspected[0].get('Os') != 'linux' or inspected[0].get('Architecture') != 'amd64'):
+            problems.append('The booted container image inspect differs from its immutable pin')
+        preflight = read('guest_host_preflight.json')
+        if (preflight.get('passed') is not True or preflight.get('problems') != [] or
+                preflight.get('scope') != 'host' or preflight.get('profile_sha256') != reference_hash):
             problems.append('Guest Git/timeout/Docker prerequisites were not verified')
+        guest = preflight.get('machine', {})
+        if (guest.get('system') != 'Linux' or guest.get('architecture') != 'x86_64' or
+                guest.get('kernel_release') != profile['kernel_release'] or
+                guest.get('os_release', {}).get('ID') != 'ubuntu' or
+                guest.get('os_release', {}).get('VERSION_ID') != profile['guest_os_version'] or
+                guest.get('logical_cpus') != profile['virtual_cpus']):
+            problems.append('Guest preflight actual machine fields differ from the VM profile')
+        host_commands = preflight.get('commands', {})
+        for name in ('git', 'timeout', 'docker_version', 'docker_info'):
+            result = host_commands.get(name, {})
+            if result.get('exit_code') != 0 or not result.get('stdout', '').strip():
+                problems.append('Guest prerequisite command failed or is absent: ' + name)
+        daemon = preflight.get('docker_daemon', {})
+        if (daemon.get('os_type') != 'linux' or daemon.get('architecture') not in ('x86_64', 'amd64') or
+                daemon.get('kernel_release') != profile['kernel_release'] or
+                daemon.get('server_version') != profile['docker_version'] or
+                daemon.get('cpus') != profile['virtual_cpus'] or
+                daemon != json.loads(host_commands.get('docker_info', {}).get('stdout', '{}')) or
+                json.loads(host_commands.get('docker_version', {}).get('stdout', '{}')).get('Server', {}).get('Version') != profile['docker_version']):
+            problems.append('Actual guest Docker daemon fields differ from the fixed profile or command output')
         for name in ('host_exit.json', 'guest_exit.json'):
             result = read(name)
             if result.get('exit_code') != 0 or result.get('stage') != 'finished':
@@ -121,8 +153,30 @@ def check_vm(directory, profile, profile_hash, measurement, protocol_commit=None
         if measurement:
             checked = json.loads((directory / 'container_profile_check.json').read_text())
             environment = json.loads((directory / 'environment.json').read_text())
-            if checked.get('passed') is not True or checked.get('machine', {}).get('kernel_release') != profile['kernel_release']:
+            if digest(directory / 'environment_profile.json') != reference_hash or checked.get('profile_sha256') != reference_hash:
+                problems.append('The measured container check is not bound to the registered userland profile bytes')
+            actual = checked.get('machine', {})
+            if (checked.get('passed') is not True or checked.get('problems') != [] or
+                    checked.get('scope') != 'container' or actual.get('kernel_release') != profile['kernel_release']):
                 problems.append('The measured container is not on the fixed guest kernel')
+            expected = reference['container']
+            for key, field in [('ID', 'os_id'), ('VERSION_ID', 'os_version_id'), ('VERSION', 'os_version')]:
+                if actual.get('os_release', {}).get(key) != expected[field]:
+                    problems.append('Actual measured container operating system differs from its pin: ' + key)
+            if (actual.get('python_version') != expected['python_version'] or
+                    actual.get('system') != 'Linux' or actual.get('architecture') != 'x86_64'):
+                problems.append('Actual measured container Python or architecture differs from its pin')
+            commands = checked.get('commands', {})
+            for name in ('clang', 'gcc', 'source', 'make', 'cmake'):
+                if commands.get(name, {}).get('exit_code') != 0:
+                    problems.append('Measured container prerequisite command failed or is absent: ' + name)
+            clang = re.search(r'\bclang version\s+(\S+)', commands.get('clang', {}).get('stdout', ''))
+            if not clang or clang.group(1) != expected['clang_version']:
+                problems.append('Actual measured container Clang differs from its pin')
+            if commands.get('gcc', {}).get('stdout') != expected['gcc_version']:
+                problems.append('Actual measured container GCC differs from its pin')
+            if commands.get('source', {}).get('stdout') != profile['upstream_commit']:
+                problems.append('Actual measured container source checkout differs from its pin')
             if not environment.get('platform', '').startswith('Linux-' + profile['kernel_release'] + '-'):
                 problems.append('The measured environment kernel differs from the VM pin')
             if len(environment.get('cpu_affinity', [])) != profile['virtual_cpus']:

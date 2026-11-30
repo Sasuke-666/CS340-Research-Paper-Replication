@@ -193,10 +193,26 @@ All five builds succeeded. This separate batch records 30 complete comparisons,
 is linked to its [raw archive](../results/2026-11-30/acceptance-46355299466-attempt1/), whose batch manifest and case environment files retain the source commit and host identities. The kernels differed between
 those machines, which motivated the fixed-kernel VM procedure registered in the
 [separate protocol](../experiments/2026-11-30/FIXED_VM_ACCEPTANCE.md).
-The VM path pins the booted Ubuntu kernel through a checksummed image, verifies
-its operating-system and kernel packages plus kernel binary before and after
-measurement, and retains the pinned PERIOD container and compiler environment.
-New acceptance observations have separate scopes and leave the historical
+The fixed-kernel path then passed the complete registered protocol in
+[run 46416490256](https://github.com/Sasuke-666/CS340-Research-Paper-Replication/actions/runs/46416490256),
+starting from protocol commit `2e40a0b`. Its boot check and five case VMs all
+recorded Ubuntu 24.04.5 and kernel 6.8.0-147-generic, package 6.8.0-147.147,
+with the same kernel binary hash before and after execution. Each VM used two
+virtual CPUs, 6144 MiB memory and Docker 28.0.4. The measured container retained
+Ubuntu 18.04.5, Python 3.6.9, Clang 10.0.0, GCC 7.5.0 and the pinned upstream
+revision `cb8deb9`. Checksummed image and Docker downloads, actual QEMU arguments,
+guest/container version outputs and package records are retained with the logs.
+
+All five builds succeeded. With the registered three repetitions per method
+and 240-second outer limit, all 30 comparisons and 40 separate witness
+diagnostics completed, providing 15 eligible pairs. The
+[fixed-VM receipt](../results/2026-11-30/summaries/fixed-vm-46416490256-attempt1/fixed_vm_acceptance.json)
+and [permanent raw archive](../results/2026-11-30/fixed-vm-46416490256-attempt1/)
+were committed as `14a62be`. The read-only `make audit-fixed-vm` command
+independently rechecks the environment and recounts the measurements. This
+validates the maintained provisioning and execution path on a fixed guest
+kernel; the physical host and the paper's workstation remain distinct.
+Each engineering acceptance retains its own scope and leaves the historical
 estimates unchanged.
 
 ## 6. Single-factor depth-bound extension

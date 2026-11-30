@@ -261,5 +261,9 @@
       ]
     },
     "scope": "Archived evidence only; no new benchmark invocations."
+  },
+  "technical_validation": {
+    "fixed_vm_raw": "results/2026-11-30/fixed-vm-46416490256-attempt1",
+    "fixed_vm_receipt": "results/2026-11-30/summaries/fixed-vm-46416490256-attempt1/fixed_vm_acceptance.json"
   }
 }
