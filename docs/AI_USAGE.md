@@ -90,3 +90,23 @@ state or permission failure. Original Git commits, authors, dates and historical
 measurements remain intact. The missing full name in 9c9af456 is disclosed with
 its real account association; an added identity explanation does not rewrite that
 message or claim instructor acceptance.
+
+## December 3, 2026 — Week 5 twostage comparison
+
+He Boyu (何博宇, 1240000576, `heboyu0714`) requested a Week 5 task building on his
+earlier twostage work. AI assistance selected the cross-host comparison, wrote
+the offline checker, read the 12 archived logs, verified the published
+statistics and drafted the report. Sun Haoyang authorized the original
+November 30 runs, which the team workflows executed. Personal review and
+sign-off remain pending. [Review and per-call evidence](reviews/1240000576-week5-twostage-hosts-20261203.md)
+
+## December 8–9, 2026 — Paired twostage outcomes
+
+He Boyu requested a follow-up and authorized publication through his account
+for teammate review. AI assistance paired the twelve archived calls by batch
+and repeat, compared assertion outcomes at matching request positions, wrote
+the report and checked its six rows against the logs with automated tests.
+The November 30 measurement credits remain with the original team workflows.
+The December 3 analysis and this follow-up were submitted together on
+December 9 (UTC+8). Personal sign-off remains pending.
+[Paired results and reproduction commands](reviews/1240000576-twostage-paired-failures-20261208.md)
