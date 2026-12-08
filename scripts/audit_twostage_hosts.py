@@ -30,9 +30,30 @@ def requests_and_failures(path):
     return sequence, failed
 
 
+def paired_failure_rows(label, failures_by_repeat, request_count):
+    """Compare matching request ordinals within each repeat of one batch."""
+    rows = []
+    identical_pairs = matching_outcomes = 0
+    for repeat, failures in sorted(failures_by_repeat.items()):
+        period = failures['period']
+        serialized = failures['author_serialized_abi16']
+        both = period & serialized
+        period_only = period - serialized
+        serialized_only = serialized - period
+        neither = request_count - len(period | serialized)
+        same = len(both) + neither
+        identical_pairs += period == serialized
+        matching_outcomes += same
+        index_cells = [', '.join(map(str, sorted(indices))) or '—'
+                       for indices in (both, period_only, serialized_only)]
+        rows.append([label, str(repeat), *index_cells, str(neither), f'{same} / {request_count}'])
+    return rows, identical_pairs, matching_outcomes
+
+
 def audit(day=DAY):
     reference = None
-    for batch in BATCHES:
+    report_rows = []
+    for batch, label in zip(BATCHES, ('Fresh host', 'Fixed VM')):
         case = day / batch / 'twostage'
         manifest = json.loads((case / 'manifest.json').read_text(encoding='utf-8'))
         hashes = {entry['path']: entry['sha256'] for entry in manifest['files']}
@@ -47,6 +68,7 @@ def audit(day=DAY):
         summary = day / 'summaries' / batch / 'SUMMARY.md'
         rows = [table_cells(line) for line in summary.read_text(encoding='utf-8').splitlines()]
         print(batch)
+        failures_by_repeat = {repeat: {} for repeat in range(1, 4)}
         for method in METHODS:
             trials = []
             for repeat in range(1, 4):
@@ -64,6 +86,7 @@ def audit(day=DAY):
                 require((len(sequence), len(failed), failed[0] if failed else None) ==
                         (trial['schedules'], trial['buggy_schedules'], trial['first_error']),
                         f'{batch}/{name}: request or failure ordinals disagree with the recount')
+                failures_by_repeat[repeat][method] = set(failed)
                 print(f"  {name}: requests={len(sequence)}, failed={failed}, "
                       f"runner={trial['elapsed_seconds']:.6f}s, complete")
             cells = [formatted(stats(t[key] for t in trials if t[key] is not None)) for key in METRICS]
@@ -73,6 +96,14 @@ def audit(day=DAY):
             for key, value in zip(METRICS, cells):
                 print(f"    {key}: {value.replace('±', '+/-')}")
 
+        paired, identical, matching = paired_failure_rows(label, failures_by_repeat, len(reference))
+        report_rows.extend(paired)
+        print('  Batch | Repeat | Both failed | PERIOD only | Serialized only | Neither failed | Same / requests')
+        for row in paired:
+            print('  ' + ' | '.join(row).replace('—', '-'))
+        print(f'  {label}: identical failure sets {identical}/{len(paired)} pairs; '
+              f'matching request outcomes {matching}/{len(paired) * len(reference)}')
+
     unique = len({json.dumps(request, separators=(',', ':')) for request in reference})
     require(len(reference) == unique == 33, 'Expected 33 distinct requests per invocation')
     periods = Counter(map(len, reference))
@@ -81,6 +112,7 @@ def audit(day=DAY):
     digest = hashlib.sha256(json.dumps(reference, separators=(',', ':')).encode('ascii')).hexdigest()
     print(f'PASS: 12 complete comparisons, {unique} distinct requests in identical order, '
           f'16 mean/sample-SD cells match. Ordered JSON SHA-256: {digest}')
+    return report_rows
 
 
 if __name__ == '__main__':
